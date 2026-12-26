@@ -21,7 +21,8 @@ class PitchTableTests(unittest.TestCase):
         self.assertAlmostEqual(float(data[12]["target_hz"]), 440.0, places=3)
 
     def test_resistance_decreases_with_pitch(self):
-        values = [float(x["nearest_e96_ohms"]) for x in mod.rows(10.0)]
+        values = [float(x["nearest_e192_ohms"]) for x in mod.rows(10.0)]
         self.assertTrue(all(a > b for a, b in zip(values, values[1:])))
 
-if __name__ == "__main__": unittest.main()
+if __name__ == "__main__":
+    unittest.main()
