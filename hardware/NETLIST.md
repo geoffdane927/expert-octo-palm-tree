@@ -83,3 +83,24 @@ Reproduce the V3207 datasheet's SG bias, input network, output mixing, decouplin
 ## Missing before netlist/PCB release
 
 The full BBD filter values, LFO/chorus clock modulation, swept-phaser control, exact LM386 network, complete op-amp pin allocation, all passives and footprints still need a native KiCad schematic. Do not use this connection plan as a manufacturing netlist.
+
+## MCP6004-I/P pin map (both U2 and U3, DIP-14)
+
+| Pin | Function |
+|---:|---|
+| 1 | OUT A |
+| 2 | IN A− |
+| 3 | IN A+ |
+| 4 | VDD (+5V_A) |
+| 5 | IN B+ |
+| 6 | IN B− |
+| 7 | OUT B |
+| 8 | OUT C |
+| 9 | IN C− |
+| 10 | IN C+ |
+| 11 | VSS (AGND) |
+| 12 | IN D+ |
+| 13 | IN D− |
+| 14 | OUT D |
+
+For U2, channel A buffers VREF (pins 3/2/1); channel B is the VCO preamp/drive (5/6/7); channel C is available for dry/wet summing (10/9/8); channel D is reserved for output buffering or an additional active filter (12/13/14). For U3, channels A–D implement the four all-pass sections. Bypass pin 4 to pin 11 locally with 100nF plus the local bulk capacitor. Any unused channel must have its inputs tied to a valid bias and its output configured so it cannot oscillate.
