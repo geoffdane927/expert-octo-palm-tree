@@ -88,4 +88,4 @@ FB1,1,600 ohm at 100MHz ferrite bead 0805,Inductor_SMD:L_0805_2012Metric,Isolate
 C_ANALOG_HF,1,100nF 50V X7R,Capacitor_SMD:C_0603_1608Metric,Analog rail high-frequency decoupling after ferrite bead
 D2,1,SS14 1A 40V Schottky diode,Diode_SMD:D_SMA,Boost rectifier; anode to SW node and cathode to 5.2V output
 D3-D4,2,1N4148 switching diode,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,Antiparallel feedback clipper pair for adjustable overdrive
-H1-H4,4,M2 2.2mm NPTH mounting holes,MountingHole:MountingHole_2.2mm_M2,Aligned holes for both boards; use M2 screws and 5mm standoffs
+H1-H4,4,M2 2.2mm NPTH mounting holes,MountingHole:MountingHole_2.2mm_M2,Aligned holes for both boards; use M2 screws and 12mm standoffs to clear rear keyboard resistors and main-board components
