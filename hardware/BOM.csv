@@ -1,28 +1,46 @@
 Ref,Qty,Value / Part,Package,Notes
-BT1,1,2xAA battery holder,Panel/wire leads,Two AA cells in series; fit and polarity must be checked
+BT1,1,2xAA battery holder,Panel/wire leads,Two AA cells in series; alkaline or NiMH; fit and polarity must be checked
 SW1,1,SPST slide switch,Panel mount,Disconnect battery positive
 U7,1,Adafruit MiniBoost 5V TPS61023 PID 4654,Assembled module,5.2V nominal; VIN GND 5V EN pads; current limited by cell voltage
 U1,1,Texas Instruments TLC555CP,PDIP-8,CMOS low-power 555 VCO; active part; 2V to 15V supply
 RA,1,10.0k 0.1% metal-film resistor,Axial DIN0207,555 astable fixed resistor
 RB1-RB40,40,E96 0.1% metal-film resistors,Axial DIN0207,Two-resistor series/parallel combination per note in hardware/keyboard_values.csv
-CT,1,10nF C0G/NP0 1% timing capacitor,Radial or through-hole disc,Keep directly beside TLC555 pins 2/6 and ground
-U2,1,MCP6004-I/P,DIP-14,1.8V to 6V quad RRIO op amp; VREF buffer and audio preamp
-U3,1,MCP6004-I/P,DIP-14,Four all-pass phaser stages; check 1MHz GBW and signal range
-U4,1,Coolaudio V3102D,DIP-8,Two-phase BBD clock generator; use exact application circuit
-U5,1,Coolaudio V3207D,DIP-8,1024-stage BBD; 4V to 10V supply; short delay only
-U6,1,LM386N-1,DIP-8,Mono headphone power amp; output coupling and stability network required
-U8,1,TLC555CP,PDIP-8,Optional LFO for clock modulation; do not fit until chorus circuit is finalized
-Q1-Q4,4,2N5457 or selected low-leakage JFET,TO-92,Only if validated as matched voltage-controlled resistors for swept phaser/chorus
-D1-D2,2,1N4148,DO-35,Antiparallel drive clipping; current-limiting resistor required
-P1,1,150k linear potentiometer,Panel mount,Delay clock timing range; validate against V3102 clock limits
-P2,1,100k linear potentiometer,Panel mount,Chorus depth; LFO/JFET circuit pending validation
+CT,1,10nF C0G/NP0 1% timing capacitor,Through-hole disc,Place directly beside TLC555 pins 2/6
+CCTRL,1,10nF ceramic,Radial/through-hole,TLC555 pin 5 to AGND
+CU1,1,100nF ceramic plus 1uF electrolytic,Through-hole,Local TLC555 bypass
+U2,1,Microchip MCP6004-I/P,DIP-14,VREF buffer and VCO audio preamp/mixer
+U3,1,Microchip MCP6004-I/P,DIP-14,Four fixed first-order all-pass stages
+RVREF1-RVREF2,2,47k 1% resistors,Axial DIN0207,VREF divider
+CVREF,1,47uF electrolytic plus 100nF ceramic,Radial/through-hole,VREF decoupling
+U4,1,Coolaudio V3102D,DIP-8,Two-phase BBD clock generator; exact reference timing network
+RCLK,1,180k 1% resistor,Axial DIN0207,V3102 timing resistor
+CCLK,1,68pF C0G capacitor,Through-hole/ceramic,V3102 timing capacitor
+P1,1,100k linear potentiometer,Panel mount,Delay time adjustment in series with reference timing network; validate clock limits
+U5,1,Coolaudio V3207D,DIP-8,1024-stage BBD; 4V to 10V supply; 2.56–51.2ms delay
+RBBD_BIAS,2,47k 1% resistors,Axial DIN0207,V3207 SG input bias divider
+RBBD_OUT,2,5.6k 1% resistors,Axial DIN0207,V3207 output mixing
+RBBD_SHUNT,2,100k 1% resistors,Axial DIN0207,V3207 output shunts
+CBBD_SHUNT,1,220nF film/ceramic,Through-hole,V3207 output shunt capacitor
+CBBD_COUPLE,2,10uF/16V electrolytic,Radial,V3207 SG input and AC output coupling
+CBBD_BULK,1,10uF/10V electrolytic plus 100nF ceramic,Radial/through-hole,Local BBD/clock bypass
+RPHASER,12,39k 1% metal-film resistors,Axial DIN0207,Three per first-order all-pass stage
+CPHASER,4,10nF film/ceramic capacitors,Through-hole,One per all-pass stage; use VREF bias topology
+P2,1,100k linear potentiometer,Panel mount,Chorus depth control reserved; modulation circuit not finalized
 P3,1,100k linear potentiometer,Panel mount,Phaser wet/dry mix
 P4,1,100k linear potentiometer,Panel mount,Drive gain
+RCLIP,1,1k resistor,Axial DIN0207,Limit antiparallel clipping diode current
+D1-D2,2,1N4148,DO-35,Antiparallel drive clipping pair
+U6,1,Texas Instruments LM386N-1,DIP-8,Mono headphone amplifier; test with dummy loads
 P5,1,10k audio/log potentiometer,Panel mount,Master headphone level
+CAMP_IN,1,1uF coupling capacitor,Radial/film,LM386 input coupling
+CAMP_BYPASS,1,10uF/10V electrolytic,Radial,LM386 pin 7 bypass
+CAMP_OUT,1,220uF/10V electrolytic,Radial,Positive terminal toward LM386 pin 5
+RZOBEL,1,10ohm resistor,Axial DIN0207,Series Zobel with 47nF from LM386 pin 5 to AGND
+CZOBEL,1,47nF ceramic/film,Through-hole,Series Zobel with 10ohm resistor
+RHP,2,100ohm resistors,Axial DIN0207,Separate left/right headphone isolation resistors
 J1,1,2-pin battery connector,Through-hole,Keyed or polarity-marked
 J2,1,Stylus lead connector,Through-hole,Probe wired to KEY_TIMING
-J3,1,3.5mm TRS headphone jack,Through-hole,Mono duplicated to left/right with isolation resistors
-C_LOCAL,1 lot,100nF ceramic decouplers,Radial/through-hole,One per IC supply pair placed locally
-C_BULK,1 lot,10uF and 100uF electrolytics,Radial,Power entry and BBD local bypass
-R/C_AUDIO,1 lot,Through-hole resistors and capacitors,Axial/radial,Exact values to be frozen with full effects schematic
-PCB,1,2-layer FR4,151x92mm target,Current board is obsolete placement concept; new board must be laid out from schematic
+J3,1,3.5mm TRS headphone jack,Through-hole,Mono duplicated to left/right through isolation resistors
+CLOCAL,1 lot,100nF ceramic decouplers,Through-hole,One at each IC supply pin pair
+CBULK,1,100uF/10V electrolytic,Radial,Power entry bulk bypass
+PCB,1,2-layer FR4,151x92mm target,Existing board is obsolete placement concept; new board must be laid out from schematic
