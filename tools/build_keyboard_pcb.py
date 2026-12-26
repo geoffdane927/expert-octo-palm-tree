@@ -15,7 +15,7 @@ import pcbnew
 
 ROOT = Path(__file__).resolve().parents[1]
 HW = ROOT / "hardware"
-OUT = Path("/tmp/keyboard_frontend.kicad_pcb")
+OUT = HW / "keyboard_frontend.kicad_pcb"
 DSN_OUT = Path("/tmp/keyboard_frontend.dsn")
 FP_ROOT = Path("/usr/share/kicad/footprints")
 TOUCH_LIB = HW / "Synth.pretty"
