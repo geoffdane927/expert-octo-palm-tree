@@ -131,6 +131,7 @@ def main():
 
         tp_ref = f"TP{i:02d}"
         tp = load_fp(TOUCH_LIB, "TouchPad")
+        tp.SetFPIDAsString("Synth:TouchPad")
         tp.SetReference(tp_ref)
         tp.SetValue(row["note"])
         tp.SetPosition(vec(x, pad_y))
@@ -142,6 +143,7 @@ def main():
         for suffix, cy in (("A", r1_y), ("B", r2_y)):
             ref = f"RKEY{i:02d}{suffix}"
             r = load_fp(RES_LIB, RES_FP)
+            r.SetFPIDAsString(f"Resistor_THT:{RES_FP}")
             r.SetReference(ref)
             r.SetValue(row["r1_ohms"] if suffix == "A" else row["r2_ohms"])
             r.SetPosition(vec(x, cy))
@@ -161,6 +163,7 @@ def main():
 
     # One-wire output from the keyboard board to the main board.
     j4 = load_fp(KEY_LIB, "KeyDisch")
+    j4.SetFPIDAsString("Synth:KeyDisch")
     j4.SetReference("J4")
     j4.SetValue("KEY_DISCH")
     j4.SetPosition(vec(142, 90))
