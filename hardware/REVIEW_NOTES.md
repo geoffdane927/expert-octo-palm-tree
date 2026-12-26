@@ -1,26 +1,38 @@
-# Independent design review — 2026-12-25
+# Independent design review — 2026-12-26
 
-## Checks performed in this repository pass
+## Repository state inspected
 
-- Replaced the old CD40106 2.2RC pitch estimate with a TLC555 astable model.
-- Recomputed all 20 chromatic notes A3–E5 using f = 1.44 / ((RA + 2RB) C), RA=10kΩ and C=10nF.
-- Selected two-resistor E96 series/parallel combinations for every key. An independent calculation reproduced the generated table and found worst-case ideal-model error of approximately 0.14 cents.
-- Confirmed TLC555CP is a low-power CMOS 555 with a 2–15V operating range and PDIP-8 package.
-- Confirmed V3102D and V3207D pin maps against the Coolaudio datasheets.
-- Confirmed the Adafruit TPS61023 MiniBoost is a 2–5V input module with nominal 5.2V output; its published current limits depend on input voltage.
-- Confirmed V3207 is a 1024-stage BBD with 4–10V supply and 10–200kHz clock range.
-- Confirmed the LM386N-1 supply range includes the 5.2V rail.
+The current main branch contains a native KiCad schematic draft and a generated keyboard daughterboard workflow. The latest GitHub Actions run (run 82, commit 03048ff5c231c4e9f1bf7bb5ee9d975b8d5291eb) completed successfully. That run confirms schematic parsing/netlist/PDF export, keyboard-board generation and the workflow's DRC command, unit tests, and regeneration of the 20-key resistor table. It does **not** certify the main PCB or the analog circuit.
 
-## Critical unresolved issues
+## Confirmed progress
 
-1. **No native KiCad schematic:** the repository contains a reference circuit document, not a schematic file with symbol pin-level connectivity.
-2. **No routed PCB:** the existing board is an older placement concept and does not implement the TLC555 keyboard or complete effects circuitry.
-3. **Effects not fully frozen:** chorus clock modulation and a swept phaser are still design tasks. The four-stage phaser described in the reference circuit is fixed, not swept.
-4. **Audio circuit incomplete:** exact MCP6004 channel allocation, complete BBD filtering/mixing and final LM386 network need KiCad capture and review.
-5. **Power protection incomplete:** reverse-polarity protection and a measured AA-cell current/runtime budget are not finalized.
-6. **No KiCad CLI available in the authoring environment:** ERC/DRC, netlist export, Gerbers and drill outputs could not be generated or checked.
-7. **No physical validation:** note tuning, boost ripple, BBD feedthrough, headphone stability, enclosure fit and playability require a real prototype.
+- TLC555 astable keyboard model uses RA=10kΩ and C=10nF.
+- Twenty chromatic notes A3–E5 have E96 two-resistor networks; the software tests verify order, range, monotonic frequency and nominal model error below 0.2 cents.
+- The native schematic draft exports an XML netlist and PDF in CI.
+- The keyboard daughterboard generator creates a 151 × 96 mm, two-layer layout with 20 front copper pads, 40 rear-mounted through-hole resistors and a KEY_DISCH connector.
+- The latest CI job reports success for its keyboard DRC command. Review the attached DRC report itself before treating the daughterboard as fabrication-ready; a successful command exit is not a substitute for reviewing violations and board connectivity.
+
+## Main PCB audit — blocking
+
+The checked-in `hardware/pocket_analog_synth.kicad_pcb` is not a routed implementation of the current design:
+
+- It contains 48 footprints but **zero copper track segments, zero vias and zero copper zones**.
+- It still has obsolete CD40106B and MN3102/MN3207-era placement/value choices, while the current design uses a TLC555 VCO and V3102D/V3207D.
+- It does not contain the 40 current key resistors or the complete passive audio/power networks.
+- It therefore cannot be used to manufacture the current design and is not a valid basis for a DRC sign-off.
+
+The PCB must be replaced with a new main-board layout generated from the finalized, fully connected schematic/netlist. The existing file should remain clearly labelled obsolete until that replacement is complete.
+
+## Electrical and production blockers
+
+1. **Schematic completeness:** the current schematic is an interface/keyboard draft, not a fully captured component-level circuit. The exact drive/clipper feedback, all-pass stages, BBD input and reconstruction filters, V3102 timing/control network, wet/dry mix, master control, LM386 application circuit and decoupling must all be drawn and pin-checked.
+2. **Effects behaviour:** the four-stage phaser described in the reference is fixed, not swept. The CHORUS control has no finalized bounded LFO-to-clock circuit. Do not advertise these as functioning swept effects until implemented and measured.
+3. **Power:** add and verify reverse-polarity protection, battery switch wiring, battery-current budget, converter input/output decoupling and boost-noise containment. Verify the exact TPS61023 module pad order and mechanical footprint against the purchased module revision.
+4. **Mechanical/electrical interface:** verify the actual battery holder, panel switch, five potentiometers, stylus connector and PJ-320A jack footprints and mounting clearances against the enclosure.
+5. **Main-board layout:** place all current components, route every net, add a controlled analog ground return, isolate the boost switching loop and BBD clock from the VCO/high-impedance input, and run KiCad ERC/DRC with reviewed reports.
+6. **Manufacturing package:** generate Gerbers, drill files, BOM with exact manufacturer part numbers, pick/place if applicable, assembly drawings and test-point map from the released board revision.
+7. **Physical validation:** measure all 20 notes and calibrate to the required tolerance; test alkaline and NiMH battery behaviour, boost ripple, BBD feedthrough/clock range, headphone output into 32Ω and 64Ω dummy loads, transients, thermal behaviour and enclosure fit.
 
 ## Release decision
 
-**HOLD — not approved for PCB fabrication or product assembly.** The revised keyboard resistor calculations are verified mathematically, but this does not make the hardware production-ready.
+**HOLD — not approved for fabrication.** The latest CI success is limited to the checks listed above. No complete, routed main PCB, full analog netlist, reviewed main-board DRC report, Gerber package or physical prototype results are present. Do not order either board as a finished instrument until the release checklist is satisfied.
