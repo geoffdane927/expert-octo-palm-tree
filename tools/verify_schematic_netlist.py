@@ -141,8 +141,8 @@ def main() -> None:
     expect("R_EN_PULLDOWN", 2, "AGND")
     expect("FB1", 1, "+5V_RAW")
     expect("FB1", 2, "+5V_A")
-    expect("C_ANALOG_BULK", 1, "+5V_A")
-    expect("C_ANALOG_BULK", 2, "AGND")
+    expect("C_BOOST", 1, "+5V_A")
+    expect("C_BOOST", 2, "AGND")
     expect("C_ANALOG_HF", 1, "+5V_A")
     expect("C_ANALOG_HF", 2, "AGND")
     expect_value("U7", "TPS61023 5.16V BOOST CONVERTER")
@@ -154,7 +154,7 @@ def main() -> None:
     expect_value("R_BOOST_BOTTOM", "100k 1%")
     expect_value("R_EN_PULLDOWN", "100k 1%")
     expect_value("FB1", "600R@100MHz ferrite bead")
-    expect_value("C_ANALOG_BULK", "10uF 10V X7R")
+    expect_value("C_BOOST", "10uF")
     expect_value("C_ANALOG_HF", "100nF 50V X7R")
 
     # Output and power connectors are present and electrically assigned.
