@@ -92,7 +92,7 @@ def main():
     for a, b in zip(corners, corners[1:]):
         add_edge(board, a, b)
 
-    # Four M2 mounting holes align this board with the main PCB on 5mm standoffs.
+    # Four M2 mounting holes align this board with the main PCB on 12mm standoffs.
     for ref, x, y in (("H1", 5, 5), ("H2", 146, 5), ("H3", 5, 87), ("H4", 146, 87)):
         hole = load_fp(FP_ROOT / "MountingHole.pretty", "MountingHole_2.2mm_M2")
         hole.SetFPIDAsString("MountingHole:MountingHole_2.2mm_M2")
@@ -127,7 +127,9 @@ def main():
             resistor.SetValue(row["r1_ohms"] if suffix == "A" else row["r2_ohms"])
             resistor.SetPosition(vec(x, cy))
             resistor.SetOrientationDegrees(90)
-            resistor.Flip(resistor.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+            resistor.SetLayer(pcbnew.B_Cu)
+            resistor.Reference().SetLayer(pcbnew.B_SilkS)
+            resistor.Value().SetLayer(pcbnew.B_Fab)
             board.Add(resistor)
             assign_pad_nets(board, resistor, ref, pin_nets, nets)
 
