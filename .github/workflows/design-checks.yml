@@ -49,6 +49,18 @@ jobs:
           kicad-cli sch export pdf --output /tmp/pocket_synth.pdf pocket_analog_synth.kicad_sch
           kicad-cli sch erc --output /tmp/pocket_synth_erc.rpt pocket_analog_synth.kicad_sch
 
+      - name: Upload schematic review files
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pocket-analog-synth-schematic-review
+          path: |
+            /tmp/pocket_synth.pdf
+            /tmp/pocket_synth.net
+            /tmp/pocket_synth_erc.rpt
+          if-no-files-found: warn
+
+
       - name: Build main-board placement and export DSN
         run: |
           /usr/bin/python3 tools/build_main_pcb.py /tmp/pocket_synth.net
@@ -73,16 +85,6 @@ jobs:
             hardware/keyboard_frontend.kicad_pcb
             /tmp/keyboard_frontend_drc.rpt
           if-no-files-found: warn
-
-      - name: Upload schematic review files
-        uses: actions/upload-artifact@v4
-        with:
-          name: pocket-analog-synth-schematic-review
-          path: |
-            /tmp/pocket_synth.pdf
-            /tmp/pocket_synth.net
-            /tmp/pocket_synth_erc.rpt
-          if-no-files-found: error
 
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
