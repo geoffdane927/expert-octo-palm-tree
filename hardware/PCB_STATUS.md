@@ -1,7 +1,9 @@
 # PCB status — HOLD / redesign required
 
 ## New design direction
-The obsolete placement-only board is not used as the basis for manufacturing. The current schematic-led design is in `hardware/pocket_analog_synth.kicad_sch` and includes named nets for U1–U7 plus the 20-note keyboard's 40 individual resistor components.
+The obsolete placement-only board is not used as the basis for manufacturing. The current schematic-led design is in `hardware/pocket_analog_synth.kicad_sch` and includes named nets for U1–U7, the 20 individual exposed touch pads, and the 40 keyboard resistor components.
+
+The keyboard is being split into a two-layer daughterboard: 20 front-side copper pads, 40 rear-side precision through-hole resistors, a shared KEY_DISCH bus and one KEY_DISCH output connector. The board generator is `tools/build_keyboard_pcb.py`; it consumes the KiCad XML netlist and the 20-key resistor table. Its output is `hardware/keyboard_frontend.kicad_pcb`.
 
 ## Required board layout
 - Board target: approximately 151 × 92 mm, two-layer FR-4.
