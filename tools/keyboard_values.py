@@ -74,7 +74,7 @@ def main():
     data = list(rows(args.a4))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.DictWriter(stream, fieldnames=list(data[0]))
+        writer = csv.DictWriter(stream, fieldnames=list(data[0]), lineterminator="\\n")
         writer.writeheader()
         writer.writerows(data)
     print(f"Wrote {len(data)} note networks to {args.output}")
