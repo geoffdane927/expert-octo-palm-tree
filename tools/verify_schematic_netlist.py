@@ -158,8 +158,8 @@ def main() -> None:
     expect_value("C_ANALOG_HF", "100nF 50V X7R")
 
     # Output and power connectors are present and electrically assigned.
-    expect("J3", "T", "HEADPHONE_TIP")
-    expect("J3", "R", "HEADPHONE_RING")
+    expect("J3", "T", "HP_TIP")
+    expect("J3", "R", "HP_RING")
     expect("J3", "S", "AGND")
     expect("J2", 1, "KEY_TIMING")
     expect("J2", 2, "AGND")
