@@ -4,8 +4,8 @@ SW1,1,SPST slide switch,Panel mount,Disconnects battery positive; wired to main 
 U7,1,Adafruit MiniBoost 5V TPS61023 PID 4654,Assembled module,5.2V nominal; verify pad order and battery-current behavior
 U1,1,Texas Instruments TLC555CP,PDIP-8,CMOS low-power 555 pitch oscillator
 U2-U3,2,Microchip MCP6004-I/P,DIP-14,VREF buffer, drive, mix and four fixed-phase op-amp channels
-U4,1,Coolaudio V3102D,DIP-8,BBD two-phase clock driver; external timing RC still to be added
-U5,1,Coolaudio V3207D,DIP-8,1024-stage BBD; anti-alias and reconstruction filters still to be completed
+U4,1,Coolaudio V3102D,DIP-8,BBD two-phase clock driver with 180k/68pF timing network
+U5,1,Coolaudio V3207D,DIP-8,1024-stage BBD with biased input and summed/shunted output filter
 U6,1,Texas Instruments LM386N-1,DIP-8,Mono headphone amplifier; verify with dummy loads
 R_A,1,10k 0.1% metal-film resistor,Axial DIN0207,555 astable fixed resistor
 RKEY01A-RKEY20B,40,E96 0.1% metal-film resistors,Axial DIN0207,Two-resistor series/parallel combination per note in keyboard_values.csv
@@ -14,7 +14,7 @@ R_BBD_BIAS1-R_BBD_BIAS2,2,47k 1% resistors,Axial DIN0207,BBD input bias divider
 R_BBD_OUT1-R_BBD_OUT2,2,5.6k 1% resistors,Axial DIN0207,BBD output mixing
 R_BBD_SH1-R_BBD_SH2,2,100k 1% resistors,Axial DIN0207,BBD output shunts
 R_DRIVE_GAIN,1,10k 1% resistor,Axial DIN0207,Drive-stage gain resistor to VREF
-R_HP_TIP-R_HP_RING,2,100 ohm resistors,Axial DIN0207,Separate headphone channel isolation
+R_HP_TIP-R_HP_RING,2,10 ohm resistors,Axial DIN0207,Separate 10 ohm headphone channel isolation
 R_ZOBEL,1,10 ohm resistor,Axial DIN0207,Series Zobel network with C_ZOBEL
 R_AUDIO_BIAS,1,100k 1% resistor,Axial DIN0207,VREF bias for VCO audio coupling
 C_TIMING,1,10nF C0G/NP0 capacitor,Through-hole disc,555 timing capacitor; place close to pins 2 and 6
@@ -23,7 +23,7 @@ C_VREF,1,10uF electrolytic,Radial,VREF buffer decoupling
 C_DEC1-C_DEC6,6,100nF ceramic capacitors,Through-hole,Local IC supply decoupling
 C_BOOST,1,10uF electrolytic,Radial,Boost output local bulk bypass
 C_BBD_IN,1,10uF/16V electrolytic,Radial,BBD input AC coupling
-C_BBD_WET,1,220nF film/ceramic capacitor,Through-hole,BBD output wet-node filtering
+C_BBD_WET,1,220nF film/ceramic capacitor,Through-hole,BBD output shunt capacitor from BBD_SUM to AGND
 C_BYPASS,1,10uF/10V electrolytic,Radial,LM386 pin 7 bypass
 C_AMP_IN,1,1uF coupling capacitor,Radial/film,LM386 input coupling
 C_HP_OUT,1,220uF/10V electrolytic,Radial,Positive terminal toward LM386 pin 5
@@ -57,3 +57,4 @@ R_AP4_IN,1,47k 1% metal-film resistor,Axial DIN0207,All-pass input-to-inverting 
 R_AP4_FB,1,47k 1% metal-film resistor,Axial DIN0207,All-pass output feedback to inverting node
 R_AP4_RC,1,33k 1% metal-film resistor,Axial DIN0207,All-pass RC input resistor
 C_AP4,1,10nF film/C0G capacitor,Through-hole disc,All-pass RC phase network capacitor to VREF
+R_WET_BIAS,1,100k 1% metal-film resistor,Axial DIN0207,Provides VREF DC bias to the AC-coupled BBD wet/phaser input
