@@ -60,6 +60,18 @@ def load_footprint(footprint_id: str):
 
 
 def size_for(footprint_id: str) -> tuple[float, float]:
+    if footprint_id == "Package_TO_SOT_SMD:SOT-563":
+        return 3.0, 2.5
+    if footprint_id == "Inductor_SMD:L_Coilcraft_XxL4030":
+        return 5.0, 5.0
+    if footprint_id == "Inductor_SMD:L_0805_2012Metric":
+        return 2.2, 1.5
+    if footprint_id == "Capacitor_SMD:C_1206_3216Metric":
+        return 3.2, 1.8
+    if footprint_id == "Capacitor_SMD:C_0603_1608Metric":
+        return 1.8, 1.0
+    if footprint_id == "Resistor_SMD:R_0603_1608Metric":
+        return 1.8, 1.0
     if footprint_id.startswith("Package_DIP:DIP-14"):
         return 10.5, 20.5
     if footprint_id.startswith("Package_DIP:DIP-8"):
@@ -222,8 +234,13 @@ def main():
         "P1": (20, 8, 0), "P2": (45, 8, 0), "P3": (70, 8, 0),
         "P4": (95, 8, 0), "P5": (120, 8, 0),
         "J2": (8, 18, 0), "J3": (142, 15, 180),
-        "BT1": (10, 82, 0), "SW1": (30, 82, 0), "U7": (60, 82, 0),
-        "P6": (82, 82, 0), "J5": (142, 88, 0),
+        "BT1": (10, 82, 0), "SW1": (30, 82, 0), "U7": (50, 82, 0), "L1": (56, 82, 0),
+        "C_BOOST_IN": (45, 82, 0), "C_BOOST_OUT1": (62, 82, 0),
+        "C_BOOST_OUT2": (68, 82, 0), "R_BOOST_TOP": (74, 88, 0),
+        "R_BOOST_BOTTOM": (80, 88, 0), "R_EN_PULLDOWN": (45, 88, 0),
+        "FB1": (74, 82, 0), "C_ANALOG_BULK": (82, 82, 0),
+        "C_ANALOG_HF": (88, 82, 0),
+        "P6": (15, 52, 0), "J5": (142, 88, 0),
         # Light-coupled LFO depth network
         "Q1": (96, 80, 0), "D1": (116, 78, 0),
         "LDR_BBD": (109, 71, 0), "LDR_PH1": (116, 71, 0),
