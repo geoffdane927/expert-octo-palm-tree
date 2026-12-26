@@ -1,40 +1,31 @@
-# First-pass connection plan — revised 20-note / 9V / headphone version
-
-This is a wiring guide, not a verified production netlist. Confirm every IC pin against the exact manufacturer datasheet before wiring.
+# 2×AA / 5V connection plan (engineering proposal, not a production netlist)
 
 ## Power
-- One 9V PP3 battery via snap lead and 2-pin header J1.
-- J2 is a panel power switch in series with battery positive.
-- +9V feeds CD40106B, MN3102/MN3207 and LM386N-1 within their datasheet limits.
-- Generate a quiet VREF near half-supply for the single-supply audio op-amp stages; do not assume AGND and VREF are interchangeable.
-- 100 nF local decoupling at every IC; bulk electrolytic at power entry.
-- Remove the old 2×AA holder and external boost module entirely.
+- BT1: two AA cells in series, nominal 3.0V alkaline / 2.4V NiMH.
+- SW1 in series with battery positive.
+- U7: low-noise boost converter, input covering depleted two-cell voltage, regulated 5.0V output. Select the exact IC/module only after load-current and efficiency calculations. The 5V rail must not sag below 4V at the BBD/LM386 during headphone peaks.
+- Add input/output bulk capacitors and high-frequency bypass per converter datasheet. Validate an LC/ferrite post-filter; avoid placing switching node under the VCO/audio area.
+- U1 CD40106B, U2/U5 MCP6004-I/P, U3 MN3102 or V3102D, U4 MN3207 or V3207D, U6 LM386N-1 all use the specified 5V rail within their ratings.
+- Create VREF≈2.5V using a low-noise divider and buffered reference. All single-supply audio stages bias around VREF. AGND remains the actual return, not VREF.
+- 100nF at every IC supply pin pair; bulk 100uF near BBD and headphone amplifier.
 
-## 20-note pitch VCO
-- U1A (CD40106B) is the RC relaxation oscillator. Timing capacitor from input to AGND; timing resistor network from output to input.
-- Each of 20 key pads switches one calibrated pitch resistor into the timing network when touched by the stylus connected to KEY COMMON.
-- Keyboard range: A3, A#3, B3, C4, C#4, D4, D#4, E4, F4, F#4, G4, G#4, A4, A#4, B4, C5, C#5, D5, D#5, E5.
-- Use 1% resistors; values must be calculated for the final timing capacitor and calibrated against a tuner. The previous 13-note table must not be reused unchanged.
-- Add a fixed series resistor so a shorted key contact cannot damage U1.
+## Oscillator and 20-key pitch ladder
+- U1A CD40106B RC oscillator. Use C0G/NP0 timing capacitor and 1% resistors.
+- Each key pad connects through the wired stylus to the selected pitch resistance. Add a defined idle bias and series protection.
+- Keys A3, A#3, B3, C4, C#4, D4, D#4, E4, F4, F#4, G4, G#4, A4, A#4, B4, C5, C#5, D5, D#5, E5.
+- Use a global tune trim and individual calibration provisions. Do not publish nominal resistor values as final until calibrated on assembled prototypes. Target ±10 cents after calibration.
 
-## Modulation and BBD
-- U1B is a slow LFO. CHORUS controls modulation depth into the MN3102 clock control node.
-- U3 MN3102 drives U4 MN3207. Follow exact datasheets for clock pins, bias, supply and maximum clock frequency.
-- Add BBD input pre-emphasis/anti-alias and output de-emphasis/reconstruction filters.
-- DELAY adjusts wet return/feedback. A fixed resistor must limit feedback; the pot must not short BBD output to input.
-- One BBD provides short delay/chorus only.
+## Effects
+- DRIVE: MCP6004 gain stage followed by antiparallel 1N4148 soft/hard clipping network; limit current.
+- PHASER: four all-pass sections with LFO sweep and wet/dry mix. Bias all audio nodes to VREF.
+- BBD: U3 clock driver generates the two phases for U4. U4 runs from 5V (MN3207 operating range 4–10V). Use datasheet bias and VGG connection. Add input anti-alias/pre-emphasis and output reconstruction/de-emphasis filters.
+- DELAY adjusts wet/feedback path; a fixed resistor limits feedback. CHORUS modulates clock frequency with bounded depth. Confirm clock remains within 10–200kHz MN3207 operating range.
 
-## Phaser and overdrive
-- DRIVE controls preamp gain. Antiparallel 1N4148 diodes clip the signal; a series resistor limits diode current.
-- PHASER controls wet/dry mix through four all-pass sections and an LFO sweep. Two TL074 packages are budgeted.
-- Bias the TL074 stages around VREF and verify input common-mode/output swing on a single 9V rail.
-- Mix dry and wet paths before the headphone amplifier.
+## Headphones
+- P5 MASTER feeds LM386N-1 input. Follow TI datasheet for bypass, gain and output stability components.
+- Output coupling capacitor selected from 32Ω load and required bass cutoff; do not blindly reuse 220uF without calculation.
+- Mono to TRS tip and ring through separate isolation resistors; sleeve AGND.
+- Verify clipping, oscillation, noise, and safe maximum listening level with 32Ω and 64Ω headphones.
 
-## Headphone output
-- P5 MASTER feeds U6 LM386N-1 through the recommended input coupling/bias network.
-- Implement the LM386 datasheet's bypass and output stability components; AC-couple the output as specified.
-- Feed TRS tip and ring from the mono output through separate 100–220 ohm resistors; sleeve to AGND.
-- Start with MASTER at minimum and validate with 32-ohm headphones. The LM386 can produce levels that may damage hearing.
-
-## Key pad pitch resistor calibration
-Use a tuner and adjust each key's 1% resistor against equal temperament after the oscillator is built. Do not treat nominal theoretical values as production values: Schmitt threshold, capacitor tolerance and board leakage all affect pitch.
+## Important
+This file is a block-level connection plan, not a complete pin-by-pin netlist. The production schematic must be generated and checked against the exact selected device datasheets.
