@@ -66,6 +66,8 @@ def size_for(footprint_id: str) -> tuple[float, float]:
         return 10.5, 11.5
     if footprint_id.startswith("Resistor_THT:"):
         return 11.5, 3.5
+    if footprint_id.startswith("Capacitor_THT:CP_Radial_D8"):
+        return 10.0, 12.0
     if footprint_id.startswith("Capacitor_THT:CP_Radial_D6.3"):
         return 8.0, 9.5
     if footprint_id.startswith("Capacitor_THT:CP_Radial"):
@@ -219,14 +221,14 @@ def main():
         # Panel and external connectors
         "P1": (20, 8, 0), "P2": (45, 8, 0), "P3": (70, 8, 0),
         "P4": (95, 8, 0), "P5": (120, 8, 0),
-        "J2": (8, 18, 0), "J3": (142, 18, 0),
+        "J2": (8, 18, 0), "J3": (142, 15, 0),
         "BT1": (10, 82, 0), "SW1": (30, 82, 0), "U7": (60, 82, 0),
         "P6": (82, 82, 0), "J5": (142, 88, 0),
         # Light-coupled LFO depth network
-        "Q1": (96, 80, 0), "D1": (116, 80, 0),
-        "LDR_BBD": (109, 74, 0), "LDR_PH1": (116, 74, 0),
-        "LDR_PH2": (123, 74, 0), "LDR_PH3": (109, 86, 0),
-        "LDR_PH4": (123, 86, 0),
+        "Q1": (96, 80, 0), "D1": (116, 78, 0),
+        "LDR_BBD": (109, 71, 0), "LDR_PH1": (116, 71, 0),
+        "LDR_PH2": (123, 71, 0), "LDR_PH3": (109, 85, 0),
+        "LDR_PH4": (123, 85, 0),
         # Local supply decoupling at each IC
         "C_DEC1": (20, 42, 0), "C_DEC2": (50, 42, 0),
         "C_DEC3": (90, 42, 0), "C_DEC4": (20, 70, 0),
