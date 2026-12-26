@@ -33,7 +33,7 @@ P3,1,100k Alpha RV09 9mm linear panel potentiometer,Connector_JST:JST_PH_B3B-PH-
 P4,1,100k Alpha RV09 9mm linear panel potentiometer,Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical,Drive gain; connect with 3-pin JST-PH cable
 P5,1,100k Alpha RV09 9mm audio/log panel potentiometer,Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical,Master headphone level; connect with 3-pin JST-PH cable
 TP01-TP20,20,Exposed copper touch pads,Custom Synth:TouchPad SMD footprint,Front-side stylus contact pads; no separate bought component
-J2,1,2-pin stylus lead connector,Through-hole header,Stylus lead connects to KEY_TIMING
+J2,1,2-pin JST-PH stylus cable connector,Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,Two-wire tethered conductive stylus; pin 1 KEY_TIMING and pin 2 AGND
 J3,1,CUI SJ1-3533NG 3.5mm TRS jack,Through-hole horizontal,Mono duplicated to tip and ring through separate isolation resistors
 J4-J5,2,Single-pin KEY_DISCH interconnect,Custom Synth:KeyDisch footprint,J4 on keyboard daughterboard and J5 on mainboard
 PCB-KB,1,2-layer FR4 keyboard daughterboard,151x96mm target,20 front copper pads and 40 rear-side precision resistors; route/DRC still being validated
