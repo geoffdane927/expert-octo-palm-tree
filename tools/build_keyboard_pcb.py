@@ -135,17 +135,18 @@ def main():
     interboard_nets = {
         "1": "+5V_A", "2": "AGND", "3": "AMP_OUT", "4": "KEY_DISCH",
     }
-    for ref, fp_name, x, y in (
-        ("J10", "PinHeader_1x04_P2.54mm_Vertical", 5.5, 8.0),
-        ("J11", "PinHeader_1x02_P2.54mm_Vertical", 145.5, 8.0),
-        ("J12", "PinHeader_1x02_P2.54mm_Vertical", 5.5, 84.0),
-        ("J13", "PinHeader_1x02_P2.54mm_Vertical", 145.5, 84.0),
+    for ref, fp_name, x, y, rotation in (
+        ("J10", "PinHeader_1x04_P2.54mm_Vertical", 8.2, 8.0, 90),
+        ("J11", "PinHeader_1x02_P2.54mm_Vertical", 144.5, 8.0, 0),
+        ("J12", "PinHeader_1x02_P2.54mm_Vertical", 6.5, 84.0, 0),
+        ("J13", "PinHeader_1x02_P2.54mm_Vertical", 144.5, 84.0, 0),
     ):
         header = load_fp(HEADER_LIB, fp_name)
         header.SetFPIDAsString(f"Connector_PinHeader_2.54mm:{fp_name}")
         header.SetReference(ref)
         header.SetValue("BOARD LINK HEADER" if ref == "J10" else "MECHANICAL HEADER")
         header.SetPosition(vec(x, y))
+        header.SetOrientationDegrees(rotation)
         header.Flip(header.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
         board.Add(header)
         for pad in header.Pads():

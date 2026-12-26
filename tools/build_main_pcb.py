@@ -256,18 +256,18 @@ def main():
     interboard_nets = {
         "1": "+5V_A", "2": "AGND", "3": "AMP_OUT", "4": "KEY_DISCH",
     }
-    for ref, fp_id, x, y in (
-        ("J10", socket4, 5.5, 8.0),
-        ("J11", socket2, 145.5, 8.0),
-        ("J12", socket2, 5.5, 84.0),
-        ("J13", socket2, 145.5, 84.0),
+    for ref, fp_id, x, y, rotation in (
+        ("J10", socket4, 8.2, 8.0, 90),
+        ("J11", socket2, 144.5, 8.0, 0),
+        ("J12", socket2, 6.5, 84.0, 0),
+        ("J13", socket2, 144.5, 84.0, 0),
     ):
         fp = load_footprint(fp_id)
         fp.SetReference(ref)
         fp.SetValue("BOARD LINK SOCKET" if ref == "J10" else "MECHANICAL SOCKET")
         fp.Reference().SetLayer(pcbnew.F_Fab)
         fp.Value().SetLayer(pcbnew.F_Fab)
-        place_component(fp, ref, fp_id, x, y, 0, occupied, bounds_cache)
+        place_component(fp, ref, fp_id, x, y, rotation, occupied, bounds_cache)
         board.Add(fp)
         for pad in fp.Pads():
             net_name = interboard_nets.get(pad.GetNumber()) if ref == "J10" else None
