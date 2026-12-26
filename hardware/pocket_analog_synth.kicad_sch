@@ -1784,7 +1784,7 @@
 
 (symbol (lib_id "Synth:INDUCTOR2") (at 120.65 265.43 0) (unit 1) (in_bom yes) (on_board yes) (fields_autoplaced) (uuid f9f9f9f9-9999-4999-8999-000000000201)
  (property "Reference" "L1" (id 0) (at 133.35 259.08 0) (effects (font (size 1 1))))
- (property "Value" "4.7uH XEL4030" (id 1) (at 133.35 271.78000000000003 0) (effects (font (size 1 1))))
+ (property "Value" "4.7uH LPS4018-472MRC" (id 1) (at 133.35 271.78000000000003 0) (effects (font (size 1 1))))
  (property "Footprint" "Inductor_SMD:L_Coilcraft_LPS4018" (id 2) (at 120.65 265.43 0) (effects (font (size 1 1)) hide))
  (property "Datasheet" "~" (id 3) (at 120.65 265.43 0) (effects (font (size 1 1)) hide))
  (pin "1" (uuid f9f9f9f9-9999-4999-8999-000000000202))
