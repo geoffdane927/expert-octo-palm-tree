@@ -23,6 +23,7 @@ A battery-powered, monophonic analogue stylus synthesizer inspired by the origin
 - [Build sequence](docs/BUILD_SEQUENCE.md)
 - [Prototype test plan](docs/TEST_PLAN.md)
 - [Manufacturing release checklist](docs/RELEASE_CHECKLIST.md)
+- [Independent design review and remaining blockers](hardware/REVIEW_NOTES.md)
 - [PCB status](hardware/PCB_STATUS.md)
 - [Existing KiCad placement concept](hardware/pocket_analog_synth.kicad_pcb)
 
