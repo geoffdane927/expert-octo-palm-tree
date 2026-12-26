@@ -30,6 +30,8 @@ jobs:
           cat hardware/sym-lib-table
           test -s "$GITHUB_WORKSPACE/hardware/Synth.kicad_sym"
           head -n 3 /usr/share/kicad/symbols/Device.kicad_sym
+          kicad-cli --help
+          kicad-cli sym export svg --help
           mkdir -p /tmp/standard-symbol-check
           kicad-cli sym export svg --output /tmp/standard-symbol-check --symbol R /usr/share/kicad/symbols/Device.kicad_sym
           test -s /tmp/standard-symbol-check/R_unit1.svg
