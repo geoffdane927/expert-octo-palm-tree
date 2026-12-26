@@ -58,7 +58,6 @@ R_AP4_FB,1,47k 1% metal-film resistor,Axial DIN0207,All-pass output feedback to 
 R_AP4_RC,1,33k 1% metal-film resistor,Axial DIN0207,All-pass RC input resistor
 C_AP4,1,10nF film/C0G capacitor,Through-hole disc,All-pass RC phase network capacitor to VREF
 R_WET_BIAS,1,100k 1% metal-film resistor,Axial DIN0207,Provides VREF DC bias to the AC-coupled BBD wet/phaser input
-R_WET_BIAS,1,100k 1% metal-film resistor,Axial DIN0207,Provides VREF DC bias to the AC-coupled BBD wet/phaser input
 U8,1,Texas Instruments TLC555CP,PDIP-8,Low-frequency modulation oscillator
 P1,1,500k linear potentiometer,Panel mount plus 3-pin lead,Delay-time adjustment
 P2,1,100k linear potentiometer,Panel mount plus 3-pin lead,Chorus/phaser modulation depth
