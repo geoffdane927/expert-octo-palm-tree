@@ -112,8 +112,8 @@ def main():
     board.GetDesignSettings().SetBoardThickness(mm(1.6))
     nets = {}
 
-    # Board outline: 151 x 96 mm, sized for the 155 x 96 x 35 mm enclosure.
-    corners = [(0, 0), (151, 0), (151, 96), (0, 96), (0, 0)]
+    # Board outline: 151 x 92 mm, sized to fit inside the 155 x 96 x 35 mm enclosure.
+    corners = [(0, 0), (151, 0), (151, 92), (0, 92), (0, 0)]
     for a, b in zip(corners, corners[1:]):
         add_edge(board, a, b)
 
@@ -167,7 +167,7 @@ def main():
     j4.SetFPIDAsString("Synth:KeyDisch")
     j4.SetReference("J4")
     j4.SetValue("KEY_DISCH")
-    j4.SetPosition(vec(142, 90))
+    j4.SetPosition(vec(142, 88))
     board.Add(j4)
     assign_pad_nets(board, j4, "J4", pin_nets, nets)
 
@@ -212,14 +212,14 @@ def main():
         else:
             raise RuntimeError(f"Unknown topology for note {row['note']}: {topology}")
 
-        bus_y = 60 if group == 0 else 90
+        bus_y = 60 if group == 0 else 88
         add_track(board, keydisch_net, pcbnew.B_Cu, [r2p2, (x, bus_y)])
 
     # Common KEY_DISCH buses, joined at the right edge and brought to J4.
     add_track(board, keydisch_net, pcbnew.B_Cu, [(12, 60), (148, 60)])
-    add_track(board, keydisch_net, pcbnew.B_Cu, [(12, 90), (148, 90)])
-    add_track(board, keydisch_net, pcbnew.B_Cu, [(148, 60), (148, 90)])
-    add_track(board, keydisch_net, pcbnew.B_Cu, [(148, 90), xy(pad(j4, "1"))])
+    add_track(board, keydisch_net, pcbnew.B_Cu, [(12, 88), (148, 88)])
+    add_track(board, keydisch_net, pcbnew.B_Cu, [(148, 60), (148, 88)])
+    add_track(board, keydisch_net, pcbnew.B_Cu, [(148, 88), xy(pad(j4, "1"))])
 
     pcbnew.SaveBoard(str(OUT), board)
     print(f"Generated {OUT}")
