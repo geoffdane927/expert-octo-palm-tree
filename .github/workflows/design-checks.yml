@@ -18,6 +18,7 @@ jobs:
       - name: Regenerate 20-key resistor network
         run: |
           python tools/keyboard_values.py --output /tmp/keyboard_values.csv
+          diff -u hardware/keyboard_values.csv /tmp/keyboard_values.csv
           python - <<'PY'
           import csv
           with open('/tmp/keyboard_values.csv', newline='') as f:
