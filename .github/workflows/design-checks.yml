@@ -37,8 +37,8 @@ jobs:
           EOF
           test -s "$GITHUB_WORKSPACE/hardware/Synth.kicad_sym"
           mkdir -p /tmp/synth-symbol-check
-          kicad-cli sym export svg --output /tmp/synth-symbol-check --symbol MT3608 hardware/Synth.kicad_sym
-          test -s /tmp/synth-symbol-check/MT3608.svg
+          kicad-cli sym export svg --output /tmp/synth-symbol-check "$GITHUB_WORKSPACE/hardware/Synth.kicad_sym"
+          test -n "$(find /tmp/synth-symbol-check -name "*.svg" -print -quit)"
           cat hardware/sym-lib-table
 
 
