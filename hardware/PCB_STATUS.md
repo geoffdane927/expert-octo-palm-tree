@@ -1,35 +1,20 @@
-# PCB status — HOLD / superseded placement concept
+# PCB status — HOLD / redesign required
 
-## Target
-- 155 × 96 × 35mm approximate enclosure.
-- 20 stylus touch pads A3–E5.
-- Two AA cells.
-- 5.2V nominal TPS61023 boost module.
-- TLC555CP keyboard oscillator, MCP6004 audio stages, V3102D/V3207D BBD and LM386N-1 headphone stage.
-- Five panel controls and 3.5mm TRS output.
+## New design direction
+The obsolete placement-only board is not used as the basis for manufacturing. The current schematic-led design is in `hardware/pocket_analog_synth.kicad_sch` and includes named nets for U1–U7 plus the 20-note keyboard's 40 individual resistor components.
 
-## Existing board status
+## Required board layout
+- Board target: approximately 151 × 92 mm, two-layer FR-4.
+- Keyboard: 20 exposed copper touch pads on the top/front side; each pad routes to its dedicated two-resistor network and then to KEY_DISCH.
+- Keep U1 TLC555 and its 10nF timing capacitor, R_A and key network physically close; keep KEY_TIMING short and isolated from boost switching nodes.
+- Place the TPS61023 module at the far power edge. Keep its input/output capacitor loops short and keep boost switch-current return away from AGND/VREF and BBD input.
+- Put U2/U3 audio op-amps and their local decoupling in the quiet analog zone.
+- Place U4/U5 clock/BBD together; keep CP1/CP2 traces short and separated from the high-impedance input and VREF.
+- Place U6/3.5mm jack at the audio edge; keep LM386 output and headphone return away from the VCO and BBD input.
+- Use through-hole DIN0207 resistors and DIP packages as currently selected. Verify the exact Adafruit module pad spacing/order and the chosen headphone jack footprint before routing.
+- Use a continuous AGND return plane with a single controlled connection to the boost power return; no arbitrary split-plane cuts under signals.
 
-hardware/pocket_analog_synth.kicad_pcb is an earlier **placement-only concept** built around the now-superseded CD40106 idea. It has no routed electrical connections and no matching schematic. It does not implement the TLC555 timing node, 40-resistor key network, verified boost pinout, complete BBD application circuit, phaser, chorus or headphone stage. It is not safe to manufacture.
+## Release gate
+The current `hardware/pocket_analog_synth.kicad_pcb` remains the old placement-only concept and is **obsolete**. Do not order it. A new board must be generated from the current schematic, fully routed, and pass KiCad DRC with zero unconnected items and no clearance/short/open errors. Gerbers, drill files, BOM/position exports and mechanical fit check are still outstanding.
 
-## Work completed in repository
-
-- Revised architecture to TLC555 key-selectable astable oscillator.
-- Added a pin-level reference circuit and 20-note precision resistor calculations.
-- Added revised parts selection, build sequence and prototype test documentation.
-- Added unit tests and GitHub Actions checks for the resistor generator.
-
-## Required before a board can be released
-
-1. Draw a complete native KiCad schematic with verified symbol pins and values.
-2. Add all key pads and 40 resistor footprints; connect the probe to KEY_TIMING.
-3. Add the full VREF, audio, phaser, BBD clock/filter, LM386, power and protection circuits.
-4. Assign verified footprints, including the exact Adafruit module connector footprint/pad order.
-5. Place battery holder, jack, pots, switch and stylus connector against a dimensioned enclosure.
-6. Generate netlist from schematic and reconcile every pad/net.
-7. Route both copper layers, review return currents, clearances, thermal reliefs and test points.
-8. Run KiCad ERC/DRC; resolve every error and review all warnings.
-9. Generate Gerbers, drill files, BOM and assembly drawings from the release revision.
-10. Fabricate and bench-test a prototype before production.
-
-**Release state: NOT APPROVED. Do not order the existing PCB.**
+The schematic itself is being validated with KiCad CLI in GitHub Actions. A successful schematic parse/netlist export is not a PCB DRC pass and does not validate the analog circuit or a physical prototype.
