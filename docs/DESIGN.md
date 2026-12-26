@@ -1,68 +1,70 @@
-# Pocket Analog Synth — 2×AA production-intent design
+# Pocket Analog Synth — 2×AA design brief
 
 ## Mechanical and playing layout
 
-Target enclosure envelope: **155 × 96 × 35 mm overall**, inspired by the original Stylophone. PCB outline target 151 × 92 mm, subject to enclosure and battery-holder fit. Keyboard: 20 chromatic copper pads from **A3 through E5** (12 white positions and 8 black positions), played with a wired conductive stylus. The stylus lead plugs into a keyed 2-pin header. Place pads in a conventional piano layout with consistent spacing and enough exposed copper area for reliable contact. Add a small guard/ground border around the key field and keep boost-converter switching traces away from it.
+Target enclosure: **155 × 96 × 35 mm overall**. PCB outline target: 151 × 92 mm, still subject to a real enclosure and battery-holder fit check. The keyboard has 20 chromatic exposed-copper pads from **A3 through E5**, played with a wired conductive stylus. Use consistent key spacing, a durable ENIG finish and a defined idle state for the stylus input. Keep converter switching currents away from the oscillator timing node, key field and BBD input.
 
-## Power architecture: two AA cells
+## Power architecture
 
-Use **2×AA alkaline or NiMH cells in series**. Nominal input is 3.0V alkaline or 2.4V NiMH; design for the full discharge range. A boost converter creates a regulated **5.0V analogue rail**. Do not use the old 9V PP3 arrangement.
+Use **2×AA alkaline or NiMH cells in series** (nominal 3.0 V alkaline / 2.4 V NiMH). The selected boost module baseline is the **Adafruit MiniBoost 5V / TPS61023, product 4654**. Its output is specified as approximately **5.2 V**, not exactly 5.000 V. Its input range supports the two-cell voltage range, but available output current depends on cell voltage, cell internal resistance and efficiency. Do not assume the advertised 1 A output is available from two AA cells.
 
-Use a low-noise boost stage with adequate input-current capability at depleted-cell voltage. A switching converter is electrically noisy: give it its own input/output capacitors, an LC or ferrite/RC post-filter as validated, a compact switching-current loop, and a separate quiet analogue return. Put the converter near the battery connector and far from the VCO, stylus pads, BBD input and headphone input. The 5V rail must remain in regulation during loud headphone transients. Add reverse-polarity protection, an accessible power switch, bulk capacitance and 100nF local bypass at each IC.
+The module has VIN, GND, 5V and EN connections. Confirm the pad order from the exact module's silkscreen before wiring or freezing the PCB connector footprint. Its EN input is active high. The current generic 1×4 PCB connector is only a placement concept, not a validated pinout.
 
-The 5V rail is compatible with the MN3200-series BBD (MN3207 operating range 4–10V) and MN3102/V3102 clock driver (4–10V), and with the LM386 (minimum 4V). Use **MCP6004-I/P DIP-14** low-voltage op-amps instead of TL074: MCP6004 is designed for low-voltage single-supply operation and is available in a hand-solderable through-hole package. The 5V analogue reference is approximately 2.5V, buffered and bypassed; it is a signal bias reference, not the power ground.
+Keep the boost module near the battery connector and away from the VCO, stylus pads, BBD input and headphone input. Validate an LC/ferrite post-filter and grounding strategy with an oscilloscope. The final circuit needs reverse-polarity protection, local decoupling and a documented current budget. The module's 5.2 V output is within the stated supply range of the selected MCP6004, V3102D/V3207D and LM386N-1 parts, but all connected parts and signal swings must be checked against their exact datasheets.
+
+Use **MCP6004-I/P DIP-14** low-voltage op-amps instead of TL074. It is a 1.8–6.0 V, rail-to-rail, 1 MHz general-purpose op amp. Its 0.6 V/µs slew rate and 1 MHz gain-bandwidth mean it must not be assumed suitable for every gain/filter stage. The final schematic must allocate enough channels and verify bandwidth, slew rate, output swing and stability. A second package may be needed.
+
+Generate a quiet signal reference around half the analogue rail (about 2.6 V from a 5.2 V supply), buffered and bypassed. This is a signal bias reference, not power ground. Keep AGND return currents controlled.
 
 ## Audio signal chain
 
-20-note CD40106B RC oscillator -> tone-shaping filter -> DRIVE gain/diode clipping -> four-stage PHASER all-pass network -> MN3207/V3207 BBD delay line with input/output filtering -> dry/wet mixer -> LM386N-1 headphone driver -> 3.5mm TRS socket. Mono output is sent to tip and ring through separate resistors. No speaker.
+Intended signal path:
 
-The MN3207 is a 1024-stage BBD with a maximum delay around 51.2ms at the lowest specified clock rate; this is useful for chorus/flanging and short slap, not long repeats. Use a current-production V3207D/V3102D pair if sourcing permits; do not design around unverified vintage NOS stock. Verify the exact manufacturer's pinout and application circuit before freezing the schematic.
+20-note CD40106B RC oscillator → tone-shaping filter → DRIVE gain/diode clipping → four-stage PHASER all-pass network → V3102D clock driver + V3207D BBD delay line and filters → dry/wet mix → LM386N-1 headphone amplifier → 3.5 mm TRS jack.
 
-## Pitch and playability requirements
+The Coolaudio V3207D is a 1024-stage BBD with 2.56–51.2 ms delay range and 4–10 V supply range. Pair it with the V3102D clock driver and use the manufacturer's application circuit, biasing and pinout. Do not mix V3102D with unrelated MN3000-series BBDs. The short delay is suitable for chorus/flanging and short slap, not long echo repeats.
 
-A CD40106 RC oscillator is inexpensive but its pitch depends on thresholds, timing capacitor, resistor tolerance, leakage and supply. The key resistor values are **not production-calibrated by calculation alone**. Design for:
-- one global tuning trimmer covering oscillator reference pitch;
-- 1% resistor network with individual per-note calibration pads/trim provision;
-- a stable low-leakage timing capacitor (C0G/NP0);
-- high input impedance at the key contact and a defined idle state so an open stylus does not squeal or drift;
-- note-to-note tuning within ±10 cents after calibration across A3–E5;
-- no double-trigger or audible pitch jumps when the stylus moves between adjacent keys;
-- contact surfaces with durable ENIG or other suitable finish; test wear and oxidation.
+## Pitch and playability
 
-Consider an optional small glide/portamento control only if it does not compromise note tracking. The basic instrument is monophonic and should play one note at a time.
+The CD40106 RC oscillator is inexpensive, but frequency depends on Schmitt thresholds, capacitor value, resistor tolerance, loading, leakage, temperature and supply. The included hardware/pitch_targets.csv and tools/pitch_table.py use a simplified 2.2RC approximation to create starting values only. They are not calibrated resistor values and must not be treated as final tuning data.
+
+Design for:
+- global tuning adjustment;
+- individual per-note calibration provision;
+- stable low-leakage C0G/NP0 timing capacitor;
+- high-impedance key sensing and a defined no-touch state;
+- all 20 notes within ±10 cents after calibration;
+- no missed notes, double-triggering or unstable pitch while moving between pads.
+
+The actual oscillator topology and note-selection network must be captured in a complete schematic before resistor values and footprints are frozen.
 
 ## Headphone stage
 
-Use LM386N-1 in DIP-8 as a low-part-count headphone driver, powered from the regulated 5V rail (the part's specified minimum supply is 4V). Feed from MASTER volume through the recommended input coupling network. Include the datasheet-recommended bypass and output stability network, output coupling capacitor selected for 32Ω low-frequency response, and separate series resistors to TRS tip/ring. Sleeve is analogue ground. Verify no oscillation with 32Ω/64Ω headphones, check output noise and distortion, and limit maximum level. Master volume must power up at minimum or use a sensible attenuation arrangement to avoid startling headphone pops.
+Use LM386N-1 DIP-8 only after checking its datasheet circuit. Its specified supply range is 4–12 V, so the nominal 5.2 V rail is within range. It is a mono power amplifier, not a headphone-specific IC. Calculate the output coupling capacitor and isolation resistors for the intended 32 Ω and 64 Ω loads. Include the recommended bypass and stability network, measure DC offset and oscillation, and limit maximum listening level. Mono is duplicated to TRS tip and ring through separate resistors; sleeve is AGND.
 
-## Effects controls
+## Controls and effects
 
-- DELAY 100k linear: wet return/feedback, with fixed feedback limiting.
-- CHORUS 100k linear: LFO-to-BBD clock modulation depth.
-- PHASER 100k linear: wet mix/sweep depth.
-- DRIVE 100k audio: preamp gain into antiparallel 1N4148 clipping.
-- MASTER 10k audio: headphone level.
+- DELAY: wet return/feedback with a fixed feedback limit.
+- CHORUS: bounded LFO-to-BBD clock modulation depth.
+- PHASER: wet mix/sweep depth.
+- DRIVE: preamp gain into an antiparallel 1N4148 clipping network with current limiting.
+- MASTER: headphone level control.
 
-Use four MCP6004 op-amp channels across the phaser/filter/mixer stages as allocated in the final schematic; add a second DIP-14 MCP6004 if the verified design needs more stages. Keep audio levels within the op-amp input/output range around the 2.5V reference.
+The final circuit must define actual potentiometer values/tapers, all filter values, VREF implementation, BBD biasing, clock range and channel allocation. These are not yet frozen.
 
 ## Hand assembly
 
-- DIP-14/DIP-8 ICs in sockets where practical.
-- Axial 1/4W resistors, radial electrolytic/film/ceramic capacitors, TO-92 transistors, DO-35 diodes.
-- Through-hole 2.54mm headers for battery holder, stylus lead, switch and panel controls.
-- Use larger 0.8mm drills and generous spacing; label polarity and pin 1.
-- Exposed key pads are bare finished copper areas, not soldered components.
-- Keep the boost module/power section physically separate from the audio section.
+Prefer DIP-14/DIP-8 sockets, axial resistors, radial capacitors, TO-92 transistors, DO-35 diodes and through-hole connectors. Use generous spacing, clearly mark polarity and pin 1, and keep the boost module physically separated from the audio section. The exposed keys are finished copper pads, not soldered components.
 
-## Validation required before production
+## Production validation
 
-1. Complete KiCad schematic and annotate every component/value/footprint.
-2. Verify every IC pin against the exact selected manufacturer's datasheet and build a simulation/bench prototype.
-3. Calibrate all 20 pitches; document note frequencies and cents error.
-4. Measure boost ripple at full load, BBD clock feedthrough, output noise, THD and headphone power.
-5. Test 32Ω and 64Ω headphones, low battery cutoff, alkaline and NiMH cells, and startup/shutdown pops.
-6. KiCad ERC and DRC clean, no unconnected nets, correct clearances, solder mask openings, silkscreen and test points.
-7. Verify the board fits the case with the battery holder, jack, switch and pots; confirm stylus cable strain relief.
-8. Order a small prototype run and perform an actual play test before production.
+1. Complete a pin-verified KiCad schematic and electrical netlist.
+2. Verify all IC pinouts and operating limits against the exact manufacturer datasheets.
+3. Route the PCB and run ERC/DRC; review every warning and eliminate all errors.
+4. Measure all 20 pitches and record cents error.
+5. Measure boost ripple/transients, BBD clock feedthrough, noise, THD and headphone output into 32 Ω/64 Ω loads.
+6. Test alkaline and NiMH cells at fresh and depleted voltages; measure runtime and OFF current.
+7. Verify enclosure, holder, jack, switch, controls and stylus fit.
+8. Fabricate a prototype and complete an extended play test before production.
 
-**Status: engineering proposal only, not a fabrication release.**
+**Status: engineering design brief only. The current PCB is not a manufacturing release.**
