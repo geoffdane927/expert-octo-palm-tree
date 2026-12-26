@@ -197,8 +197,12 @@ def main():
             mid = net_for(board, nets, f"KEY_MID_{i}")
             add_track(board, mid, pcbnew.B_Cu, [r1p2, r2p1])
         elif topology == "parallel":
-            add_track(board, pad_net, pcbnew.B_Cu,
-                      [r1p1, (x - 3, r1p1[1]), (x - 3, r2p1[1]), r2p1])
+            if group == 0:
+                add_track(board, pad_net, pcbnew.B_Cu,
+                          [(x - 3, r1p1[1]), (x - 3, r2p1[1]), r2p1])
+            else:
+                add_track(board, pad_net, pcbnew.B_Cu,
+                          [r1p1, (x - 3, r1p1[1]), (x - 3, r2p1[1]), r2p1])
             add_track(board, keydisch_net, pcbnew.B_Cu,
                       [r1p2, (x + 3, r1p2[1]), (x + 3, r2p2[1]), r2p2])
         else:
