@@ -78,7 +78,7 @@ P6,1,5k 10-turn Bourns 3296W trimmer,Potentiometer_THT:Potentiometer_Bourns_3296
 R_BBD_IN_FILTER,1,10k 1% resistor,Axial DIN0207,BBD input anti-alias filter series resistor
 C_BBD_IN_FILTER,1,4.7nF C0G capacitor,Disc through-hole,BBD input anti-alias filter shunt capacitor to VREF
 R_BBD_FB,1,470k 1% resistor,Axial DIN0207,Low-level BBD feedback for decaying delay repeats
-L1,1,Coilcraft XEL4030-472ME 4.7uH,Inductor_SMD:L_Coilcraft_XxL4030,Boost converter inductor; keep directly adjacent to U7
+L1,1,Coilcraft LPS4018-472MRC 4.7uH shielded 1.3A RMS 1.8A Isat,Inductor_SMD:L_Coilcraft_LPS4018,4.7uH recommended for MCP1640; keep directly adjacent to U7
 C_BOOST_IN,1,10uF 10V X7R,Capacitor_SMD:C_1206_3216Metric,Boost input bypass capacitor
 C_BOOST_OUT1-C_BOOST_OUT2,2,22uF 10V X7R each,Capacitor_SMD:C_1206_3216Metric,MCP1640 output bulk capacitance; use 10V X7R parts
 R_BOOST_TOP,1,324k 1% 0603,Resistor_SMD:R_0603_1608Metric,Sets approximately 5.13V boost output with 100k lower resistor
