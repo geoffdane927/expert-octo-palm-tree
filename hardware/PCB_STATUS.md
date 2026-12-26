@@ -1,16 +1,35 @@
-# KiCad PCB status
+# PCB status — 2×AA revision
 
-## Revised mechanical/electrical concept
-- Target instrument envelope: approximately 155 × 96 × 35 mm.
-- PCB outline concept: 151 × 92 mm, with case clearance to be verified.
-- 20 exposed-copper key pads, A3 through E5, arranged as 12 white and 8 black notes.
-- One 9V PP3 battery through a snap lead; no boost module.
-- Through-hole LM386N-1 DIP-8 output amplifier for 3.5 mm headphones.
+## Target
+- Enclosure approximately 155 × 96 × 35 mm.
+- 20 exposed-copper keys A3–E5.
+- Two AA cells in series.
+- Regulated 5V boost rail; low-voltage MCP6004 op-amps replace TL074.
+- LM386N-1 DIP-8 headphone amplifier and 3.5mm TRS output.
+- Through-hole solderable ICs/passives wherever practical.
 
-## Assembly approach
-All soldered ICs are DIP through-hole; resistors are axial; capacitors radial; transistors TO-92; diodes DO-35; external pots/switch/battery connect through 2.54 mm headers. The key pads themselves are exposed PCB copper and do not need individual soldering. Prefer IC sockets for the DIP packages.
+## Current state
+The repository KiCad PCB remains an incomplete placement concept. It does not yet represent the revised 2×AA/5V circuit correctly: the existing board has old TL074 labels, a PP3 battery connector label, and no complete converter/power layout. It has no routed copper or completed schematic.
 
-## Critical status
-**Do not order this board.** The KiCad board remains a placement-only concept with no routed copper and no completed schematic. The new 20-key layout and LM386 footprint are placement guidance only. There has been no KiCad ERC/DRC or electrical validation. The power/bias scheme, BBD support network, pitch ladder, LM386 output coupling and headphone load all need schematic capture and bench testing before fabrication.
+## Production gate — NOT CLEARED
+Do not order this PCB or call it production-ready. Missing:
+- Complete pin-by-pin KiCad schematic and verified netlist.
+- Exact boost converter selection, layout and filter design.
+- Final op-amp allocation and VREF implementation.
+- BBD reference circuit, filters and clock modulation values.
+- Calibrated 20-note pitch resistor values and tuning process.
+- Complete headphone coupling/stability network and measured 32Ω performance.
+- Routed copper, ground strategy, ERC/DRC reports and test points.
+- Mechanical fit check with holder, jack, pots, switch and stylus.
+- Prototype bench measurements, audio play test and battery-runtime test.
 
-The larger 151 × 92 mm board may exceed the earlier bare-board cost estimate. Get a live PCBWay quote; under $30 is not guaranteed.
+## Required release tests
+1. ERC/DRC with zero errors and reviewed warnings.
+2. Boost ripple and transient response at depleted AA voltage and max audio load.
+3. All 20 notes measured within ±10 cents after calibration.
+4. No audible converter whine, BBD clock bleed, oscillation or contact dropout.
+5. Headphone output checked into 32Ω and 64Ω.
+6. Battery runtime measured using alkaline and NiMH cells.
+7. Enclosure and hand-solder assembly fit verified.
+
+This is a documented engineering direction, not a manufacturing release.
