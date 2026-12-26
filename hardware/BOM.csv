@@ -1,18 +1,28 @@
 Ref,Qty,Value / Part,Package,Notes
-BT1,1,2xAA battery holder,Panel/wire leads,Two AA cells in series; fit must be checked against enclosure
-SW1,1,SPST slide switch,Panel mount,Switch battery positive; final wiring depends on selected module integration
-U7,1,Adafruit MiniBoost 5V TPS61023 PID 4654,Assembled module plus 1x4 header,Nominal 5.2V output; verify exact pad order and loaded behaviour with 2xAA
-U1,1,CD40106BE,DIP-14,CMOS Schmitt trigger oscillator/LFO; exact timing topology still to be schematized
-U2/U5,1-2,MCP6004-I/P,DIP-14,1MHz quad op amp; final channel count and suitability must be confirmed
-U3,1,Coolaudio V3102D,DIP-8,Use with V3207D family; verify manufacturer datasheet and pinout
-U4,1,Coolaudio V3207D,DIP-8,1024-stage BBD; 4-10V operating range; verify reference circuit
-U6,1,LM386N-1,DIP-8,4-12V supply range; headphone output still requires load/stability validation
-Q1-Q2,2,2N3904,TO-92,Provisional only; populate only if required by final schematic
-D1-D2,2,1N4148,DO-35,Overdrive clipping pair; series current limiting required
-P1-P4,4,100k linear/audio potentiometer,Panel mount plus PCB/wire terminals,DELAY CHORUS PHASER DRIVE; taper to be finalized
-P5,1,10k audio potentiometer,Panel mount plus PCB/wire terminals,MASTER headphone level; taper to be finalized
-J1,1,2-pin battery input,2.54mm header,Polarity keyed or clearly marked
-J2,1,2-pin stylus input,2.54mm header,Key common and signal return must be defined in schematic
-J3,1,3.5mm TRS jack,Through-hole,Mono duplicated to L/R through separate isolation resistors
-R/C,1 lot,Resistors and capacitors,Through-hole,Pitch network, BBD filters, VREF, converter filtering and decoupling; exact values not yet frozen
-PCB,1,2-layer FR4 151x92mm,PCBWay,Current PCB is placement-only; no fabrication quote or manufacturing release
+BT1,1,2xAA battery holder,Panel/wire leads,Two AA cells in series; fit and polarity must be checked
+SW1,1,SPST slide switch,Panel mount,Disconnect battery positive
+U7,1,Adafruit MiniBoost 5V TPS61023 PID 4654,Assembled module,5.2V nominal; VIN GND 5V EN pads; current limited by cell voltage
+U1,1,Texas Instruments TLC555CP,PDIP-8,CMOS low-power 555 VCO; active part; 2V to 15V supply
+RA,1,10.0k 0.1% metal-film resistor,Axial DIN0207,555 astable fixed resistor
+RB1-RB40,40,E96 0.1% metal-film resistors,Axial DIN0207,Two-resistor series/parallel combination per note in hardware/keyboard_values.csv
+CT,1,10nF C0G/NP0 1% timing capacitor,Radial or through-hole disc,Keep directly beside TLC555 pins 2/6 and ground
+U2,1,MCP6004-I/P,DIP-14,1.8V to 6V quad RRIO op amp; VREF buffer and audio preamp
+U3,1,MCP6004-I/P,DIP-14,Four all-pass phaser stages; check 1MHz GBW and signal range
+U4,1,Coolaudio V3102D,DIP-8,Two-phase BBD clock generator; use exact application circuit
+U5,1,Coolaudio V3207D,DIP-8,1024-stage BBD; 4V to 10V supply; short delay only
+U6,1,LM386N-1,DIP-8,Mono headphone power amp; output coupling and stability network required
+U8,1,TLC555CP,PDIP-8,Optional LFO for clock modulation; do not fit until chorus circuit is finalized
+Q1-Q4,4,2N5457 or selected low-leakage JFET,TO-92,Only if validated as matched voltage-controlled resistors for swept phaser/chorus
+D1-D2,2,1N4148,DO-35,Antiparallel drive clipping; current-limiting resistor required
+P1,1,150k linear potentiometer,Panel mount,Delay clock timing range; validate against V3102 clock limits
+P2,1,100k linear potentiometer,Panel mount,Chorus depth; LFO/JFET circuit pending validation
+P3,1,100k linear potentiometer,Panel mount,Phaser wet/dry mix
+P4,1,100k linear potentiometer,Panel mount,Drive gain
+P5,1,10k audio/log potentiometer,Panel mount,Master headphone level
+J1,1,2-pin battery connector,Through-hole,Keyed or polarity-marked
+J2,1,Stylus lead connector,Through-hole,Probe wired to KEY_TIMING
+J3,1,3.5mm TRS headphone jack,Through-hole,Mono duplicated to left/right with isolation resistors
+C_LOCAL,1 lot,100nF ceramic decouplers,Radial/through-hole,One per IC supply pair placed locally
+C_BULK,1 lot,10uF and 100uF electrolytics,Radial,Power entry and BBD local bypass
+R/C_AUDIO,1 lot,Through-hole resistors and capacitors,Axial/radial,Exact values to be frozen with full effects schematic
+PCB,1,2-layer FR4,151x92mm target,Current board is obsolete placement concept; new board must be laid out from schematic
