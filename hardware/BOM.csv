@@ -21,7 +21,7 @@ C_TIMING,1,10nF C0G/NP0 capacitor,Through-hole disc,555 timing capacitor; place 
 C_CTRL,1,10nF ceramic capacitor,Through-hole,TLC555 pin 5 to AGND
 C_VREF,1,10uF electrolytic,Radial,VREF buffer decoupling
 C_DEC1-C_DEC6,6,100nF ceramic capacitors,Through-hole,Local IC supply decoupling
-C_BOOST,1,10uF electrolytic,Radial,Boost output local bulk bypass
+C_BOOST,1,10uF electrolytic,Capacitor_THT:CP_Radial_D5.0mm_P2.00mm,Analog rail bulk bypass after ferrite bead
 C_BBD_IN,1,10uF/16V electrolytic,Radial,BBD input AC coupling
 C_BBD_WET,1,15nF C0G/film capacitor,Disc through-hole,Reconstruction filter for approximately 3.8kHz cutoff
 C_BYPASS,1,10uF/10V electrolytic,Radial,LM386 pin 7 bypass
@@ -85,5 +85,4 @@ R_BOOST_TOP,1,768k 1% 0603,Resistor_SMD:R_0603_1608Metric,Sets 5.16V boost outpu
 R_BOOST_BOTTOM,1,100k 1% 0603,Resistor_SMD:R_0603_1608Metric,Boost feedback divider lower resistor
 R_EN_PULLDOWN,1,100k 1% 0603,Resistor_SMD:R_0603_1608Metric,Pulls boost VIN/EN switched node low when power switch is off
 FB1,1,600 ohm at 100MHz ferrite bead 0805,Inductor_SMD:L_0805_2012Metric,Isolates switching ripple from the analog 5V rail
-C_ANALOG_BULK,1,10uF 10V X7R,Capacitor_SMD:C_1206_3216Metric,Analog rail bulk decoupling after ferrite bead
 C_ANALOG_HF,1,100nF 50V X7R,Capacitor_SMD:C_0603_1608Metric,Analog rail high-frequency decoupling after ferrite bead
