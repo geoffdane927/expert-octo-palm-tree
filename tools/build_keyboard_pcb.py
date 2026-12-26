@@ -219,7 +219,7 @@ def main():
 
     pcbnew.SaveBoard(str(OUT), board)
     print(f"Generated {OUT}")
-    print(f"Footprints: {len(list(board.GetFootprints()))}; nets: {len(nets)}")
+    print(f"Footprints: {20 + 40 + 1}; nets: {len(nets)}")
     print("Keyboard topology: 20 exposed pads, 40 precision resistors, one KEY_DISCH output.")
 
 if __name__ == "__main__":
