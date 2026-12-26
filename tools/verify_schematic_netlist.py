@@ -150,7 +150,7 @@ def main() -> None:
     expect_value("C_BOOST_IN", "10uF 10V X7R")
     expect_value("C_BOOST_OUT1", "22uF 10V X7R")
     expect_value("C_BOOST_OUT2", "22uF 10V X7R")
-    expect_value("R_BOOST_TOP", "768k 1%")
+    expect_value("R_BOOST_TOP", "931k 1%")
     expect_value("R_BOOST_BOTTOM", "100k 1%")
     expect_value("R_EN_PULLDOWN", "100k 1%")
     expect_value("FB1", "600R@100MHz ferrite bead")
