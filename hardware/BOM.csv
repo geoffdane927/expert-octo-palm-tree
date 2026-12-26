@@ -1,0 +1,16 @@
+Ref,Qty,Value / Part,Package,Notes,Est. unit USD
+U1,1,CD40106B,PDIP-14,Schmitt inverter VCO and LFO,0.35
+U2,2,TL074,PDIP-14,Quad JFET op amp; two packages for phaser/filter/buffers,0.55
+U3,1,MN3102,PDIP-8,BBD clock driver; verify genuine compatible stock,2.50
+U4,1,MN3207,PDIP-8,1024-stage BBD; verify genuine compatible stock,3.50
+Q1-Q2,2,2N3904,TO-92,Gain/buffer stages,0.10
+D1-D2,2,1N4148,DO-35,Overdrive clipping,0.04
+P1-P4,4,100k potentiometer,PCB mount,DELAY CHORUS PHASER DRIVE,0.35
+P5,1,10k audio potentiometer,PCB mount,MASTER volume,0.45
+J1,1,3.5mm TRS jack,PCB mount,Mono duplicated to L/R,0.45
+J2,1,2-pin battery input,2.54mm header,2xAA holder wires to boost module,0.08
+J3,1,2-pin 9V input,2.54mm header,From external 3V-to-9V boost module,0.08
+J4,1,2-pin probe header,2.54mm header,KEY COMMON and AGND,0.05
+R/C,1 lot,1% resistors and capacitors,THT,Key pitch values and BBD filters/decoupling,3.00
+PSU,1,3V-to-9V boost module,Off-board module,Low-noise module rated for analogue load,1.50
+PCB,1,2-layer FR4 100x70mm,PCBWay,Bare board estimate only; shipping excluded,5.00
