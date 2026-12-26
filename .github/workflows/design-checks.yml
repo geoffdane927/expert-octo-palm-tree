@@ -6,24 +6,25 @@ on:
   workflow_dispatch:
 
 jobs:
-  pitch-table:
+  engineering-checks:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Run pitch-table tests
+      - name: Run unit tests
         run: python -m unittest discover -s tests -v
-      - name: Regenerate and verify 20-note targets
+      - name: Regenerate 20-key resistor network
         run: |
-          python tools/pitch_table.py --output /tmp/pitch_targets.csv
+          python tools/keyboard_values.py --output /tmp/keyboard_values.csv
           python - <<'PY'
           import csv
-          with open('/tmp/pitch_targets.csv', newline='') as f:
+          with open('/tmp/keyboard_values.csv', newline='') as f:
               rows = list(csv.DictReader(f))
           assert len(rows) == 20
-          assert rows[0]['note'] == 'A3'
-          assert rows[-1]['note'] == 'E5'
-          print('20-note pitch target table verified')
+          assert rows[0]['note'] == 'A3' and rows[-1]['note'] == 'E5'
+          worst = max(abs(float(r['model_error_cents'])) for r in rows)
+          assert worst < 0.2, worst
+          print(f'20-note keyboard math verified; worst nominal error {worst:.4f} cents')
           PY
