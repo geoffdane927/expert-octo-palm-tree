@@ -125,12 +125,13 @@ def main():
             resistor.SetFPIDAsString(f"Resistor_THT:{RES_FP}")
             resistor.SetReference(ref)
             resistor.SetValue(row["r1_ohms"] if suffix == "A" else row["r2_ohms"])
-            resistor.SetPosition(vec(x, cy))
-            resistor.SetOrientationDegrees(90)
-            resistor.SetLayer(pcbnew.B_Cu)
-            resistor.Reference().SetLayer(pcbnew.B_SilkS)
-            resistor.Value().SetLayer(pcbnew.B_Fab)
+            # The DIN0204 footprint origin is pad 1. Place it with a
+            # 7.62mm offset, then mirror around that origin so the two
+            # through-hole pads occupy [x, x+7.62] on the rear face.
+            resistor.SetPosition(vec(x + 7.62, cy))
+            resistor.SetOrientationDegrees(0)
             board.Add(resistor)
+            resistor.Flip(resistor.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
             assign_pad_nets(board, resistor, ref, pin_nets, nets)
 
     # One-wire KEY_DISCH connection to the main analog board.
