@@ -16,7 +16,7 @@ The native KiCad schematic is now at `hardware/pocket_analog_synth.kicad_sch`. I
 | 7 | DISCH | KEY_DISCH |
 | 8 | VDD | +5V_A |
 
-C_TIMING must connect KEY_TIMING to AGND; C_CTRL must connect CTRL_CAP to AGND. R_A = 10k from +5V_A to KEY_DISCH. Stylus J2 pin 1 connects KEY_TIMING. The 20 pad nets each connect to KEY_DISCH through their individual resistor pair.
+C_TIMING = 10nF from KEY_TIMING to AGND; C_CTRL = 10nF from CTRL_CAP to AGND. R_A = 10k from +5V_A to KEY_DISCH. Stylus J2 pin 1 connects KEY_TIMING. The 20 physical touch pads each connect to KEY_DISCH through their individual resistor pair. J4 and J5 are the single-wire KEY_DISCH daughterboard/mainboard interconnects.
 
 ### U2 — MCP6004 VREF / drive / mix (DIP-14)
 | Pin | Function | Net |
