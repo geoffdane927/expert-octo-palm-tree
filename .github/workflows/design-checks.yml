@@ -152,6 +152,26 @@ jobs:
             /tmp/keyboard_frontend_drc.rpt
           if-no-files-found: warn
 
+      - name: Export Gerber, drill and assembly files
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/fab/main /tmp/fab/keyboard
+          LAYERS="F.Cu,B.Cu,F.Mask,B.Mask,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,Edge.Cuts,F.Fab,B.Fab"
+          kicad-cli pcb export gerbers --output /tmp/fab/main/ --layers "$LAYERS" hardware/pocket_analog_synth.kicad_pcb
+          kicad-cli pcb export drill --output /tmp/fab/main/ --format excellon --excellon-units mm --excellon-separate-th --generate-map --map-format pdf hardware/pocket_analog_synth.kicad_pcb
+          kicad-cli pcb export pos --output /tmp/fab/main/assembly.csv --format csv --units mm --side both hardware/pocket_analog_synth.kicad_pcb
+          kicad-cli pcb export gerbers --output /tmp/fab/keyboard/ --layers "$LAYERS" hardware/keyboard_frontend.kicad_pcb
+          kicad-cli pcb export drill --output /tmp/fab/keyboard/ --format excellon --excellon-units mm --excellon-separate-th --generate-map --map-format pdf hardware/keyboard_frontend.kicad_pcb
+          find /tmp/fab -type f -printf '%p %s bytes\\n'
+          test "$(find /tmp/fab -type f | wc -l)" -ge 20
+
+      - name: Upload fabrication outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: pocket-analog-synth-fabrication-files
+          path: /tmp/fab/
+          if-no-files-found: error
+
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
 
