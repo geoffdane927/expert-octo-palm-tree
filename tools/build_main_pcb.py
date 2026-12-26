@@ -259,7 +259,7 @@ def main():
     for ref, fp_id, x, y, rotation in (
         ("J10", socket4, 8.2, 8.0, 90),
         ("J11", socket2, 144.5, 8.0, 0),
-        ("J12", socket2, 6.5, 84.0, 0),
+        ("J12", socket2, 8.0, 88.0, 90),
         ("J13", socket2, 144.5, 84.0, 0),
     ):
         fp = load_footprint(fp_id)
