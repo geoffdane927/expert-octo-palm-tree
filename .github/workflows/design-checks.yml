@@ -20,7 +20,8 @@ jobs:
       - name: Validate native schematic and export netlist
         run: |
           kicad-cli version
-          kicad-cli sch export netlist --output /tmp/pocket_synth.net hardware/pocket_analog_synth.kicad_sch
+          cp hardware/pocket_analog_synth.kicad_sch /tmp/pocket_synth.kicad_sch
+          kicad-cli sch export netlist --format kicadxml --output /tmp/pocket_synth.net /tmp/pocket_synth.kicad_sch
           test -s /tmp/pocket_synth.net
           grep -q 'KEY_TIMING' /tmp/pocket_synth.net
           grep -q 'KEY_DISCH' /tmp/pocket_synth.net
