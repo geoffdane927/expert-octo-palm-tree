@@ -30,7 +30,7 @@ jobs:
           cat hardware/sym-lib-table
           test -s "$GITHUB_WORKSPACE/hardware/Synth.kicad_sym"
           mkdir -p /tmp/synth-symbol-check
-          kicad-cli sym export svg --output /tmp/synth-symbol-check Synth
+          kicad-cli sym export svg --output /tmp/synth-symbol-check "$GITHUB_WORKSPACE/hardware/Synth.kicad_sym"
           test -n "$(find /tmp/synth-symbol-check -name "*.svg" -print -quit)"
           cat hardware/sym-lib-table
 
