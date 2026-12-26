@@ -119,6 +119,44 @@ def main() -> None:
             if ref not in values:
                 raise AssertionError(f"Missing phaser component {ref}")
 
+    # Discrete TPS61023 converter: switched 2xAA input, 5.16V output and
+    # ferrite-isolated analog rail.
+    for pin, net in {
+        1: "BOOST_FB", 2: "BAT_SW", 3: "BAT_SW",
+        4: "AGND", 5: "BOOST_SW", 6: "+5V_RAW",
+    }.items():
+        expect("U7", pin, net)
+    expect("L1", 1, "BAT_SW")
+    expect("L1", 2, "BOOST_SW")
+    expect("C_BOOST_IN", 1, "BAT_SW")
+    expect("C_BOOST_IN", 2, "AGND")
+    for ref in ("C_BOOST_OUT1", "C_BOOST_OUT2"):
+        expect(ref, 1, "+5V_RAW")
+        expect(ref, 2, "AGND")
+    expect("R_BOOST_TOP", 1, "+5V_RAW")
+    expect("R_BOOST_TOP", 2, "BOOST_FB")
+    expect("R_BOOST_BOTTOM", 1, "BOOST_FB")
+    expect("R_BOOST_BOTTOM", 2, "AGND")
+    expect("R_EN_PULLDOWN", 1, "BAT_SW")
+    expect("R_EN_PULLDOWN", 2, "AGND")
+    expect("FB1", 1, "+5V_RAW")
+    expect("FB1", 2, "+5V_A")
+    expect("C_ANALOG_BULK", 1, "+5V_A")
+    expect("C_ANALOG_BULK", 2, "AGND")
+    expect("C_ANALOG_HF", 1, "+5V_A")
+    expect("C_ANALOG_HF", 2, "AGND")
+    expect_value("U7", "TPS61023 5.16V BOOST CONVERTER")
+    expect_value("L1", "1uH XEL4030")
+    expect_value("C_BOOST_IN", "10uF 10V X7R")
+    expect_value("C_BOOST_OUT1", "22uF 10V X7R")
+    expect_value("C_BOOST_OUT2", "22uF 10V X7R")
+    expect_value("R_BOOST_TOP", "768k 1%")
+    expect_value("R_BOOST_BOTTOM", "100k 1%")
+    expect_value("R_EN_PULLDOWN", "100k 1%")
+    expect_value("FB1", "600R@100MHz ferrite bead")
+    expect_value("C_ANALOG_BULK", "10uF 10V X7R")
+    expect_value("C_ANALOG_HF", "100nF 50V X7R")
+
     # Output and power connectors are present and electrically assigned.
     expect("J3", "T", "HEADPHONE_TIP")
     expect("J3", "R", "HEADPHONE_RING")
