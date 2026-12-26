@@ -99,7 +99,7 @@ def main():
         group = (i - 1) // 10
         x = 12 + 14 * col
         pad_y = 10 if group == 0 else 25
-        r1_y, r2_y = ((40, 52) if group == 0 else (68, 80))
+        r1_y, r2_y = ((44, 56) if group == 0 else (68, 80))
 
         tp_ref = f"TP{i:02d}"
         tp = load_fp(TOUCH_LIB, "TouchPad")
