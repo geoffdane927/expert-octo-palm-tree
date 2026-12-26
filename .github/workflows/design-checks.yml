@@ -42,6 +42,7 @@ jobs:
           grep -q 'KEY_DISCH' /tmp/pocket_synth.net
           grep -q 'BBD_CP1' /tmp/pocket_synth.net
           grep -q 'AMP_OUT' /tmp/pocket_synth.net
+          python ../tools/verify_schematic_netlist.py /tmp/pocket_synth.net
           kicad-cli sch export pdf --output /tmp/pocket_synth.pdf pocket_analog_synth.kicad_sch
           kicad-cli sch erc --output /tmp/pocket_synth_erc.rpt pocket_analog_synth.kicad_sch
       - name: Build and autoroute keyboard daughterboard
