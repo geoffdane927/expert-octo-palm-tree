@@ -92,14 +92,23 @@ def main():
     for a, b in zip(corners, corners[1:]):
         add_edge(board, a, b)
 
+    # Four M2 mounting holes align this board with the main PCB on 5mm standoffs.
+    for ref, x, y in (("H1", 5, 5), ("H2", 146, 5), ("H3", 5, 87), ("H4", 146, 87)):
+        hole = load_fp(FP_ROOT / "MountingHole.pretty", "MountingHole_2.2mm_M2")
+        hole.SetFPIDAsString("MountingHole:MountingHole_2.2mm_M2")
+        hole.SetReference(ref)
+        hole.SetValue("M2 MOUNT")
+        hole.SetPosition(vec(x, y))
+        board.Add(hole)
+
     # Two rows of ten large, exposed stylus pads. Precision resistors sit on
     # the rear face so the front remains a clean, playable touch surface.
     for i, row in enumerate(values, start=1):
         col = (i - 1) % 10
         group = (i - 1) // 10
-        x = 12 + 14 * col
+        x = 14 + 13.5 * col
         pad_y = 10 if group == 0 else 25
-        r1_y, r2_y = ((44, 56) if group == 0 else (68, 80))
+        r1_y, r2_y = ((44, 56) if group == 0 else (68, 77))
 
         tp_ref = f"TP{i:02d}"
         tp = load_fp(TOUCH_LIB, "TouchPad")
@@ -127,7 +136,7 @@ def main():
     j4.SetFPIDAsString("Synth:KeyDisch")
     j4.SetReference("J4")
     j4.SetValue("KEY_DISCH")
-    j4.SetPosition(vec(142, 88))
+    j4.SetPosition(vec(138, 87))
     board.Add(j4)
     assign_pad_nets(board, j4, "J4", pin_nets, nets)
 
