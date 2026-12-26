@@ -36,8 +36,8 @@ def main() -> None:
 
     # VCO, 20-note key-discharge network and physical calibration trim.
     for pin, net in {
-        1: "AGND", 2: "KEY_TIMING", 3: "VCO_OUT", 4: "+5V_A",
-        5: "CTRL_CTRL", 6: "KEY_TIMING", 7: "KEY_DISCH", 8: "+5V_A",
+        1: "AGND", 2: "KEY_TIMING", 3: "VCO_SQUARE", 4: "+5V_A",
+        5: "CTRL_CAP", 6: "KEY_TIMING", 7: "KEY_DISCH", 8: "+5V_A",
     }.items():
         expect("U1", pin, net)
     expect("R_A", 1, "RA_TRIM")
