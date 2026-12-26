@@ -1,4 +1,4 @@
-(kicad_symbol_lib (version 20250114) (generator "kicad_symbol_editor") (generator_version "9.0.8")
+(kicad_symbol_lib (version 20241209) (generator "kicad_symbol_editor") (generator_version "9.0")
 (symbol "TLC555" (exclude_from_sim no) (pin_numbers hide) (pin_names (offset 0.5)) (in_bom yes) (on_board yes)
  (property "Reference" "U" (at 0 -13.969999999999999 0) (effects (font (size 1 1))))
  (property "Value" "TLC555" (at 0 13.969999999999999 0) (effects (font (size 1 1))))
