@@ -29,6 +29,7 @@ jobs:
           printf '(sym_lib_table\n  (lib (name "Synth") (type "KiCad") (uri "%s/hardware/Synth.kicad_sym") (options "") (descr "Pocket Analog Synth custom symbols"))\n)\n' "$GITHUB_WORKSPACE" > hardware/sym-lib-table
           cat hardware/sym-lib-table
           test -s "$GITHUB_WORKSPACE/hardware/Synth.kicad_sym"
+          python3 tools/check_symbol_library.py hardware/Synth.kicad_sym
           mkdir -p /tmp/synth-symbol-check
           kicad-cli sym upgrade --force --output /tmp/Synth_upgraded.kicad_sym "$GITHUB_WORKSPACE/hardware/Synth.kicad_sym"
           test -s /tmp/Synth_upgraded.kicad_sym
