@@ -122,12 +122,10 @@ def main() -> None:
     # Discrete TPS61023 converter: switched 2xAA input, 5.16V output and
     # ferrite-isolated analog rail.
     for pin, net in {
-        1: "BOOST_SW", 2: "AGND", 3: "BOOST_FB",
-        4: "BAT_SW", 5: "BAT_SW",
+        1: "BOOST_SW", 2: "AGND", 3: "BAT_SW",
+        4: "BOOST_FB", 5: "+5V_RAW", 6: "BAT_SW",
     }.items():
         expect("U7", pin, net)
-    expect("D2", 1, "+5V_RAW")
-    expect("D2", 2, "BOOST_SW")
     expect("D3", 1, "DRIVE_OUT")
     expect("D3", 2, "DRIVE_FB")
     expect("D4", 1, "DRIVE_FB")
@@ -151,15 +149,14 @@ def main() -> None:
     expect("C_BOOST", 2, "AGND")
     expect("C_ANALOG_HF", 1, "+5V_A")
     expect("C_ANALOG_HF", 2, "AGND")
-    expect_value("U7", "MT3608 5.2V BOOST CONVERTER")
-    expect_value("D2", "SS14 Schottky")
-    expect_value("D3", "1N4148 CLIP A")
+    expect_value("U7", "MCP1640 5.13V BOOST CONVERTER")
+        expect_value("D3", "1N4148 CLIP A")
     expect_value("D4", "1N4148 CLIP B")
-    expect_value("L1", "1uH XEL4030")
+    expect_value("L1", "4.7uH XEL4030")
     expect_value("C_BOOST_IN", "10uF 10V X7R")
     expect_value("C_BOOST_OUT1", "22uF 10V X7R")
     expect_value("C_BOOST_OUT2", "22uF 10V X7R")
-    expect_value("R_BOOST_TOP", "768k 1%")
+    expect_value("R_BOOST_TOP", "324k 1%")
     expect_value("R_BOOST_BOTTOM", "100k 1%")
     expect_value("R_EN_PULLDOWN", "100k 1%")
     expect_value("FB1", "600R@100MHz ferrite bead")
