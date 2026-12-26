@@ -13,6 +13,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install KiCad CLI
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends kicad
+      - name: Validate native schematic and export netlist
+        run: |
+          kicad-cli version
+          kicad-cli sch export netlist --output /tmp/pocket_synth.net hardware/pocket_analog_synth.kicad_sch
+          test -s /tmp/pocket_synth.net
+          grep -q 'KEY_TIMING' /tmp/pocket_synth.net
+          grep -q 'KEY_DISCH' /tmp/pocket_synth.net
+          grep -q 'BBD_CP1' /tmp/pocket_synth.net
+          grep -q 'AMP_OUT' /tmp/pocket_synth.net
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
       - name: Regenerate 20-key resistor network
