@@ -239,6 +239,7 @@ def main():
         "C_DEC1": (20, 42, 0), "C_DEC2": (50, 42, 0),
         "C_DEC3": (90, 42, 0), "C_DEC4": (20, 70, 0),
         "C_DEC5": (50, 70, 0), "C_DEC6": (85, 70, 0),
+        "C_DEC7": (145, 38, 0),
     }
 
     missing_fixed = set(fixed) - set(components)
