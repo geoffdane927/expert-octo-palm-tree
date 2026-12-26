@@ -78,7 +78,7 @@ def main() -> int:
             symbol_file = root / f"{name}.kicad_sym"
             output = root / f"{name}-svg"
             output.mkdir()
-            symbol_file.write_text(header + block + "\\n)\\n", encoding="utf-8")
+            symbol_file.write_text(header + block + "\n)\n", encoding="utf-8")
             result = subprocess.run(
                 ["kicad-cli", "sym", "export", "svg", "--output", str(output),
                  "--symbol", name, str(symbol_file)],
