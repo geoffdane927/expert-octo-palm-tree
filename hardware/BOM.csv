@@ -1,7 +1,7 @@
 Ref,Qty,Value / Part,Package,Notes
 BT1,1,2xAA series holder with 2-pin JST-PH pigtail,Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,External holder behind the PCB; use two AA alkaline or NiMH cells in series
 SW1,1,SPST mini slide switch,Button_Switch_THT:SW_DIP_SPSTx01_Slide_6.7x4.1mm_W7.62mm_P2.54mm_LowProfile,PCB-mounted top-actuated power switch; cut a small enclosure slot for the actuator
-U7,1,MT3608 2A 1.2MHz boost converter,Package_TO_SOT_SMD:SOT-23-6,2xAA to 5.2V boost stage with external SS14 Schottky; FB reference 0.6V
+U7,1,Microchip MCP1640B synchronous boost regulator,Package_TO_SOT_SMD:SOT-23-6,0.65V-start 2xAA to 5.13V synchronous boost; Microchip DS20002234D
 U1,1,Texas Instruments TLC555CP,PDIP-8,CMOS low-power 555 pitch oscillator
 U2-U3,2,MCP6004 quad op amp,DIP-14,One VREF/drive/mix; one four-stage LDR-swept all-pass phaser
 U4,1,Coolaudio V3102D,DIP-8,BBD two-phase clock driver with delay-modulated RC timing
@@ -78,14 +78,13 @@ P6,1,5k 10-turn Bourns 3296W trimmer,Potentiometer_THT:Potentiometer_Bourns_3296
 R_BBD_IN_FILTER,1,10k 1% resistor,Axial DIN0207,BBD input anti-alias filter series resistor
 C_BBD_IN_FILTER,1,4.7nF C0G capacitor,Disc through-hole,BBD input anti-alias filter shunt capacitor to VREF
 R_BBD_FB,1,470k 1% resistor,Axial DIN0207,Low-level BBD feedback for decaying delay repeats
-L1,1,Coilcraft XEL4030-102ME 1uH 9A,Inductor_SMD:L_Coilcraft_XxL4030,Boost converter inductor; keep directly adjacent to U7
+L1,1,Coilcraft XEL4030-472ME 4.7uH,Inductor_SMD:L_Coilcraft_XxL4030,Boost converter inductor; keep directly adjacent to U7
 C_BOOST_IN,1,10uF 10V X7R,Capacitor_SMD:C_1206_3216Metric,Boost input bypass capacitor
 C_BOOST_OUT1-C_BOOST_OUT2,2,22uF 10V X7R each,Capacitor_SMD:C_1206_3216Metric,Boost output capacitance per TI typical application
-R_BOOST_TOP,1,768k 1% 0603,Resistor_SMD:R_0603_1608Metric,Sets approximately 5.2V boost output with 100k lower resistor
+R_BOOST_TOP,1,324k 1% 0603,Resistor_SMD:R_0603_1608Metric,Sets approximately 5.13V boost output with 100k lower resistor
 R_BOOST_BOTTOM,1,100k 1% 0603,Resistor_SMD:R_0603_1608Metric,Boost feedback divider lower resistor
 R_EN_PULLDOWN,1,100k 1% 0603,Resistor_SMD:R_0603_1608Metric,Pulls boost VIN/EN input low when power switch is off
 FB1,1,600 ohm at 100MHz ferrite bead 0805,Inductor_SMD:L_0805_2012Metric,Isolates switching ripple from the analog 5V rail
 C_ANALOG_HF,1,100nF 50V X7R,Capacitor_SMD:C_0603_1608Metric,Analog rail high-frequency decoupling after ferrite bead
-D2,1,SS14 1A 40V Schottky diode,Diode_SMD:D_SMA,Boost rectifier; anode to SW node and cathode to 5.2V output
 D3-D4,2,1N4148 switching diode,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,Antiparallel feedback clipper pair for adjustable overdrive
 H1-H4,4,M2 2.2mm NPTH mounting holes,MountingHole:MountingHole_2.2mm_M2,Aligned holes for both boards; use M2 screws and 12mm standoffs to clear rear keyboard resistors and main-board components
