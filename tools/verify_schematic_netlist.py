@@ -1,0 +1,151 @@
+#!/usr/bin/env python3
+"""Electrical netlist assertions for the 20-note analog synth."""
+from __future__ import annotations
+
+import sys
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+
+def main() -> None:
+    if len(sys.argv) != 2:
+        raise SystemExit("Usage: verify_schematic_netlist.py <KiCad XML netlist>")
+    root = ET.parse(Path(sys.argv[1])).getroot()
+
+    pin_net: dict[tuple[str, str], str] = {}
+    values: dict[str, str] = {}
+    footprints: dict[str, str] = {}
+    for comp in root.findall("./components/comp"):
+        ref = comp.attrib["ref"]
+        values[ref] = (comp.findtext("value") or "").strip()
+        footprints[ref] = (comp.findtext("footprint") or "").strip()
+    for net in root.findall("./nets/net"):
+        name = net.attrib["name"]
+        for node in net.findall("node"):
+            pin_net[(node.attrib["ref"], node.attrib["pin"])] = name
+
+    def expect(ref: str, pin: int, net: str) -> None:
+        actual = pin_net.get((ref, str(pin)))
+        if actual != net:
+            raise AssertionError(f"{ref}.{pin}: expected {net}, got {actual}")
+
+    def expect_value(ref: str, value: str) -> None:
+        actual = values.get(ref)
+        if actual != value:
+            raise AssertionError(f"{ref}: expected value {value!r}, got {actual!r}")
+
+    # VCO, 20-note key-discharge network and physical calibration trim.
+    for pin, net in {
+        1: "AGND", 2: "KEY_TIMING", 3: "VCO_OUT", 4: "+5V_A",
+        5: "CTRL_CTRL", 6: "KEY_TIMING", 7: "KEY_DISCH", 8: "+5V_A",
+    }.items():
+        expect("U1", pin, net)
+    expect("R_A", 1, "RA_TRIM")
+    expect("R_A", 2, "+5V_A")
+    expect("P6", 1, "RA_TRIM")
+    expect("P6", 2, "KEY_DISCH")
+    expect("P6", 3, "KEY_DISCH")
+    expect_value("R_A", "7.5k")
+    expect_value("P6", "5k TUNE TRIM")
+
+    # BBD clock, input anti-aliasing, feedback and output reconstruction.
+    expect("U4", 1, "+5V_A")
+    expect("U4", 2, "BBD_CP1")
+    expect("U4", 3, "AGND")
+    expect("U4", 4, "BBD_CP2")
+    expect("U4", 5, "CLK_RC3")
+    expect("U4", 6, "CLK_RC2")
+    expect("U4", 7, "CLK_RC1")
+    expect("U4", 8, "BBD_VGG")
+    expect("U5", 1, "AGND")
+    expect("U5", 2, "BBD_CP1")
+    expect("U5", 3, "BBD_IN")
+    expect("U5", 4, "BBD_VGG")
+    expect("U5", 5, "+5V_A")
+    expect("U5", 6, "BBD_CP2")
+    expect("U5", 7, "BBD_OUT1")
+    expect("U5", 8, "BBD_OUT2")
+    expect("R_CLK", 1, "CLK_RC2")
+    expect("R_CLK", 2, "CLK_ADJ")
+    expect("P1", 1, "CLK_ADJ")
+    expect("P1", 2, "CLK_PHOTO")
+    expect("P1", 3, "CLK_PHOTO")
+    expect("LDR_BBD", 1, "CLK_PHOTO")
+    expect("LDR_BBD", 2, "CLK_RC1")
+    expect("R_LDR_LIMIT", 1, "CLK_PHOTO")
+    expect("R_LDR_LIMIT", 2, "CLK_RC1")
+    expect("C_CLK", 1, "CLK_RC1")
+    expect("C_CLK", 2, "CLK_RC3")
+    expect("C_BBD_IN", 1, "BBD_IN_RAW")
+    expect("C_BBD_IN", 2, "DRIVE_OUT")
+    expect("R_BBD_IN_FILTER", 1, "BBD_IN_RAW")
+    expect("R_BBD_IN_FILTER", 2, "BBD_IN")
+    expect("C_BBD_IN_FILTER", 1, "BBD_IN")
+    expect("C_BBD_IN_FILTER", 2, "VREF")
+    expect("R_BBD_FB", 1, "WET_MIX")
+    expect("R_BBD_FB", 2, "BBD_IN")
+    expect("C_BBD_WET", 1, "AGND")
+    expect("C_BBD_WET", 2, "BBD_SUM")
+    expect("C_BBD_COUPLE", 1, "BBD_SUM")
+    expect("C_BBD_COUPLE", 2, "WET_MIX")
+    expect("R_WET_BIAS", 1, "WET_MIX")
+    expect("R_WET_BIAS", 2, "VREF")
+    expect_value("P2", "500k CHORUS DEPTH")
+    expect_value("C_BBD_WET", "15nF")
+    expect_value("R_BBD_FB", "470k")
+    expect_value("R_BBD_IN_FILTER", "10k")
+    expect_value("C_BBD_IN_FILTER", "4.7nF")
+
+    # LFO drives the LED/LDR optocoupler; all four phaser stages are present.
+    expect("U8", 1, "AGND")
+    expect("U8", 2, "LFO_TIMING")
+    expect("U8", 3, "LFO_OUT")
+    expect("U8", 4, "+5V_A")
+    expect("U8", 5, "LFO_CTRL")
+    expect("U8", 6, "LFO_TIMING")
+    expect("U8", 7, "LFO_DISCH")
+    expect("U8", 8, "+5V_A")
+    expect("P2", 1, "LFO_LED_NODE")
+    expect("P2", 2, "LFO_DEPTH_OUT")
+    expect("P2", 3, "LFO_DEPTH_OUT")
+    expect("Q1", 1, "AGND")
+    expect("Q1", 2, "Q1_BASE")
+    expect("Q1", 3, "LED_K")
+    expect("D1", 1, "LED_A")
+    expect("D1", 2, "LED_K")
+    for stage in range(1, 5):
+        for ref in (f"LDR_PH{stage}", f"R_AP{stage}_IN", f"R_AP{stage}_FB",
+                    f"R_AP{stage}_RC", f"C_AP{stage}"):
+            if ref not in values:
+                raise AssertionError(f"Missing phaser component {ref}")
+
+    # Output and power connectors are present and electrically assigned.
+    expect("J2", 1, "KEY_TIMING")
+    expect("J2", 2, "AGND")
+    expect("J5", 1, "KEY_DISCH")
+    expect("BT1", 1, "BAT_RAW")
+    expect("BT1", 2, "AGND")
+    expect("SW1", 1, "BAT_RAW")
+    expect("SW1", 2, "BAT_SW")
+    if not footprints.get("SW1"):
+        raise AssertionError("SW1 must have a real PCB footprint")
+
+    # The keyboard daughterboard is 20 pads plus 40 precision resistors.
+    for i in range(1, 21):
+        tp = f"TP{i:02d}"
+        if tp not in values:
+            raise AssertionError(f"Missing touch pad {tp}")
+        expect(tp, 1, f"KEY_PAD_{i}")
+        for suffix in ("A", "B"):
+            ref = f"RKEY{i:02d}{suffix}"
+            if ref not in values:
+                raise AssertionError(f"Missing keyboard resistor {ref}")
+            for pin in (1, 2):
+                if (ref, str(pin)) not in pin_net:
+                    raise AssertionError(f"Unconnected keyboard resistor pad {ref}.{pin}")
+
+    print("Schematic netlist verified: VCO trim, 20 keys, BBD delay/chorus, swept phaser, drive and output.")
+
+
+if __name__ == "__main__":
+    main()
