@@ -66,6 +66,24 @@ jobs:
           /usr/bin/python3 tools/build_main_pcb.py /tmp/pocket_synth.net
           test -s /tmp/pocket_analog_synth.dsn
 
+      - name: Autoroute and DRC-check main PCB
+        run: |
+          "$FREEROUTING_BIN" -de "/tmp/pocket_analog_synth.dsn+hardware/pocket_analog_synth.kicad_pro+hardware/pocket_analog_synth.kicad_pcb" -do /tmp/pocket_analog_synth.ses --router.autorouter.max_passes=60 --router.max_threads=4
+          test -s /tmp/pocket_analog_synth.ses
+          /usr/bin/python3 tools/import_freerouting.py hardware/pocket_analog_synth.kicad_pcb /tmp/pocket_analog_synth.ses
+          kicad-cli pcb drc --exit-code-violations --output /tmp/pocket_analog_synth_drc.rpt hardware/pocket_analog_synth.kicad_pcb
+
+      - name: Upload main PCB and DRC report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pocket-analog-synth-main-pcb
+          path: |
+            hardware/pocket_analog_synth.kicad_pcb
+            /tmp/pocket_analog_synth_drc.rpt
+            /tmp/pocket_analog_synth.ses
+          if-no-files-found: warn
+
       - name: Build and autoroute keyboard daughterboard
         run: |
           /usr/bin/python3 -c 'import pcbnew; print(pcbnew.GetBuildVersion())'
