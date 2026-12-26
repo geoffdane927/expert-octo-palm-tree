@@ -198,7 +198,7 @@
 (symbol "NPN3" (pin_names (offset 0.5)) (pin_numbers hide) (in_bom yes) (on_board yes)
  (property "Reference" "Q" (at 0 -10.16 0) (effects (font (size 1 1))))
  (property "Value" "2N3904" (at 0 10.16 0) (effects (font (size 1 1))))
- (property "Footprint" "Synth:TO92_Inline" (at 0 0 0) (effects (font (size 1 1)) (hide yes)))
+ (property "Footprint" "Package_TO_SOT_THT:TO-92_Inline" (at 0 0 0) (effects (font (size 1 1)) (hide yes)))
  (property "Datasheet" "~" (at 0 0 0) (effects (font (size 1 1)) (hide yes)))
  (symbol "NPN3_0_1" (rectangle (start -5.08 -7.62) (end 5.08 7.62) (stroke (width 0.254) (type default)) (fill (type background))))
  (symbol "NPN3_1_1"
