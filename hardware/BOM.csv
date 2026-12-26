@@ -1,7 +1,7 @@
 Ref,Qty,Value / Part,Package,Notes
 BT1,1,2xAA battery holder,Panel/wire leads,Two AA cells in series; alkaline or NiMH; verify polarity and fit
 SW1,1,SPST slide switch,Panel mount plus 2-pin header,Connects panel power switch to BAT_RAW and BAT_SW
-U7,1,TPS61023DRLR synchronous boost converter,Package_TO_SOT_SMD:SOT-563,Discrete 1MHz 2xAA to 5.16V boost stage; TI datasheet SLVSF14B
+U7,1,MT3608 2A 1.2MHz boost converter,Package_TO_SOT_SMD:SOT-23-6,2xAA to 5.2V boost stage with external SS14 Schottky; FB reference 0.6V
 U1,1,Texas Instruments TLC555CP,PDIP-8,CMOS low-power 555 pitch oscillator
 U2-U3,2,MCP6004 quad op amp,DIP-14,One VREF/drive/mix; one four-stage LDR-swept all-pass phaser
 U4,1,Coolaudio V3102D,DIP-8,BBD two-phase clock driver with delay-modulated RC timing
@@ -81,8 +81,9 @@ R_BBD_FB,1,470k 1% resistor,Axial DIN0207,Low-level BBD feedback for decaying de
 L1,1,Coilcraft XEL4030-102ME 1uH 9A,Inductor_SMD:L_Coilcraft_XxL4030,Boost converter inductor; keep directly adjacent to U7
 C_BOOST_IN,1,10uF 10V X7R,Capacitor_SMD:C_1206_3216Metric,Boost input bypass capacitor
 C_BOOST_OUT1-C_BOOST_OUT2,2,22uF 10V X7R each,Capacitor_SMD:C_1206_3216Metric,Boost output capacitance per TI typical application
-R_BOOST_TOP,1,931k 1% 0603,Resistor_SMD:R_0603_1608Metric,Sets 5.16V boost output with 100k lower resistor
+R_BOOST_TOP,1,768k 1% 0603,Resistor_SMD:R_0603_1608Metric,Sets approximately 5.2V boost output with 100k lower resistor
 R_BOOST_BOTTOM,1,100k 1% 0603,Resistor_SMD:R_0603_1608Metric,Boost feedback divider lower resistor
-R_EN_PULLDOWN,1,100k 1% 0603,Resistor_SMD:R_0603_1608Metric,Pulls boost VIN/EN switched node low when power switch is off
+R_EN_PULLDOWN,1,100k 1% 0603,Resistor_SMD:R_0603_1608Metric,Pulls boost VIN/EN input low when power switch is off
 FB1,1,600 ohm at 100MHz ferrite bead 0805,Inductor_SMD:L_0805_2012Metric,Isolates switching ripple from the analog 5V rail
 C_ANALOG_HF,1,100nF 50V X7R,Capacitor_SMD:C_0603_1608Metric,Analog rail high-frequency decoupling after ferrite bead
+D2,1,SS14 1A 40V Schottky diode,Diode_SMD:D_SMA,Boost rectifier; anode to SW node and cathode to 5.2V output
