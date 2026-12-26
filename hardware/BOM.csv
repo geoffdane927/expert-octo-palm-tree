@@ -1,46 +1,40 @@
 Ref,Qty,Value / Part,Package,Notes
-BT1,1,2xAA battery holder,Panel/wire leads,Two AA cells in series; alkaline or NiMH; fit and polarity must be checked
-SW1,1,SPST slide switch,Panel mount,Disconnect battery positive
-U7,1,Adafruit MiniBoost 5V TPS61023 PID 4654,Assembled module,5.2V nominal; VIN GND 5V EN pads; current limited by cell voltage
-U1,1,Texas Instruments TLC555CP,PDIP-8,CMOS low-power 555 VCO; active part; 2V to 15V supply
-RA,1,10.0k 0.1% metal-film resistor,Axial DIN0207,555 astable fixed resistor
-RB1-RB40,40,E96 0.1% metal-film resistors,Axial DIN0207,Two-resistor series/parallel combination per note in hardware/keyboard_values.csv
-CT,1,10nF C0G/NP0 1% timing capacitor,Through-hole disc,Place directly beside TLC555 pins 2/6
-CCTRL,1,10nF ceramic,Radial/through-hole,TLC555 pin 5 to AGND
-CU1,1,100nF ceramic plus 1uF electrolytic,Through-hole,Local TLC555 bypass
-U2,1,Microchip MCP6004-I/P,DIP-14,VREF buffer and VCO audio preamp/mixer
-U3,1,Microchip MCP6004-I/P,DIP-14,Four fixed first-order all-pass stages
-RVREF1-RVREF2,2,47k 1% resistors,Axial DIN0207,VREF divider
-CVREF,1,47uF electrolytic plus 100nF ceramic,Radial/through-hole,VREF decoupling
-U4,1,Coolaudio V3102D,DIP-8,Two-phase BBD clock generator; exact reference timing network
-RCLK,1,180k 1% resistor,Axial DIN0207,V3102 timing resistor
-CCLK,1,68pF C0G capacitor,Through-hole/ceramic,V3102 timing capacitor
-P1,1,100k linear potentiometer,Panel mount,Delay time adjustment in series with reference timing network; validate clock limits
-U5,1,Coolaudio V3207D,DIP-8,1024-stage BBD; 4V to 10V supply; 2.56–51.2ms delay
-RBBD_BIAS,2,47k 1% resistors,Axial DIN0207,V3207 SG input bias divider
-RBBD_OUT,2,5.6k 1% resistors,Axial DIN0207,V3207 output mixing
-RBBD_SHUNT,2,100k 1% resistors,Axial DIN0207,V3207 output shunts
-CBBD_SHUNT,1,220nF film/ceramic,Through-hole,V3207 output shunt capacitor
-CBBD_COUPLE,2,10uF/16V electrolytic,Radial,V3207 SG input and AC output coupling
-CBBD_BULK,1,10uF/10V electrolytic plus 100nF ceramic,Radial/through-hole,Local BBD/clock bypass
-RPHASER,12,39k 1% metal-film resistors,Axial DIN0207,Three per first-order all-pass stage
-CPHASER,4,10nF film/ceramic capacitors,Through-hole,One per all-pass stage; use VREF bias topology
-P2,1,100k linear potentiometer,Panel mount,Chorus depth control reserved; modulation circuit not finalized
-P3,1,100k linear potentiometer,Panel mount,Phaser wet/dry mix
-P4,1,100k linear potentiometer,Panel mount,Drive gain
-RCLIP,1,1k resistor,Axial DIN0207,Limit antiparallel clipping diode current
-D1-D2,2,1N4148,DO-35,Antiparallel drive clipping pair
-U6,1,Texas Instruments LM386N-1,DIP-8,Mono headphone amplifier; test with dummy loads
-P5,1,10k audio/log potentiometer,Panel mount,Master headphone level
-CAMP_IN,1,1uF coupling capacitor,Radial/film,LM386 input coupling
-CAMP_BYPASS,1,10uF/10V electrolytic,Radial,LM386 pin 7 bypass
-CAMP_OUT,1,220uF/10V electrolytic,Radial,Positive terminal toward LM386 pin 5
-RZOBEL,1,10ohm resistor,Axial DIN0207,Series Zobel with 47nF from LM386 pin 5 to AGND
-CZOBEL,1,47nF ceramic/film,Through-hole,Series Zobel with 10ohm resistor
-RHP,2,100ohm resistors,Axial DIN0207,Separate left/right headphone isolation resistors
-J1,1,2-pin battery connector,Through-hole,Keyed or polarity-marked
-J2,1,Stylus lead connector,Through-hole,Probe wired to KEY_TIMING
+BT1,1,2xAA battery holder,Panel/wire leads,Two AA cells in series; alkaline or NiMH; verify polarity and fit
+SW1,1,SPST slide switch,Panel mount,Disconnects battery positive; wired to main PCB
+U7,1,Adafruit MiniBoost 5V TPS61023 PID 4654,Assembled module,5.2V nominal; verify pad order and battery-current behavior
+U1,1,Texas Instruments TLC555CP,PDIP-8,CMOS low-power 555 pitch oscillator
+U2-U3,2,Microchip MCP6004-I/P,DIP-14,VREF buffer, drive, mix and four fixed-phase op-amp channels
+U4,1,Coolaudio V3102D,DIP-8,BBD two-phase clock driver; external timing RC still to be added
+U5,1,Coolaudio V3207D,DIP-8,1024-stage BBD; anti-alias and reconstruction filters still to be completed
+U6,1,Texas Instruments LM386N-1,DIP-8,Mono headphone amplifier; verify with dummy loads
+R_A,1,10k 0.1% metal-film resistor,Axial DIN0207,555 astable fixed resistor
+RKEY01A-RKEY20B,40,E96 0.1% metal-film resistors,Axial DIN0207,Two-resistor series/parallel combination per note in keyboard_values.csv
+R_VREF1-R_VREF2,2,47k 1% resistors,Axial DIN0207,VREF divider
+R_BBD_BIAS1-R_BBD_BIAS2,2,47k 1% resistors,Axial DIN0207,BBD input bias divider
+R_BBD_OUT1-R_BBD_OUT2,2,5.6k 1% resistors,Axial DIN0207,BBD output mixing
+R_BBD_SH1-R_BBD_SH2,2,100k 1% resistors,Axial DIN0207,BBD output shunts
+R_DRIVE_GAIN,1,10k 1% resistor,Axial DIN0207,Drive-stage gain resistor to VREF
+R_HP_TIP-R_HP_RING,2,100 ohm resistors,Axial DIN0207,Separate headphone channel isolation
+R_ZOBEL,1,10 ohm resistor,Axial DIN0207,Series Zobel network with C_ZOBEL
+R_AUDIO_BIAS,1,100k 1% resistor,Axial DIN0207,VREF bias for VCO audio coupling
+C_TIMING,1,10nF C0G/NP0 capacitor,Through-hole disc,555 timing capacitor; place close to pins 2 and 6
+C_CTRL,1,10nF ceramic capacitor,Through-hole,TLC555 pin 5 to AGND
+C_VREF,1,10uF electrolytic,Radial,VREF buffer decoupling
+C_DEC1-C_DEC6,6,100nF ceramic capacitors,Through-hole,Local IC supply decoupling
+C_BOOST,1,10uF electrolytic,Radial,Boost output local bulk bypass
+C_BBD_IN,1,10uF/16V electrolytic,Radial,BBD input AC coupling
+C_BBD_WET,1,220nF film/ceramic capacitor,Through-hole,BBD output wet-node filtering
+C_BYPASS,1,10uF/10V electrolytic,Radial,LM386 pin 7 bypass
+C_AMP_IN,1,1uF coupling capacitor,Radial/film,LM386 input coupling
+C_HP_OUT,1,220uF/10V electrolytic,Radial,Positive terminal toward LM386 pin 5
+C_ZOBEL,1,47nF ceramic/film capacitor,Through-hole,Series with R_ZOBEL from LM386 output to AGND
+C_AUDIO_IN,1,1uF coupling capacitor,Radial/film,VCO square-wave audio coupling
+P3,1,100k linear potentiometer,Panel mount plus 3-pin lead,Phaser wet/dry blend
+P4,1,100k linear potentiometer,Panel mount plus 3-pin lead,Drive gain
+P5,1,100k audio/log potentiometer,Panel mount plus 3-pin lead,Master headphone level
+TP01-TP20,20,Exposed copper touch pads,Custom Synth:TouchPad SMD footprint,Front-side stylus contact pads; no separate bought component
+J2,1,2-pin stylus lead connector,Through-hole header,Stylus lead connects to KEY_TIMING
 J3,1,3.5mm TRS headphone jack,Through-hole,Mono duplicated to left/right through isolation resistors
-CLOCAL,1 lot,100nF ceramic decouplers,Through-hole,One at each IC supply pin pair
-CBULK,1,100uF/10V electrolytic,Radial,Power entry bulk bypass
-PCB,1,2-layer FR4,151x92mm target,Existing board is obsolete placement concept; new board must be laid out from schematic
+J4-J5,2,Single-pin KEY_DISCH interconnect,Custom Synth:KeyDisch footprint,J4 on keyboard daughterboard and J5 on mainboard
+PCB-KB,1,2-layer FR4 keyboard daughterboard,151x96mm target,20 front copper pads and 40 rear-side precision resistors; route/DRC still being validated
+PCB-MAIN,1,2-layer FR4 main audio/power PCB,Target enclosure footprint,New layout and routing still outstanding; old pocket_analog_synth.kicad_pcb is obsolete
