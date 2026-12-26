@@ -152,7 +152,7 @@ def main() -> None:
     expect_value("U7", "MCP1640B 5.13V BOOST CONVERTER")
     expect_value("D3", "1N4148 CLIP A")
     expect_value("D4", "1N4148 CLIP B")
-    expect_value("L1", "4.7uH XEL4030")
+    expect_value("L1", "4.7uH LPS4018-472MRC")
     expect_value("C_BOOST_IN", "10uF 10V X7R")
     expect_value("C_BOOST_OUT1", "22uF 10V X7R")
     expect_value("C_BOOST_OUT2", "22uF 10V X7R")
