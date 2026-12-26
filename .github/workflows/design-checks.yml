@@ -12,6 +12,8 @@ on:
 jobs:
   engineering-checks:
     runs-on: ubuntu-latest
+    env:
+      KICAD9_FOOTPRINT_DIR: /usr/share/kicad/footprints
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
