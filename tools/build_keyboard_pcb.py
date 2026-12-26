@@ -7,6 +7,7 @@ Run with the system Python that has pcbnew installed:
 from __future__ import annotations
 
 import csv
+import os
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -18,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[1]
 HW = ROOT / "hardware"
 OUT = HW / "keyboard_frontend.kicad_pcb"
 TOUCH_LIB = HW / "Synth.pretty"
-RES_LIB = Path("/usr/share/kicad/footprints/Resistor_THT.pretty")
+RES_LIB = Path(os.environ.get("KICAD9_FOOTPRINT_DIR", "/usr/share/kicad/footprints")) / "Resistor_THT.pretty"
 KEY_LIB = TOUCH_LIB
 RES_FP = "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
 TRACK_W = pcbnew.FromMM(0.30)
