@@ -799,6 +799,7 @@
 (pin "1" (uuid 11111111-1111-4111-8111-000000000197)) (pin "2" (uuid 11111111-1111-4111-8111-000000000198))
 )
 (sheet_instances (path "/" (page "1")))
+(symbol_instances 
 (path "/11111111-1111-4111-8111-000000000001" (reference "RKEY01A") (unit 1) (value "182000.000 ohm") (footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm"))
 (path "/11111111-1111-4111-8111-000000000006" (reference "RKEY01B") (unit 1) (value "953000.000 ohm") (footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm"))
 (path "/11111111-1111-4111-8111-000000000011" (reference "RKEY02A") (unit 1) (value "976.000 ohm") (footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm"))
@@ -839,7 +840,7 @@
 (path "/11111111-1111-4111-8111-000000000186" (reference "RKEY19B") (unit 1) (value "48700.000 ohm") (footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm"))
 (path "/11111111-1111-4111-8111-000000000191" (reference "RKEY20A") (unit 1) (value "169.000 ohm") (footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm"))
 (path "/11111111-1111-4111-8111-000000000196" (reference "RKEY20B") (unit 1) (value "47500.000 ohm") (footprint "Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm"))
-(symbol_instances (path "/00000000-0000-4000-8000-000000000001" (reference "U1") (unit 1) (value "TLC555CP VCO") (footprint "Package_DIP:DIP-8_W7.62mm"))
+(path "/00000000-0000-4000-8000-000000000001" (reference "U1") (unit 1) (value "TLC555CP VCO") (footprint "Package_DIP:DIP-8_W7.62mm"))
 (path "/00000000-0000-4000-8000-000000000018" (reference "U2") (unit 1) (value "MCP6004 VREF / DRIVE / MIX") (footprint "Package_DIP:DIP-14_W7.62mm"))
 (path "/00000000-0000-4000-8000-000000000047" (reference "U3") (unit 1) (value "MCP6004 FOUR-STAGE PHASER") (footprint "Package_DIP:DIP-14_W7.62mm"))
 (path "/00000000-0000-4000-8000-000000000076" (reference "U4") (unit 1) (value "Coolaudio V3102 CLOCK") (footprint "Package_DIP:DIP-8_W7.62mm"))
