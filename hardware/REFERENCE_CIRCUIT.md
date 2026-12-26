@@ -114,3 +114,18 @@ P5 MASTER: headphone level.
 ## 9. What is still not released
 
 This reference is enough to establish a corrected VCO, keyboard resistor network, VREF, BBD pin mapping and headphone interface architecture. It is not a production schematic. The exact complete BBD filters, clock modulation, LM386 stability network, op-amp pin allocation, component footprints and all PCB connectivity must be drawn in KiCad and reviewed. The existing PCB is only a placement concept and must be redesigned around this architecture.
+
+
+## 10. Datasheet-network implementation notes
+
+### V3207D / V3102D clock and BBD
+
+Use the combined Coolaudio V3207 application diagram as the source of truth. It shows the V3102D timing network (180kΩ and 68pF), 100nF decoupling at both ICs, and 10uF bulk decoupling. The V3207 input bias node uses 47kΩ/47kΩ to VCC1/ground and a 10uF coupling capacitor to the SG input. The two BBD outputs each use 5.6kΩ series mixing resistors and 100kΩ shunts to ground; the summed node has 220nF to ground and 10uF output coupling. Preserve the reference diagram's polarity and exact node order when drawing the KiCad schematic. This is the manufacturer's reference application, not a complete effects pedal circuit; add suitable anti-alias/reconstruction filtering and buffering around it.
+
+### LM386N-1 output network
+
+For the first low-gain prototype, leave pins 1 and 8 open (gain 20). Use a 10uF bypass capacitor from pin 7 to AGND. Use a 220uF/10V electrolytic output coupling capacitor with its positive terminal toward pin 5. Fit the TI-recommended Zobel network as 10Ω in series with 47nF from pin 5 to AGND. Feed TRS tip and ring through separate 100Ω isolation resistors. This creates a conservative mono headphone output; verify response and output level with 32Ω and 64Ω dummy loads. Do not raise LM386 gain or remove the isolation resistors without repeating the stability and hearing-safety tests.
+
+### Phaser topology
+
+Each first-order all-pass stage uses two equal 39kΩ resistors: one from stage input to the inverting node and one from output back to that node. The non-inverting input receives the RC phase network: 39kΩ from stage input to the non-inverting node and 10nF from that node to VREF. Cascade four stages, each with its own MCP6004 channel. This is a fixed all-pass network. The P3 pot mixes dry and phase-shifted paths. A moving notch/swept phaser is a separate future circuit and is not represented as complete.
