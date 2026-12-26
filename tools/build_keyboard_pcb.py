@@ -21,7 +21,7 @@ FP_ROOT = Path("/usr/share/kicad/footprints")
 TOUCH_LIB = HW / "Synth.pretty"
 KEY_LIB = HW / "Synth.pretty"
 RES_LIB = FP_ROOT / "Resistor_THT.pretty"
-RES_FP = "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal"
+RES_FP = "R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal"
 
 
 def mm(value: float) -> int:
@@ -118,9 +118,7 @@ def main():
             resistor.SetValue(row["r1_ohms"] if suffix == "A" else row["r2_ohms"])
             resistor.SetPosition(vec(x, cy))
             resistor.SetOrientationDegrees(90)
-            resistor.SetLayer(pcbnew.B_Cu)
-            resistor.Reference().SetLayer(pcbnew.B_SilkS)
-            resistor.Value().SetLayer(pcbnew.B_Fab)
+            resistor.Flip(resistor.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
             board.Add(resistor)
             assign_pad_nets(board, resistor, ref, pin_nets, nets)
 
