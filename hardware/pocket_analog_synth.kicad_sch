@@ -167,7 +167,7 @@
 (property "Datasheet" "~" (id 3) (at 0 0 0) (effects (font (size 1 1)) hide))
 (symbol "RESISTOR2_0_1" (rectangle (start -7.62 -3.81) (end 7.62 3.81) (stroke (width 0.254) (type default)) (fill (type background))))
 (symbol "RESISTOR2_1_1"
-(pin passive line (at -12.7 -1.27 0) (length 5.08) (name "1" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1))))
+(pin passive line (at -12.7 -1.27 0) (length 5.08) (name "1" (effects (font (size 1 1)))) (number "1" (effects (font (size 1 1)))))
 (pin passive line (at -12.7 1.27 0) (length 5.08) (name "2" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))
 )
 )
@@ -853,4 +853,4 @@
 (path "/00000000-0000-4000-8000-000000000151" (reference "J3") (unit 1) (value "3.5mm TRS HEADPHONES") (footprint "Connector_Audio:Jack_3.5mm_PJ-320A"))
 (path "/00000000-0000-4000-8000-000000000158" (reference "JKEY") (unit 1) (value "20 TOUCH PADS + KEY DISCH BUS (LOGICAL)") (footprint ""))
 )
-))
+)
