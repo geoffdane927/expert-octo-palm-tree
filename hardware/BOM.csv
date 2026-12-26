@@ -1,18 +1,18 @@
 Ref,Qty,Value / Part,Package,Notes
-BT1,1,2xAA battery holder,Panel/wire leads,Two AA cells in series; choose holder after case fit
-SW1,1,SPST slide switch,Panel mount,Switch battery positive
-U7,1,5V low-noise boost converter,Through-hole module header or validated PCB module,Input must support depleted 2-cell pack; filter output and test at full load
-U1,1,CD40106BE,DIP-14,CMOS Schmitt trigger VCO and LFO
-U2 U5,1-2,MCP6004-I/P,DIP-14,Low-voltage quad op amp; count and channels finalized in schematic
-U3,1,V3102D or MN3102,DIP-8,Use current-production V3102D where obtainable; verify datasheet/pinout
-U4,1,V3207D or MN3207,DIP-8,1024-stage BBD; verify exact datasheet and source authenticity
-U6,1,LM386N-1,DIP-8,Headphone output amplifier; 5V rail is above 4V minimum
-Q1-Q2,2,2N3904,TO-92,Optional buffer/gain stages if required by final schematic
-D1-D2,2,1N4148,DO-35,Overdrive clipping
-P1-P4,4,100k linear/audio potentiometer,Panel mount + 2.54mm header,DELAY CHORUS PHASER DRIVE
-P5,1,10k audio potentiometer,Panel mount + 2.54mm header,MASTER headphone level
-J1,1,2-pin battery input,2.54mm header,2xAA holder leads
-J2,1,2-pin stylus input,2.54mm header,KEY COMMON and AGND
-J3,1,3.5mm TRS jack,Through-hole,Mono duplicated to L/R with separate isolation resistors
-R/C,1 lot,1% axial resistors and radial capacitors,Through-hole,20 note ladder, BBD filters, VREF, converter filtering and decoupling; final values TBD
-PCB,1,2-layer FR4 151x92mm,PCBWay,Price not quoted; production design not yet complete
+BT1,1,2xAA battery holder,Panel/wire leads,Two AA cells in series; fit must be checked against enclosure
+SW1,1,SPST slide switch,Panel mount,Switch battery positive; final wiring depends on selected module integration
+U7,1,Adafruit MiniBoost 5V TPS61023 PID 4654,Assembled module plus 1x4 header,Nominal 5.2V output; verify exact pad order and loaded behaviour with 2xAA
+U1,1,CD40106BE,DIP-14,CMOS Schmitt trigger oscillator/LFO; exact timing topology still to be schematized
+U2/U5,1-2,MCP6004-I/P,DIP-14,1MHz quad op amp; final channel count and suitability must be confirmed
+U3,1,Coolaudio V3102D,DIP-8,Use with V3207D family; verify manufacturer datasheet and pinout
+U4,1,Coolaudio V3207D,DIP-8,1024-stage BBD; 4-10V operating range; verify reference circuit
+U6,1,LM386N-1,DIP-8,4-12V supply range; headphone output still requires load/stability validation
+Q1-Q2,2,2N3904,TO-92,Provisional only; populate only if required by final schematic
+D1-D2,2,1N4148,DO-35,Overdrive clipping pair; series current limiting required
+P1-P4,4,100k linear/audio potentiometer,Panel mount plus PCB/wire terminals,DELAY CHORUS PHASER DRIVE; taper to be finalized
+P5,1,10k audio potentiometer,Panel mount plus PCB/wire terminals,MASTER headphone level; taper to be finalized
+J1,1,2-pin battery input,2.54mm header,Polarity keyed or clearly marked
+J2,1,2-pin stylus input,2.54mm header,Key common and signal return must be defined in schematic
+J3,1,3.5mm TRS jack,Through-hole,Mono duplicated to L/R through separate isolation resistors
+R/C,1 lot,Resistors and capacitors,Through-hole,Pitch network, BBD filters, VREF, converter filtering and decoupling; exact values not yet frozen
+PCB,1,2-layer FR4 151x92mm,PCBWay,Current PCB is placement-only; no fabrication quote or manufacturing release
