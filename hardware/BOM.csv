@@ -20,7 +20,7 @@ R_AUDIO_BIAS,1,100k 1% resistor,Axial DIN0207,VREF bias for VCO audio coupling
 C_TIMING,1,10nF C0G/NP0 capacitor,Through-hole disc,555 timing capacitor; place close to pins 2 and 6
 C_CTRL,1,10nF ceramic capacitor,Through-hole,TLC555 pin 5 to AGND
 C_VREF,1,10uF electrolytic,Radial,VREF buffer decoupling
-C_DEC1-C_DEC6,6,100nF ceramic capacitors,Through-hole,Local IC supply decoupling
+C_DEC1-C_DEC7,7,100nF ceramic capacitors,Through-hole,Local IC supply decoupling for U1-U6 and U8
 C_BOOST,1,10uF electrolytic,Capacitor_THT:CP_Radial_D5.0mm_P2.00mm,Analog rail bulk bypass after ferrite bead
 C_BBD_IN,1,10uF/16V electrolytic,Radial,BBD input AC coupling
 C_BBD_WET,1,15nF C0G/film capacitor,Disc through-hole,Reconstruction filter for approximately 3.8kHz cutoff
