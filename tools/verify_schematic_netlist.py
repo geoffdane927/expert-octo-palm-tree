@@ -119,7 +119,7 @@ def main() -> None:
             if ref not in values:
                 raise AssertionError(f"Missing phaser component {ref}")
 
-    # Discrete TPS61023 converter: switched 2xAA input, 5.16V output and
+    # Discrete MCP1640 synchronous converter: 2xAA input, 5.13V output and
     # ferrite-isolated analog rail.
     for pin, net in {
         1: "BOOST_SW", 2: "AGND", 3: "BAT_SW",
@@ -150,7 +150,7 @@ def main() -> None:
     expect("C_ANALOG_HF", 1, "+5V_A")
     expect("C_ANALOG_HF", 2, "AGND")
     expect_value("U7", "MCP1640 5.13V BOOST CONVERTER")
-        expect_value("D3", "1N4148 CLIP A")
+    expect_value("D3", "1N4148 CLIP A")
     expect_value("D4", "1N4148 CLIP B")
     expect_value("L1", "4.7uH XEL4030")
     expect_value("C_BOOST_IN", "10uF 10V X7R")
