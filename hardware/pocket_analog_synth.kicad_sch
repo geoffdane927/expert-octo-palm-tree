@@ -1,4 +1,4 @@
-(kicad_sch (version 20231120) (generator "eeschema")
+(kicad_sch (version 20250114) (generator eeschema)
 (uuid 00000000-0000-4000-8000-000000000201)
 (paper "A2")
 (title_block (title "Pocket Stylus Analog Synth — Electrical Interface Draft") (date "2026-12-26") (rev "0.2") (company "Open hardware prototype") (comment 1 "NOT FOR FABRICATION — passive stages and PCB routing remain incomplete"))
