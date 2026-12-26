@@ -204,6 +204,10 @@ def main():
         fp = load_footprint(fp_id)
         fp.SetReference(ref)
         fp.SetValue(data["value"])
+        # Keep assembly references on Fab rather than crowding the solder-mask
+        # and component outlines on the silk layer. Values remain on Fab too.
+        fp.Reference().SetLayer(pcbnew.F_Fab)
+        fp.Value().SetLayer(pcbnew.F_Fab)
         place_component(fp, ref, fp_id, x, y, rotation, occupied, bounds_cache)
         board.Add(fp)
         footprints[ref] = fp
