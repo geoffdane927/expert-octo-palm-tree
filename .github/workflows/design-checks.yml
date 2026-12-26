@@ -68,7 +68,8 @@ jobs:
           kicad-cli sch erc --output /tmp/pocket_synth_erc.rpt /tmp/pocket_synth.kicad_sch
       - name: Generate and DRC-check routed keyboard daughterboard
         run: |
-          sudo apt-get install -y python3-pcbnew kicad-footprints
+          sudo apt-get install -y kicad-footprints
+          /usr/bin/python3 -c 'import pcbnew; print(pcbnew.GetBuildVersion())'
           /usr/bin/python3 tools/build_keyboard_pcb.py /tmp/pocket_synth.net
           kicad-cli pcb drc --output /tmp/keyboard_frontend_drc.rpt hardware/keyboard_frontend.kicad_pcb
       - name: Upload keyboard PCB and DRC report
