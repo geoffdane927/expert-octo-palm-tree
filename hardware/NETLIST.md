@@ -1,35 +1,85 @@
-# 2×AA / boost / audio connection plan
+# Electrical connection plan — TLC555 revision
 
-**This is an architecture and connection checklist, not a pin-by-pin netlist.** The repository still needs a complete schematic and verified connectivity.
+This document is a pin-level reference for the core oscillator and major IC interfaces. It is not a KiCad-generated netlist; the effects circuits and board connectivity still need to be captured in the native schematic.
+
+## U1 — TLC555CP VCO (PDIP-8)
+
+| Pin | Name | Connection |
+|---:|---|---|
+| 1 | GND | AGND |
+| 2 | TRIG | KEY_TIMING |
+| 3 | OUT | VCO_SQUARE |
+| 4 | RESET | +5V_A |
+| 5 | CTRL | 10nF C0G to AGND |
+| 6 | THRES | KEY_TIMING (tie to pin 2) |
+| 7 | DISCH | KEY_DISCH |
+| 8 | VDD | +5V_A |
+
+- C_TIMING = 10nF C0G from KEY_TIMING to AGND.
+- R_A = 10.0kΩ 0.1% from +5V_A to KEY_DISCH.
+- The wired stylus probe connects to KEY_TIMING.
+- Each of the 20 key pads connects to KEY_DISCH through its two-resistor series/parallel network in hardware/keyboard_values.csv.
+- U1 decoupling: 100nF ceramic plus 1uF local bulk from pin 8 to pin 1.
+- Formula: f ≈ 1.44 / ((R_A + 2R_B) × C_TIMING).
 
 ## Power
-- BT1: two AA cells in series; nominal 3.0 V alkaline or 2.4 V NiMH.
-- SW1: battery-positive disconnect.
-- U7: Adafruit MiniBoost 5V / TPS61023, product 4654. Module pads are labelled VIN, GND, 5V and EN. Its output is approximately 5.2 V. Verify the physical pad order and module revision before connecting the generic 1×4 PCB header.
-- Check the boost module's loaded output and ripple with two AA cells, including depleted cells. Do not assume its advertised 1 A rating is available from a 2×AA pack.
-- Use local decoupling at every IC and bulk capacitance near the BBD and headphone stage. Validate any post-filter experimentally and keep switching current loops away from sensitive audio nodes.
-- U1 CD40106BE, U2/U5 MCP6004-I/P, U3 V3102D, U4 V3207D and U6 LM386N-1 are intended for the boosted rail. Check all device limits at the actual module output.
-- Generate a buffered VREF near half the rail (about 2.6 V at 5.2 V). VREF biases single-supply audio signals; it is not AGND.
 
-## Oscillator and keyboard
-- U1A CD40106BE is the proposed RC oscillator element. The exact feedback and key-selection topology must be drawn and pin-checked before layout.
-- The 20 chromatic key targets are A3, A#3, B3, C4, C#4, D4, D#4, E4, F4, F#4, G4, G#4, A4, A#4, B4, C5, C#5, D5, D#5 and E5.
-- hardware/pitch_targets.csv is a 2.2RC first-pass calculation only. Calibrate the actual oscillator with a frequency counter/audio analyser; target ±10 cents after global and per-note adjustment.
-- Define the stylus idle state, input impedance, protection and key-contact topology in the schematic.
+- BT1 two AA cells in series -> SW1 -> U7 VIN.
+- U7 GND -> AGND; U7 5V -> +5V_A; U7 EN must be wired according to the exact module revision and desired switch behaviour.
+- Module pads are labelled VIN, GND, 5V, EN. The module's output is approximately 5.2V.
+- U1 TLC555, U2/U3 MCP6004, U4 V3102D, U5 V3207D and U6 LM386N-1 use +5V_A.
+- Each IC has local 100nF bypassing. Add 10uF near BBD and 100uF near power entry.
+- VREF_RAW: 47k from +5V_A to node and 47k from node to AGND; 47uF + 100nF from node to AGND. U2A buffers VREF_RAW to VREF.
+- VREF is an audio bias node, not ground. Keep AGND return currents separate from boost switch current loops.
 
-## Effects
-- DRIVE: op-amp gain followed by antiparallel 1N4148 clipping diodes and current limiting.
-- PHASER: four all-pass stages with bounded LFO sweep and wet/dry mix; bias signal nodes around VREF.
-- BBD: V3102D generates the two-phase clock for V3207D. Follow the Coolaudio V3207D/V3102D application circuit and verify clock pin assignments. Keep clock within the V3207D 10–200 kHz range. Include input anti-alias/pre-emphasis and output reconstruction/de-emphasis filters.
-- DELAY: wet/feedback control with a fixed resistor limiting maximum feedback.
-- CHORUS: bounded clock modulation; verify that the clock remains in range at all control extremes.
+## U2 — MCP6004 audio/VREF
 
-## Headphones
-- P5 MASTER feeds the LM386N-1 through the final input coupling/bias network.
-- Follow the TI LM386 datasheet for bypass, gain and output stability components.
-- Calculate output coupling capacitance for the selected low-frequency cutoff and headphone load.
-- Duplicate mono to TRS tip and ring through separate isolation resistors; sleeve is AGND.
-- Verify DC offset, clipping, oscillation, noise and safe maximum level into 32 Ω and 64 Ω dummy loads.
+Use one channel as a unity VREF buffer. Use a second channel as the VCO audio buffer/drive preamp. Tie unused op-amp inputs to a defined valid bias (VREF) and configure the outputs so no input floats. Confirm package pin numbering from the exact Microchip datasheet when generating the KiCad symbol.
 
-## Required before PCB release
-Create the full pin-by-pin schematic, annotate all passives and values, assign verified footprints, generate a netlist, and reconcile every net with the PCB. Do not treat this connection plan as manufacturing data.
+## U3 — MCP6004 phaser
+
+Four first-order all-pass stages, one op-amp per stage. Each stage follows the standard equal-resistor all-pass topology. Starting values: two equal 39kΩ resistors in the inverting path, 39kΩ/10nF RC network on the non-inverting path. Bias the circuit around VREF. P3 is the wet/dry control.
+
+## U4 — Coolaudio V3102D clock driver (DIP-8)
+
+| Pin | Name | Connection |
+|---:|---|---|
+| 1 | VDD | +5V_A |
+| 2 | CP1 | U5 V3207D pin 2 (CP4) |
+| 3 | VSS | AGND |
+| 4 | CP2 | U5 V3207D pin 6 (CP2) |
+| 5 | RCext3 | Reference timing capacitor node |
+| 6 | RCext2 | Reference timing resistor node |
+| 7 | RCext1 | Reference timing resistor/capacitor node |
+| 8 | VGG | U5 V3207D pin 4 (VGG) |
+
+Use the exact Coolaudio reference timing network, starting from 180kΩ and 68pF. P1 may vary the timing resistance only after verifying the complete clock range with an oscilloscope.
+
+## U5 — Coolaudio V3207D BBD (DIP-8)
+
+| Pin | Name | Connection |
+|---:|---|---|
+| 1 | GND | AGND |
+| 2 | CP4 | U4 V3102D pin 2 |
+| 3 | IN | Filtered, VREF-biased audio input |
+| 4 | VGG | U4 V3102D pin 8 |
+| 5 | VDD | +5V_A |
+| 6 | CP2 | U4 V3102D pin 4 |
+| 7 | OUT1 | Manufacturer output/filter network |
+| 8 | OUT2 | Manufacturer output/filter network |
+
+Reproduce the V3207 datasheet's SG bias, input network, output mixing, decoupling and coupling capacitors. Include input anti-alias/pre-emphasis and output reconstruction/de-emphasis. Never wire BBD pins directly to the headphone amplifier. The clock must remain within the V3207's 10–200kHz specified range.
+
+## U6 — LM386N-1 headphone amplifier (DIP-8)
+
+- Pin 6 -> +5V_A; pin 4 -> AGND.
+- Pin 2 -> AGND or the exact datasheet input bias arrangement.
+- Pin 3 <- MASTER wiper through the input coupling capacitor.
+- Pin 5 -> output coupling capacitor -> headphone isolation network.
+- Pins 1 and 8 open for gain 20 initially; pin 7 bypass per TI datasheet.
+- TRS tip and ring receive mono through separate isolation resistors; sleeve -> AGND.
+- Select output capacitor and resistors for 32Ω/64Ω loads, then test DC offset, clipping, oscillation and turn-on/off transients on dummy loads.
+
+## Missing before netlist/PCB release
+
+The full BBD filter values, LFO/chorus clock modulation, swept-phaser control, exact LM386 network, complete op-amp pin allocation, all passives and footprints still need a native KiCad schematic. Do not use this connection plan as a manufacturing netlist.
