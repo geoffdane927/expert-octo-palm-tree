@@ -38,3 +38,6 @@ J3,1,3.5mm TRS headphone jack,Through-hole,Mono duplicated to left/right through
 J4-J5,2,Single-pin KEY_DISCH interconnect,Custom Synth:KeyDisch footprint,J4 on keyboard daughterboard and J5 on mainboard
 PCB-KB,1,2-layer FR4 keyboard daughterboard,151x96mm target,20 front copper pads and 40 rear-side precision resistors; route/DRC still being validated
 PCB-MAIN,1,2-layer FR4 main audio/power PCB,Target enclosure footprint,New layout and routing still outstanding; old pocket_analog_synth.kicad_pcb is obsolete
+R_CLK,1,180k 1% metal-film resistor,Axial DIN0207,V3102 RC timing resistor between RCext2 and RCext1
+C_CLK,1,68pF C0G/NP0 capacitor,Through-hole disc,V3102 RC timing capacitor between RCext1 and RCext3
+C_BBD_COUPLE,1,10uF/16V electrolytic,Radial,BBD output AC coupling from BBD_SUM to VREF-biased phaser input
