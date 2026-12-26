@@ -32,6 +32,9 @@ jobs:
             (lib (name "Synth") (type "KiCad") (uri "$GITHUB_WORKSPACE/hardware/Synth.kicad_sym") (options "") (descr "Pocket Analog Synth custom symbols"))
           )
           EOF
+          sed -i "s#\${KIPRJMOD}/Synth.kicad_sym#$GITHUB_WORKSPACE/hardware/Synth.kicad_sym#" hardware/sym-lib-table
+          test -s "$GITHUB_WORKSPACE/hardware/Synth.kicad_sym"
+          grep -q "$GITHUB_WORKSPACE/hardware/Synth.kicad_sym" hardware/sym-lib-table
 
       - name: Install FreeRouting CLI
         run: |
