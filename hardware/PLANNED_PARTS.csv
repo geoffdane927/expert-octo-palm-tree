@@ -1,0 +1,11 @@
+Ref,Qty,Value / Part,Package,Status / Notes
+RCLK,1,180k 1% resistor,Axial DIN0207,Planned V3102 timing network; not yet wired in schematic
+CCLK,1,68pF C0G capacitor,Through-hole/ceramic,Planned V3102 timing network; not yet wired in schematic
+P1,1,100k linear potentiometer,Panel mount,Planned delay-time control; clock range must be scoped
+P2,1,100k linear potentiometer,Panel mount,Chorus-depth control; LFO/modulation circuit not designed
+RPHASER,12,39k 1% metal-film resistors,Axial DIN0207,Four all-pass stages; RC topology not yet captured
+CPHASER,4,10nF film/ceramic capacitors,Through-hole,Four all-pass stages; RC topology not yet captured
+RCLIP,1,1k resistor,Axial DIN0207,Drive clipper current limiting; not yet wired
+D1-D2,2,1N4148,DO-35,Antiparallel drive clipper; not yet wired
+BBD_FILTER,1 lot,Anti-alias/reconstruction passive filters,Through-hole,Exact network values/topology still need datasheet-level capture
+POWER_PROTECT,1 lot,Reverse-polarity and low-voltage protection,Through-hole,Not yet designed or validated
