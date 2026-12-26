@@ -229,9 +229,9 @@ def main():
         "C_ANALOG_HF": (88, 82, 0), "P6": (15, 52, 0),
         "J5": (138, 87, 0),
         "Q1": (96, 80, 0), "D1": (116, 78, 0),
-        "LDR_BBD": (109, 71, 0), "LDR_PH1": (116, 71, 0),
-        "LDR_PH2": (123, 71, 0), "LDR_PH3": (109, 85, 0),
-        "LDR_PH4": (123, 85, 0),
+        "LDR_BBD": (106, 70, 0), "LDR_PH1": (116, 70, 0),
+        "LDR_PH2": (126, 70, 0), "LDR_PH3": (106, 84, 0),
+        "LDR_PH4": (126, 84, 0),
         "C_DEC1": (20, 42, 0), "C_DEC2": (50, 42, 0),
         "C_DEC3": (90, 42, 0), "C_DEC4": (20, 70, 0),
         "C_DEC5": (50, 70, 0), "C_DEC6": (100, 70, 0),
@@ -242,7 +242,7 @@ def main():
         raise RuntimeError(f"Missing required fixed components: {sorted(missing_fixed)}")
 
     # Four aligned M2 holes mount the keyboard daughterboard above the
-    # main board on 5mm standoffs.
+    # main board on 12mm standoffs.
     for ref, x, y in (("H1", 5, 5), ("H2", 146, 5), ("H3", 5, 87), ("H4", 146, 87)):
         hole = load_footprint("MountingHole:MountingHole_2.2mm_M2")
         hole.SetReference(ref)
