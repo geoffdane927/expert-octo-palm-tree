@@ -58,3 +58,4 @@ R_AP4_FB,1,47k 1% metal-film resistor,Axial DIN0207,All-pass output feedback to 
 R_AP4_RC,1,33k 1% metal-film resistor,Axial DIN0207,All-pass RC input resistor
 C_AP4,1,10nF film/C0G capacitor,Through-hole disc,All-pass RC phase network capacitor to VREF
 R_WET_BIAS,1,100k 1% metal-film resistor,Axial DIN0207,Provides VREF DC bias to the AC-coupled BBD wet/phaser input
+R_WET_BIAS,1,100k 1% metal-film resistor,Axial DIN0207,Provides VREF DC bias to the AC-coupled BBD wet/phaser input
