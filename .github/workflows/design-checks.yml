@@ -49,6 +49,11 @@ jobs:
           kicad-cli sch export pdf --output /tmp/pocket_synth.pdf pocket_analog_synth.kicad_sch
           kicad-cli sch erc --output /tmp/pocket_synth_erc.rpt pocket_analog_synth.kicad_sch
 
+      - name: Build main-board placement and export DSN
+        run: |
+          /usr/bin/python3 tools/build_main_pcb.py /tmp/pocket_synth.net
+          test -s /tmp/pocket_analog_synth.dsn
+
       - name: Build and autoroute keyboard daughterboard
         run: |
           /usr/bin/python3 -c 'import pcbnew; print(pcbnew.GetBuildVersion())'
