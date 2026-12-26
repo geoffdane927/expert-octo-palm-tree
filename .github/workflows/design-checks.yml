@@ -19,77 +19,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+
       - name: Install KiCad and standard libraries
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends kicad kicad-symbols kicad-footprints
+
       - name: Install FreeRouting CLI
         run: |
           curl -fL https://github.com/freerouting/freerouting/releases/download/v2.6.0/freerouting-cli-2.6.0-linux-x64.tar.gz -o /tmp/freerouting-cli.tar.gz
           mkdir -p /tmp/freerouting
           tar -xzf /tmp/freerouting-cli.tar.gz -C /tmp/freerouting
-                    FR_BIN="$(find /tmp/freerouting -type f -perm -111 -print | grep -E '/(freerouting|freerouting-cli)          test -n "$FR_BIN"
-          chmod +x "$FR_BIN"
-          echo "FREEROUTING_BIN=$FR_BIN" >> "$GITHUB_ENV"
-      - name: Validate native schematic and export netlist
-        working-directory: hardware
-        run: |
-          kicad-cli version
-          kicad-cli sch export netlist --format kicadxml --output /tmp/pocket_synth.net pocket_analog_synth.kicad_sch
-          test -s /tmp/pocket_synth.net
-          grep -q 'KEY_TIMING' /tmp/pocket_synth.net
-          grep -q 'KEY_DISCH' /tmp/pocket_synth.net
-          grep -q 'BBD_CP1' /tmp/pocket_synth.net
-          grep -q 'AMP_OUT' /tmp/pocket_synth.net
-          python ../tools/verify_schematic_netlist.py /tmp/pocket_synth.net
-          kicad-cli sch export pdf --output /tmp/pocket_synth.pdf pocket_analog_synth.kicad_sch
-          kicad-cli sch erc --output /tmp/pocket_synth_erc.rpt pocket_analog_synth.kicad_sch
-      - name: Build and autoroute keyboard daughterboard
-        run: |
-          /usr/bin/python3 -c 'import pcbnew; print(pcbnew.GetBuildVersion())'
-          /usr/bin/python3 tools/build_keyboard_pcb.py /tmp/pocket_synth.net
-          test -s /tmp/keyboard_frontend.dsn
-          "$FREEROUTING_BIN" -de "/tmp/keyboard_frontend.dsn+hardware/pocket_analog_synth.kicad_pro+hardware/keyboard_frontend.kicad_pcb" -do /tmp/keyboard_frontend.ses --router.autorouter.max_passes=30 --router.max_threads=4 --feature_flags.offline_mode=true
-          test -s /tmp/keyboard_frontend.ses
-          /usr/bin/python3 tools/import_freerouting.py hardware/keyboard_frontend.kicad_pcb /tmp/keyboard_frontend.ses
-          kicad-cli pcb drc --exit-code-violations --output /tmp/keyboard_frontend_drc.rpt hardware/keyboard_frontend.kicad_pcb
-      - name: Upload keyboard PCB and DRC report
-        uses: actions/upload-artifact@v4
-        with:
-          name: pocket-analog-synth-keyboard-pcb
-          path: |
-            hardware/keyboard_frontend.kicad_pcb
-            /tmp/keyboard_frontend_drc.rpt
-          if-no-files-found: error
-      - name: Upload schematic review files
-        uses: actions/upload-artifact@v4
-        with:
-          name: pocket-analog-synth-schematic-review
-          path: |
-            /tmp/pocket_synth.pdf
-            /tmp/pocket_synth.net
-            /tmp/pocket_synth_erc.rpt
-          if-no-files-found: error
-      - name: Run unit tests
-        run: python -m unittest discover -s tests -v
-      - name: Regenerate 20-key resistor network
-        run: |
-          python tools/keyboard_values.py --output /tmp/keyboard_values.csv
-          diff -u hardware/keyboard_values.csv /tmp/keyboard_values.csv
-          python - <<'PY'
-          import csv
-          with open('/tmp/keyboard_values.csv', newline='') as f:
-              rows = list(csv.DictReader(f))
-          assert len(rows) == 20
-          assert rows[0]['note'] == 'A3' and rows[-1]['note'] == 'E5'
-          worst = max(abs(float(r['model_error_cents'])) for r in rows)
-          assert worst < 0.2, worst
-          print(f'20-note keyboard math verified; worst nominal error {worst:.4f} cents')
-          PY
- | head -n1)"
+          FR_BIN="$(find /tmp/freerouting -type f -perm -111 -print | grep freerouting | head -n1)"
           test -n "$FR_BIN"
           chmod +x "$FR_BIN"
           echo "FREEROUTING_BIN=$FR_BIN" >> "$GITHUB_ENV"
+
       - name: Validate native schematic and export netlist
         working-directory: hardware
         run: |
@@ -103,6 +48,7 @@ jobs:
           python ../tools/verify_schematic_netlist.py /tmp/pocket_synth.net
           kicad-cli sch export pdf --output /tmp/pocket_synth.pdf pocket_analog_synth.kicad_sch
           kicad-cli sch erc --output /tmp/pocket_synth_erc.rpt pocket_analog_synth.kicad_sch
+
       - name: Build and autoroute keyboard daughterboard
         run: |
           /usr/bin/python3 -c 'import pcbnew; print(pcbnew.GetBuildVersion())'
@@ -112,6 +58,7 @@ jobs:
           test -s /tmp/keyboard_frontend.ses
           /usr/bin/python3 tools/import_freerouting.py hardware/keyboard_frontend.kicad_pcb /tmp/keyboard_frontend.ses
           kicad-cli pcb drc --exit-code-violations --output /tmp/keyboard_frontend_drc.rpt hardware/keyboard_frontend.kicad_pcb
+
       - name: Upload keyboard PCB and DRC report
         uses: actions/upload-artifact@v4
         with:
@@ -120,6 +67,7 @@ jobs:
             hardware/keyboard_frontend.kicad_pcb
             /tmp/keyboard_frontend_drc.rpt
           if-no-files-found: error
+
       - name: Upload schematic review files
         uses: actions/upload-artifact@v4
         with:
@@ -129,8 +77,10 @@ jobs:
             /tmp/pocket_synth.net
             /tmp/pocket_synth_erc.rpt
           if-no-files-found: error
+
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
+
       - name: Regenerate 20-key resistor network
         run: |
           python tools/keyboard_values.py --output /tmp/keyboard_values.csv
