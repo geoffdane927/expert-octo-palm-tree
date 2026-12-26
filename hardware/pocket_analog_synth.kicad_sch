@@ -2048,7 +2048,7 @@
 (path "/00000000-0000-4000-8000-000000000076" (reference "U4") (unit 1) (value "Coolaudio V3102 CLOCK") (footprint "Package_DIP:DIP-8_W7.62mm"))
 (path "/00000000-0000-4000-8000-000000000093" (reference "U5") (unit 1) (value "Coolaudio V3207 BBD") (footprint "Package_DIP:DIP-8_W7.62mm"))
 (path "/00000000-0000-4000-8000-000000000110" (reference "U6") (unit 1) (value "LM386N-1 HEADPHONE AMP") (footprint "Package_DIP:DIP-8_W7.62mm"))
-(path "/00000000-0000-4000-8000-000000000127" (reference "U7") (unit 1) (value "TPS61023 5.16V BOOST CONVERTER") (footprint "Package_TO_SOT_SMD:SOT-563"))
+(path "/00000000-0000-4000-8000-000000000127" (reference "U7") (unit 1) (value "MT3608 5.2V BOOST CONVERTER") (footprint "Package_TO_SOT_SMD:SOT-23-6"))
 (path "/00000000-0000-4000-8000-000000000136" (reference "BT1") (unit 1) (value "2xAA SERIES HOLDER") (footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"))
 (path "/00000000-0000-4000-8000-000000000141" (reference "SW1") (unit 1) (value "MAIN POWER SWITCH") (footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"))
 (path "/00000000-0000-4000-8000-000000000146" (reference "J2") (unit 1) (value "WIRED STYLUS") (footprint "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"))
