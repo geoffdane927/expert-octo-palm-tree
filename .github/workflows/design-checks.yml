@@ -25,16 +25,22 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends kicad kicad-symbols kicad-footprints
           mkdir -p "$HOME/.config/kicad/9.0"
-          cp /usr/share/kicad/template/sym-lib-table "$HOME/.config/kicad/9.0/sym-lib-table"
-          cp /usr/share/kicad/template/fp-lib-table "$HOME/.config/kicad/9.0/fp-lib-table"
-          sed -i '$d' "$HOME/.config/kicad/9.0/sym-lib-table"
-          cat >> "$HOME/.config/kicad/9.0/sym-lib-table" <<EOF
+          cat > "$HOME/.config/kicad/9.0/sym-lib-table" <<EOF
+          (sym_lib_table
             (lib (name "Synth") (type "KiCad") (uri "$GITHUB_WORKSPACE/hardware/Synth.kicad_sym") (options "") (descr "Pocket Analog Synth custom symbols"))
           )
           EOF
-          sed -i "s#\${KIPRJMOD}/Synth.kicad_sym#$GITHUB_WORKSPACE/hardware/Synth.kicad_sym#" hardware/sym-lib-table
+          cat > hardware/sym-lib-table <<EOF
+          (sym_lib_table
+            (lib (name "Synth") (type "KiCad") (uri "$GITHUB_WORKSPACE/hardware/Synth.kicad_sym") (options "") (descr "Pocket Analog Synth custom symbols"))
+          )
+          EOF
           test -s "$GITHUB_WORKSPACE/hardware/Synth.kicad_sym"
-          grep -q "$GITHUB_WORKSPACE/hardware/Synth.kicad_sym" hardware/sym-lib-table
+          mkdir -p /tmp/synth-symbol-check
+          kicad-cli sym export svg --output /tmp/synth-symbol-check --symbol MT3608 hardware/Synth.kicad_sym
+          test -s /tmp/synth-symbol-check/MT3608.svg
+          cat hardware/sym-lib-table
+
 
       - name: Install FreeRouting CLI
         run: |
