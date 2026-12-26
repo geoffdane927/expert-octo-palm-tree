@@ -220,14 +220,14 @@ def main():
         "P1": (20, 8, 0), "P2": (45, 8, 0), "P3": (70, 8, 0),
         "P4": (95, 8, 0), "P5": (120, 8, 0),
         "J2": (8, 18, 0), "J3": (134, 55, 90),
-        "BT1": (10, 82, 0), "SW1": (30, 82, 0),
+        "BT1": (12, 80.5, 0), "SW1": (30, 82, 0),
         "U7": (50, 82, 0), "L1": (56, 82, 0),
         "C_BOOST_IN": (43, 82, 0), "C_BOOST_OUT1": (62, 82, 0),
         "C_BOOST_OUT2": (68, 82, 0), "R_BOOST_TOP": (74, 88, 0),
         "R_BOOST_BOTTOM": (80, 88, 0), "R_EN_PULLDOWN": (45, 88, 0),
         "FB1": (74, 82, 0), "C_BOOST": (82, 82, 0),
         "C_ANALOG_HF": (88, 82, 0), "D2": (64, 75, 0), "P6": (15, 52, 0),
-        "J5": (142, 87.5, 0),
+        "J5": (138, 87, 0),
         "Q1": (96, 80, 0), "D1": (116, 78, 0),
         "LDR_BBD": (109, 71, 0), "LDR_PH1": (116, 71, 0),
         "LDR_PH2": (123, 71, 0), "LDR_PH3": (109, 85, 0),
@@ -240,6 +240,15 @@ def main():
     missing_fixed = set(fixed) - set(components)
     if missing_fixed:
         raise RuntimeError(f"Missing required fixed components: {sorted(missing_fixed)}")
+
+    # Four aligned M2 holes mount the keyboard daughterboard above the
+    # main board on 5mm standoffs.
+    for ref, x, y in (("H1", 5, 5), ("H2", 146, 5), ("H3", 5, 87), ("H4", 146, 87)):
+        hole = load_footprint("MountingHole:MountingHole_2.2mm_M2")
+        hole.SetReference(ref)
+        hole.SetValue("M2 MOUNT")
+        place_component(hole, ref, "MountingHole:MountingHole_2.2mm_M2", x, y, 0, occupied, bounds_cache)
+        board.Add(hole)
 
     for ref, (x, y, rotation) in fixed.items():
         add_fp(ref, x, y, rotation)
