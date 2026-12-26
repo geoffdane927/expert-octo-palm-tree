@@ -14,6 +14,8 @@ A battery-powered, monophonic analogue stylus synthesizer inspired by the origin
 ## Engineering files
 
 - [Design brief](docs/DESIGN.md)
+- [Native KiCad pin-to-net schematic draft](hardware/pocket_analog_synth.kicad_sch)
+- [Electrical pin-to-net reference](hardware/NETLIST.md)
 - [Reference circuit and pin connections](hardware/REFERENCE_CIRCUIT.md)
 - [Parts selection](hardware/PARTS_SELECTION.md)
 - [BOM](hardware/BOM.csv)
@@ -25,11 +27,11 @@ A battery-powered, monophonic analogue stylus synthesizer inspired by the origin
 - [Manufacturing release checklist](docs/RELEASE_CHECKLIST.md)
 - [Independent design review and remaining blockers](hardware/REVIEW_NOTES.md)
 - [PCB status](hardware/PCB_STATUS.md)
-- [Existing KiCad placement concept](hardware/pocket_analog_synth.kicad_pcb)
+- [Existing KiCad placement concept — obsolete, do not order](hardware/pocket_analog_synth.kicad_pcb)
 
 ## Status: NOT RELEASED FOR FABRICATION
 
-The old PCB is only a placement concept and is now **superseded** by the TLC555 keyboard architecture. It has no matching complete schematic, no verified netlist and no routed copper. The new reference circuit corrects the pitch-generator model and gives a precise 20-key resistor network, but the complete effects schematic, board routing, ERC/DRC and Gerbers still need to be created and checked in KiCad.
+A native KiCad schematic draft now maps the main IC pins to named nets and draws all 40 resistors for the 20-note keyboard. It is a real starting point for netlist generation, but it is **not** the complete component-level effects schematic. The old PCB remains a superseded placement concept with no routed copper. The remaining passive audio circuits, PCB redesign/routing, ERC/DRC and Gerbers still need to be completed and checked in KiCad.
 
 The resistor table is ideal math. Actual note accuracy depends on the TLC555, timing capacitor, parasitics, resistor tolerances, stylus contact and temperature. Measure and tune the physical prototype. The BBD and headphone stages also require bench validation.
 
