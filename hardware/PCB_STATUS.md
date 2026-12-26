@@ -1,38 +1,35 @@
-# PCB status — 2×AA revision
+# PCB status — HOLD / superseded placement concept
 
 ## Target
-- Approximate enclosure: 155 × 96 × 35 mm.
-- 20 exposed-copper keys, A3–E5.
-- Two AA cells in series.
-- Adafruit MiniBoost TPS61023 module, nominal 5.2 V output.
-- MCP6004-I/P low-voltage op-amps, V3102D/V3207D BBD pair and LM386N-1 headphone stage.
-- Five panel controls and 3.5 mm TRS headphone output.
-- Through-hole solderable ICs/passives wherever practical.
+- 155 × 96 × 35mm approximate enclosure.
+- 20 stylus touch pads A3–E5.
+- Two AA cells.
+- 5.2V nominal TPS61023 boost module.
+- TLC555CP keyboard oscillator, MCP6004 audio stages, V3102D/V3207D BBD and LM386N-1 headphone stage.
+- Five panel controls and 3.5mm TRS output.
 
-## Current board state
-The KiCad PCB remains a component-placement concept. It contains a 20-key layout and component footprints/labels for the revised low-voltage architecture, including a generic 1×4 boost-module connector. That connector's pin mapping and mechanical fit have not been validated against the selected Adafruit MiniBoost module. The PCB has no completed electrical connectivity or routed copper. It does not have a matching completed schematic.
+## Existing board status
 
-## Production gate — NOT CLEARED
-Do not order this PCB as a finished design. Missing:
-- Complete pin-by-pin KiCad schematic and verified netlist.
-- Confirmed module connector pad order, footprint, mechanical placement and power wiring.
-- Complete oscillator/key selection circuit and calibrated resistor network.
-- Final MCP6004 channel allocation, VREF implementation and filter values.
-- V3102D/V3207D reference circuit, BBD filters and bounded clock modulation.
-- Complete LM386N-1 headphone coupling/stability network and measured 32 Ω performance.
-- Routed copper, reviewed ground/return strategy, test points and ERC/DRC reports.
-- Complete production BOM with manufacturer part numbers and approved alternates.
-- Fabrication outputs, assembly drawing and mechanical fit verification.
-- Prototype bench measurements, audio play test and battery-runtime test.
+hardware/pocket_analog_synth.kicad_pcb is an earlier **placement-only concept** built around the now-superseded CD40106 idea. It has no routed electrical connections and no matching schematic. It does not implement the TLC555 timing node, 40-resistor key network, verified boost pinout, complete BBD application circuit, phaser, chorus or headphone stage. It is not safe to manufacture.
 
-## Required release tests
-1. ERC/DRC with zero errors and all warnings reviewed.
-2. Boost startup, ripple and transient response at depleted AA voltage and maximum audio load.
-3. All 20 notes measured within ±10 cents after calibration.
-4. No audible converter whine, BBD clock bleed, oscillation or contact dropout.
-5. Headphone output checked into 32 Ω and 64 Ω dummy loads.
-6. Battery runtime measured with alkaline and NiMH cells.
-7. Enclosure, battery holder, controls, jack and stylus fit verified.
-8. Prototype play test documented.
+## Work completed in repository
 
-This is a documented engineering direction and development package, not a manufacturing release.
+- Revised architecture to TLC555 key-selectable astable oscillator.
+- Added a pin-level reference circuit and 20-note precision resistor calculations.
+- Added revised parts selection, build sequence and prototype test documentation.
+- Added unit tests and GitHub Actions checks for the resistor generator.
+
+## Required before a board can be released
+
+1. Draw a complete native KiCad schematic with verified symbol pins and values.
+2. Add all key pads and 40 resistor footprints; connect the probe to KEY_TIMING.
+3. Add the full VREF, audio, phaser, BBD clock/filter, LM386, power and protection circuits.
+4. Assign verified footprints, including the exact Adafruit module connector footprint/pad order.
+5. Place battery holder, jack, pots, switch and stylus connector against a dimensioned enclosure.
+6. Generate netlist from schematic and reconcile every pad/net.
+7. Route both copper layers, review return currents, clearances, thermal reliefs and test points.
+8. Run KiCad ERC/DRC; resolve every error and review all warnings.
+9. Generate Gerbers, drill files, BOM and assembly drawings from the release revision.
+10. Fabricate and bench-test a prototype before production.
+
+**Release state: NOT APPROVED. Do not order the existing PCB.**
