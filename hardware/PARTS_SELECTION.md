@@ -1,30 +1,30 @@
-# Parts selection — engineering baseline
+# Parts selection — revised engineering baseline
 
-This locks down the intended families and practical sourcing choices. It is not a completed schematic BOM; values, footprints and quantities still need to be reconciled against a pin-verified circuit.
-
-| Function | Selected part | Package / source | Design notes |
+| Function | Selected part | Package | Notes |
 |---|---|---|---|
-| AA boost | Adafruit MiniBoost 5V / TPS61023, PID 4654 | Assembled module, 4 pads | Input 2–5 V; output is specified as 5.2 V; pads are VIN, GND, 5V and EN. Use 2×AA only after confirming low-cell startup and loaded rail behaviour. |
-| CMOS oscillator/LFO | CD40106BE | DIP-14 | Schmitt-trigger inverter; oscillator frequency must be calibrated on the real circuit. |
-| Quad op amp | MCP6004-I/P | DIP-14 | 1.8–6.0 V supply, rail-to-rail I/O, 1 MHz typical GBW. Use 5.2 V rail only after checking all signal amplitudes and stability. |
-| BBD clock | Coolaudio V3102D | DIP-8 | Pair with the V3207D family; do not assume compatibility with MN3007-series parts. |
-| BBD delay | Coolaudio V3207D | DIP-8 | 1024 stages; 4–10 V supply; 2.56–51.2 ms delay range; clock range 10–200 kHz. |
-| Headphone amplifier | LM386N-1 | DIP-8 | 4–12 V supply range for N-1. This is a mono power amp; output coupling, stability and safe headphone level need a measured design. |
-| Clip diodes | 1N4148 | DO-35 | Antiparallel clipping pair, with current-limiting resistance. |
-| Battery | 2×AA holder | Through-hole/wire leads | Alkaline or NiMH in series. Do not mix chemistries or old/new cells. |
+| Battery | 2×AA holder | Wire/panel | Alkaline or NiMH pair in series |
+| Boost | Adafruit MiniBoost TPS61023 PID 4654 | Module | 2–5V input, nominal 5.2V output; output-current limit depends on input voltage/cells |
+| Pitch oscillator | TI TLC555CP | PDIP-8 | CMOS 555, 2–15V, active part; use for key-selectable astable VCO |
+| VCO timing capacitor | 10nF C0G/NP0, 1% or better | Through-hole preferred | Place directly beside U1 timing pins |
+| Key resistors | E96 0.1% metal film | Axial | Two per key; see hardware/keyboard_values.csv |
+| Audio op amp | Microchip MCP6004-I/P | DIP-14 | 1.8–6V, quad RRIO, 1MHz GBW; validate slew/bandwidth |
+| BBD clock | Coolaudio V3102D | DIP-8 | Two-phase clock for V3207 family |
+| BBD delay | Coolaudio V3207D | DIP-8 | 1024-stage, 4–10V, 2.56–51.2ms |
+| Headphone amp | TI LM386N-1 | DIP-8 | 4–12V supply; mono; output network requires validation |
+| Clip diodes | 1N4148 | DO-35 | Antiparallel with current limiting |
+| Phaser | MCP6004 stages | DIP-14 | Four first-order all-pass stages, fixed network at initial prototype |
+| Controls | 150k, 100k, 100k, 100k, 10k pots | Panel mount | Delay, chorus depth (not yet active), phaser mix, drive, master |
 
-## Power-module integration
+## Corrected keyboard oscillator
 
-The Adafruit MiniBoost 4654 uses the TPS61023 and has four labelled connections: VIN, GND, 5V and EN. The module product documentation describes 5.2 V output, not a precision 5.000 V rail. Its enable input is active high; the module's default pull-up enables it, and pulling EN low disables it. The existing PCB's 1×4 footprint is only a generic connector concept: the actual pad order, pitch and orientation must be checked against the exact module revision before the PCB footprint is frozen.
+The old CD40106 RC calculation is superseded. TLC555CP pins 2 and 6 are tied together at KEY_TIMING; pin 7 is KEY_DISCH; 10nF timing capacitor goes from KEY_TIMING to AGND; R_A=10k from +5V_A to KEY_DISCH. The stylus is wired to KEY_TIMING. Each copper key connects to KEY_DISCH through its own two-resistor E96 network. See hardware/REFERENCE_CIRCUIT.md.
 
-Two AA cells can provide a nominal 3.0 V alkaline or 2.4 V NiMH pack, but output current from the boost module is limited by input voltage, cell internal resistance and converter efficiency. Do not treat the module's headline 1 A rating as available from two AA cells. Establish the actual current budget and test at depleted-cell voltage.
+The resistor table uses the ideal TLC555 astable equation and two-resistor combinations to minimize nominal equal-temperament error. Use 0.1% parts. The assembled instrument still requires measured calibration; component tolerances and timer threshold variation are not represented in the simple equation.
 
-## Op-amp and audio constraints
+## Boost module details
 
-MCP6004 is a low-power general-purpose 1 MHz op amp. It may be adequate for low-frequency filters and control signals, but its 0.6 V/µs slew rate and limited GBW mean it must not be assumed suitable for every audio gain/filter stage. Allocate channels from a complete schematic and check gain-bandwidth, slew rate, output swing and capacitive loads. The design may need more than one DIP-14 package.
+The Adafruit 4654 board exposes VIN, GND, 5V and EN pads and is adjusted to approximately 5.2V. Vendor measurements indicate max 5V output current around 500mA at 2.5V input and 800mA at 3.0V input. Those are module measurements, not a guarantee for all AA cells or duty cycles. Measure actual current, battery sag, ripple and runtime.
 
-LM386N-1 has a 4 V minimum supply, so the selected 5.2 V module is nominally within its supply range. That alone does not prove safe or clean headphone performance. Calculate the output coupling capacitor and series isolation resistors for the intended headphone loads; verify with 32 Ω and 64 Ω dummy loads before listening.
+## Unfinished circuit sections
 
-## Required sourcing checks
-
-Before purchasing a production batch, verify current manufacturer lifecycle, distributor stock, genuine Coolaudio BBD/clock devices, exact package suffixes and approved alternates. Online stock and prices change. Do not buy unverified vintage MN-series parts as substitutes.
+The V3207 reference circuit, BBD filters, clock modulation, swept-phaser LFO/control, exact LM386 headphone output network and complete KiCad pin allocation must still be captured and reviewed. No part substitution is allowed without checking package and pinout.
