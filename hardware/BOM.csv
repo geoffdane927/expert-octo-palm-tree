@@ -1,6 +1,6 @@
 Ref,Qty,Value / Part,Package,Notes
 BT1,1,2xAA battery holder,Panel/wire leads,Two AA cells in series; alkaline or NiMH; verify polarity and fit
-SW1,1,SPST slide switch,Panel mount plus 2-pin header,Connects panel power switch to BAT_RAW and BAT_SW
+SW1,1,SPST mini slide switch,Button_Switch_THT:SW_DIP_SPSTx01_Slide_6.7x4.1mm_W7.62mm_P2.54mm_LowProfile,PCB-mounted top-actuated power switch; cut a small enclosure slot for the actuator
 U7,1,MT3608 2A 1.2MHz boost converter,Package_TO_SOT_SMD:SOT-23-6,2xAA to 5.2V boost stage with external SS14 Schottky; FB reference 0.6V
 U1,1,Texas Instruments TLC555CP,PDIP-8,CMOS low-power 555 pitch oscillator
 U2-U3,2,MCP6004 quad op amp,DIP-14,One VREF/drive/mix; one four-stage LDR-swept all-pass phaser
@@ -87,3 +87,4 @@ R_EN_PULLDOWN,1,100k 1% 0603,Resistor_SMD:R_0603_1608Metric,Pulls boost VIN/EN i
 FB1,1,600 ohm at 100MHz ferrite bead 0805,Inductor_SMD:L_0805_2012Metric,Isolates switching ripple from the analog 5V rail
 C_ANALOG_HF,1,100nF 50V X7R,Capacitor_SMD:C_0603_1608Metric,Analog rail high-frequency decoupling after ferrite bead
 D2,1,SS14 1A 40V Schottky diode,Diode_SMD:D_SMA,Boost rectifier; anode to SW node and cathode to 5.2V output
+D3-D4,2,1N4148 switching diode,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,Antiparallel feedback clipper pair for adjustable overdrive
