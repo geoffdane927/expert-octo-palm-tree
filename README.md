@@ -28,6 +28,7 @@ A battery-powered, monophonic analogue stylus synthesizer inspired by the origin
 - [Independent design review and remaining blockers](hardware/REVIEW_NOTES.md)
 - [PCB status](hardware/PCB_STATUS.md)
 - [Keyboard daughterboard generator](tools/build_keyboard_pcb.py)
+- [Keyboard daughterboard KiCad project](hardware/keyboard_frontend.kicad_pro)
 - [Local exposed touch-pad and KEY_DISCH footprints](hardware/Synth.pretty/)
 - [Existing KiCad placement concept — obsolete, do not order](hardware/pocket_analog_synth.kicad_pcb)
 
