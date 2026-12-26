@@ -1,27 +1,36 @@
 # Pocket Analog Synth
 
-A battery-powered, monophonic analogue stylus synthesizer inspired by the original 20-note Stylophone. Target enclosure: approximately **155 × 96 × 35 mm**. Twenty chromatic copper touch pads span A3–E5 and are played with a wired conductive stylus.
+A battery-powered, monophonic analogue stylus synthesizer inspired by the original 20-note Stylophone. Target enclosure: **155 × 96 × 35 mm**. Twenty chromatic copper touch pads span A3–E5 and are played with a wired conductive stylus.
 
-## Intended features
+## Intended product
 - 20 chromatic notes, A3–E5
-- Two AA cells in a replaceable holder
-- Low-noise regulated 5V boost rail for the analogue circuit
+- Two replaceable AA cells (alkaline or NiMH)
+- Adafruit MiniBoost TPS61023 module, nominal 5.2V output
 - 3.5mm stereo headphone jack (mono duplicated to L/R)
-- LM386N-1 DIP-8 headphone amplifier with master level control
+- LM386N-1 headphone amplifier and master level control
 - Delay, chorus, phaser and overdrive
-- DIP ICs, axial resistors, radial capacitors, TO-92 transistors and through-hole connectors for hand assembly
+- Through-hole parts and hand-solderable connectors wherever practical
 
-## Design files
+## Project files
 - [Design brief](docs/DESIGN.md)
+- [Parts selection and power integration](hardware/PARTS_SELECTION.md)
 - [Connection plan](hardware/NETLIST.md)
 - [BOM](hardware/BOM.csv)
+- [Pitch target table](hardware/pitch_targets.csv)
+- [Pitch table generator](tools/pitch_table.py)
+- [Assembly guide](docs/ASSEMBLY.md)
+- [Prototype test plan](docs/TEST_PLAN.md)
+- [Manufacturing release checklist](docs/RELEASE_CHECKLIST.md)
 - [PCB status](hardware/PCB_STATUS.md)
-- [KiCad PCB placement concept](hardware/pocket_analog_synth.kicad_pcb)
+- [Current KiCad PCB placement concept](hardware/pocket_analog_synth.kicad_pcb)
 - [KiCad project](hardware/pocket_analog_synth.kicad_pro)
 
-## Production warning
-**Not production-ready. Do not order this PCB yet.** The KiCad file is a component-placement concept, not a routed board; there is no completed schematic, verified netlist, ERC/DRC report, or measured audio/battery test. The earlier TL074/9V implementation has been superseded by a proposed 5V architecture using MCP6004 low-voltage op-amps and a 2-AA boost converter. The PCB footprint/placement and circuit must still be brought into agreement.
+## Important status
 
-The power converter must be filtered and physically separated from the high-impedance VCO and audio input to avoid switching whine. The 20-note resistor ladder must be calibrated. Headphone output must be tested with real 32-ohm and 64-ohm headphones, including clipping and output level. Production release requires a completed schematic, routed copper, KiCad ERC/DRC clean, BOM sourcing, prototype measurements and a mechanical fit check.
+<mark>Engineering package in progress — NOT production-ready.</mark>
 
-Bare PCB cost under $30 is a target only, not a verified quote.
+The current KiCad PCB is still a component-placement concept. It is not a routed circuit board, and this repository still lacks a completed pin-by-pin schematic, verified netlist, ERC/DRC report and measured prototype results. The new parts guide, assembly procedure, test plan, release checklist and pitch-calculation utility make the intended design more explicit, but they do not turn the existing PCB into a manufacturing release.
+
+The selected Adafruit MiniBoost module produces a nominal 5.2V rail, not exactly 5.0V. The exact connector pad order and physical fit must be checked against the module revision. The 20-note pitch CSV is a first-pass mathematical estimate only; the CD40106 oscillator must be calibrated on hardware. MCP6004 channel allocation, BBD filters/clock, headphone stability and the complete power budget still require a verified schematic and prototype.
+
+**Do not order the existing PCB as a finished product.** Bare PCB cost below $30 remains an unverified target.
