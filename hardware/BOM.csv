@@ -1,6 +1,6 @@
 Ref,Qty,Value / Part,Package,Notes
 BT1,1,2xAA battery holder,Panel/wire leads,Two AA cells in series; alkaline or NiMH; verify polarity and fit
-SW1,1,SPST slide switch,Panel mount,Disconnects battery positive; wired to main PCB
+SW1,1,SPST slide switch,Panel mount plus 2-pin header,Connects panel power switch to BAT_RAW and BAT_SW
 U7,1,Adafruit MiniBoost 5V TPS61023 PID 4654,Assembled module,5.2V nominal; verify pad order and battery-current behavior
 U1,1,Texas Instruments TLC555CP,PDIP-8,CMOS low-power 555 pitch oscillator
 U2-U3,2,MCP6004 quad op amp,DIP-14,One VREF/drive/mix; one four-stage LDR-swept all-pass phaser
@@ -78,4 +78,3 @@ P6,1,5k 10-turn Bourns 3296W trimmer,Potentiometer_THT:Potentiometer_Bourns_3296
 R_BBD_IN_FILTER,1,10k 1% resistor,Axial DIN0207,BBD input anti-alias filter series resistor
 C_BBD_IN_FILTER,1,4.7nF C0G capacitor,Disc through-hole,BBD input anti-alias filter shunt capacitor to VREF
 R_BBD_FB,1,470k 1% resistor,Axial DIN0207,Low-level BBD feedback for decaying delay repeats
-SW1,1,2-pin header,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,Connects the panel-mounted main power switch
