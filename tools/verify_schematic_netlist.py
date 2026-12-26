@@ -163,6 +163,34 @@ def main() -> None:
     expect_value("C_BOOST", "10uF")
     expect_value("C_ANALOG_HF", "100nF 50V X7R")
 
+    # Verify the complete VREF, drive, mix, phaser and headphone signal path.
+    for pin, net in {
+        1: "OUT_BUFFER", 2: "OUT_BUFFER", 3: "MIX_OUT", 4: "+5V_A",
+        5: "DRIVE_OUT", 6: "DRY_MIX", 7: "DRY_MIX", 8: "DRIVE_OUT",
+        9: "DRIVE_FB", 10: "AUDIO_IN", 11: "AGND", 12: "VREF_RAW",
+        13: "VREF", 14: "VREF",
+    }.items():
+        expect("U2", pin, net)
+    for pin, net in {
+        1: "PH4_OUT", 2: "PH4_INV", 3: "PH4_IN", 4: "+5V_A",
+        5: "PH3_IN", 6: "PH3_INV", 7: "PH3_OUT", 8: "PH2_OUT",
+        9: "PH2_INV", 10: "PH2_IN", 11: "AGND", 12: "PH1_IN",
+        13: "PH1_INV", 14: "PH1_OUT",
+    }.items():
+        expect("U3", pin, net)
+    for pin, net in {2: "AGND", 3: "AMP_IN", 4: "AGND", 5: "AMP_OUT", 6: "+5V_A", 7: "AMP_BYPASS"}.items():
+        expect("U6", pin, net)
+    for ref, mapping in {
+        "P3": {1: "DRY_MIX", 2: "MIX_OUT", 3: "PH4_OUT"},
+        "P4": {1: "DRIVE_FB", 2: "DRIVE_FB", 3: "DRIVE_OUT"},
+        "P5": {1: "AGND", 2: "MASTER_IN", 3: "OUT_BUFFER"},
+    }.items():
+        for pin, net in mapping.items():
+            expect(ref, pin, net)
+    expect("C_DEC7", 1, "AGND")
+    expect("C_DEC7", 2, "+5V_A")
+    expect_value("C_DEC7", "100nF")
+
     # Output and power connectors are present and electrically assigned.
     expect("J3", "T", "HP_TIP")
     expect("J3", "R", "HP_RING")
