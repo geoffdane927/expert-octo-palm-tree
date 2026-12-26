@@ -24,6 +24,12 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends kicad kicad-symbols kicad-footprints
+          mkdir -p "$HOME/.config/kicad/9.0"
+          cp /usr/share/kicad/template/sym-lib-table "$HOME/.config/kicad/9.0/sym-lib-table"
+          cp /usr/share/kicad/template/fp-lib-table "$HOME/.config/kicad/9.0/fp-lib-table"
+          cat >> "$HOME/.config/kicad/9.0/sym-lib-table" <<EOF
+          (lib (name "Synth") (type "KiCad") (uri "$GITHUB_WORKSPACE/hardware/Synth.kicad_sym") (options "") (descr "Pocket Analog Synth custom symbols"))
+          EOF
 
       - name: Install FreeRouting CLI
         run: |
