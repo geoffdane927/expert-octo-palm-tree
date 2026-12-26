@@ -238,7 +238,7 @@ def main():
         "C_BOOST_IN": (45, 82, 0), "C_BOOST_OUT1": (62, 82, 0),
         "C_BOOST_OUT2": (68, 82, 0), "R_BOOST_TOP": (74, 88, 0),
         "R_BOOST_BOTTOM": (80, 88, 0), "R_EN_PULLDOWN": (45, 88, 0),
-        "FB1": (74, 82, 0), "C_ANALOG_BULK": (82, 82, 0),
+        "FB1": (74, 82, 0), "C_BOOST": (82, 82, 0),
         "C_ANALOG_HF": (88, 82, 0),
         "P6": (15, 52, 0), "J5": (142, 88, 0),
         # Light-coupled LFO depth network
