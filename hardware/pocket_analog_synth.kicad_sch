@@ -171,6 +171,7 @@
 (pin passive line (at -12.7 1.27 0) (length 5.08) (name "2" (effects (font (size 1 1)))) (number "2" (effects (font (size 1 1)))))
 )
 )
+)
 (text "POWER / VCO / AUDIO IC PIN CONNECTIONS" (at 35 18 0) (effects (font (size 2 2) (bold yes))) (uuid 00000000-0000-4000-8000-000000000202))
 (text "Every IC pin is assigned a named net. Net names are the interface contract for the detailed component-level schematic." (at 35 25 0) (effects (font (size 1.2 1.2))) (uuid 00000000-0000-4000-8000-000000000203))
 (text "KEYBANK: JKEY is a logical interface block only. Implement the 20 two-resistor E96 networks from keyboard_values.csv on the PCB; it is not a physical 21-pin connector." (at 420 35 0) (effects (font (size 1.1 1.1))) (uuid 00000000-0000-4000-8000-000000000204))
@@ -851,4 +852,4 @@
 (path "/00000000-0000-4000-8000-000000000151" (reference "J3") (unit 1) (value "3.5mm TRS HEADPHONES") (footprint "Connector_Audio:Jack_3.5mm_PJ-320A"))
 (path "/00000000-0000-4000-8000-000000000158" (reference "JKEY") (unit 1) (value "20 TOUCH PADS + KEY DISCH BUS (LOGICAL)") (footprint ""))
 )
-)
+))
