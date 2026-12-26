@@ -4,7 +4,7 @@ SW1,1,SPST slide switch,Panel mount,Disconnects battery positive; wired to main 
 U7,1,Adafruit MiniBoost 5V TPS61023 PID 4654,Assembled module,5.2V nominal; verify pad order and battery-current behavior
 U1,1,Texas Instruments TLC555CP,PDIP-8,CMOS low-power 555 pitch oscillator
 U2-U3,2,Microchip MCP6004-I/P,DIP-14,VREF buffer, drive, mix and four fixed-phase op-amp channels
-U4,1,Coolaudio V3102D,DIP-8,BBD two-phase clock driver with 180k/68pF timing network
+U4,1,Coolaudio V3102D,DIP-8,BBD two-phase clock driver with delay-modulated RC timing
 U5,1,Coolaudio V3207D,DIP-8,1024-stage BBD with biased input and summed/shunted output filter
 U6,1,Texas Instruments LM386N-1,DIP-8,Mono headphone amplifier; verify with dummy loads
 R_A,1,10k 0.1% metal-film resistor,Axial DIN0207,555 astable fixed resistor
@@ -38,7 +38,7 @@ J3,1,3.5mm TRS headphone jack,Through-hole,Mono duplicated to left/right through
 J4-J5,2,Single-pin KEY_DISCH interconnect,Custom Synth:KeyDisch footprint,J4 on keyboard daughterboard and J5 on mainboard
 PCB-KB,1,2-layer FR4 keyboard daughterboard,151x96mm target,20 front copper pads and 40 rear-side precision resistors; route/DRC still being validated
 PCB-MAIN,1,2-layer FR4 main audio/power PCB,Target enclosure footprint,New layout and routing still outstanding; old pocket_analog_synth.kicad_pcb is obsolete
-R_CLK,1,180k 1% metal-film resistor,Axial DIN0207,V3102 RC timing resistor between RCext2 and RCext1
+R_CLK,1,100k 1% metal-film resistor,Axial DIN0207,Fixed V3102 timing resistance in series with delay control
 C_CLK,1,68pF C0G/NP0 capacitor,Through-hole disc,V3102 RC timing capacitor between RCext1 and RCext3
 C_BBD_COUPLE,1,10uF/16V electrolytic,Radial,BBD output AC coupling from BBD_SUM to VREF-biased phaser input
 R_AP1_IN,1,47k 1% metal-film resistor,Axial DIN0207,All-pass input-to-inverting node
@@ -59,3 +59,19 @@ R_AP4_RC,1,33k 1% metal-film resistor,Axial DIN0207,All-pass RC input resistor
 C_AP4,1,10nF film/C0G capacitor,Through-hole disc,All-pass RC phase network capacitor to VREF
 R_WET_BIAS,1,100k 1% metal-film resistor,Axial DIN0207,Provides VREF DC bias to the AC-coupled BBD wet/phaser input
 R_WET_BIAS,1,100k 1% metal-film resistor,Axial DIN0207,Provides VREF DC bias to the AC-coupled BBD wet/phaser input
+U8,1,Texas Instruments TLC555CP,PDIP-8,Low-frequency modulation oscillator
+P1,1,500k linear potentiometer,Panel mount plus 3-pin lead,Delay-time adjustment
+P2,1,100k linear potentiometer,Panel mount plus 3-pin lead,Chorus/phaser modulation depth
+Q1,1,2N3904 NPN transistor,TO-92,LED driver for the LDR modulation cell
+D1,1,5mm red LED,5mm through-hole,Optically drives all five LDRs in a light-tight sleeve
+LDR_BBD-LDR_PH4,5,GL5528 photoresistors,Custom Synth:Photoresistor_5mm,Four parallel phaser timing controls plus BBD clock modulation; shield from ambient light
+R_LDR_LIMIT,1,100k 1% resistor,Axial DIN0207,Limits maximum BBD timing modulation resistance
+R_LFO_A,1,10k 1% resistor,Axial DIN0207,LFO astable timing
+R_LFO_B,1,47k 1% resistor,Axial DIN0207,LFO astable timing
+C_LFO,1,10uF electrolytic,Radial,LFO timing capacitor
+C_LFO_CTRL,1,10nF ceramic,Through-hole,TLC555 LFO control-pin bypass
+R_LFO_SMOOTH,1,1k 1% resistor,Axial DIN0207,Filters the LFO square wave for smooth LED/LDR modulation
+C_LFO_SMOOTH,1,100uF electrolytic,Radial,LED/LDR modulation smoothing capacitor
+R_BASE,1,10k 1% resistor,Axial DIN0207,2N3904 base current limit
+R_BASE_PULLDOWN,1,100k 1% resistor,Axial DIN0207,2N3904 base pulldown
+R_LED,1,470 ohm resistor,Axial DIN0207,LED current limiting
