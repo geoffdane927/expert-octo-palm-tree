@@ -1866,14 +1866,7 @@
 )
 (global_label "+5V_RAW" (shape bidirectional) (at 227.33 265.43 180) (fields_autoplaced) (effects (font (size 0.9 0.9)) (justify left)) (uuid fafa-fafa-5555-4555-8555-000000000021) (property "Intersheet References" "${INTERSHEET_REFS}" (id 0) (at 235.46 265.66 0) (effects (font (size 0.8 0.8)) (justify left) hide)))
 (global_label "+5V_A" (shape bidirectional) (at 252.73 265.43 0) (fields_autoplaced) (effects (font (size 0.9 0.9)) (justify left)) (uuid fafa-fafa-5555-4555-8555-000000000022) (property "Intersheet References" "${INTERSHEET_REFS}" (id 0) (at 244.6 265.66 0) (effects (font (size 0.8 0.8)) (justify left) hide)))
-(symbol (lib_id "Synth:CAPACITOR2") (at 330.2 250.19 0) (unit 1) (in_bom yes) (on_board yes) (fields_autoplaced) (uuid f9f9f9f9-9999-4999-8991-000000000201)
- (property "Reference" "C_ANALOG_BULK" (id 0) (at 342.9 243.84 0) (effects (font (size 1 1))))
- (property "Value" "10uF 10V X7R" (id 1) (at 342.9 256.54 0) (effects (font (size 1 1))))
- (property "Footprint" "Capacitor_SMD:C_1206_3216Metric" (id 2) (at 330.2 250.19 0) (effects (font (size 1 1)) hide))
- (property "Datasheet" "~" (id 3) (at 330.2 250.19 0) (effects (font (size 1 1)) hide))
- (pin "1" (uuid f9f9f9f9-9999-4999-8991-000000000202))
- (pin "2" (uuid f9f9f9f9-9999-4999-8991-000000000203))
-)
+
 (global_label "+5V_A" (shape bidirectional) (at 317.5 251.46 180) (fields_autoplaced) (effects (font (size 0.9 0.9)) (justify left)) (uuid fafa-fafa-5555-4555-8555-000000000023) (property "Intersheet References" "${INTERSHEET_REFS}" (id 0) (at 325.63 251.69 0) (effects (font (size 0.8 0.8)) (justify left) hide)))
 (global_label "AGND" (shape bidirectional) (at 317.5 248.92 180) (fields_autoplaced) (effects (font (size 0.9 0.9)) (justify left)) (uuid fafa-fafa-5555-4555-8555-000000000024) (property "Intersheet References" "${INTERSHEET_REFS}" (id 0) (at 325.63 249.14999999999998 0) (effects (font (size 0.8 0.8)) (justify left) hide)))
 (symbol (lib_id "Synth:CAPACITOR2") (at 330.2 280.67 0) (unit 1) (in_bom yes) (on_board yes) (fields_autoplaced) (uuid f9f9f9f9-9999-4999-8990-000000000201)
@@ -2052,6 +2045,6 @@
 (path "/f9f9f9f9-9999-4999-8994-000000000201" (reference "R_BOOST_BOTTOM") (unit 1) (value "100k 1%") (footprint "Resistor_SMD:R_0603_1608Metric"))
 (path "/f9f9f9f9-9999-4999-8993-000000000201" (reference "R_EN_PULLDOWN") (unit 1) (value "100k 1%") (footprint "Resistor_SMD:R_0603_1608Metric"))
 (path "/f9f9f9f9-9999-4999-8992-000000000201" (reference "FB1") (unit 1) (value "600R@100MHz ferrite bead") (footprint "Inductor_SMD:L_0805_2012Metric"))
-(path "/f9f9f9f9-9999-4999-8991-000000000201" (reference "C_ANALOG_BULK") (unit 1) (value "10uF 10V X7R") (footprint "Capacitor_SMD:C_1206_3216Metric"))
+
 (path "/f9f9f9f9-9999-4999-8990-000000000201" (reference "C_ANALOG_HF") (unit 1) (value "100nF 50V X7R") (footprint "Capacitor_SMD:C_0603_1608Metric")))
 )
