@@ -138,7 +138,7 @@ def main():
     for ref, fp_name, x, y, rotation in (
         ("J10", "PinHeader_1x04_P2.54mm_Vertical", 8.2, 8.0, 90),
         ("J11", "PinHeader_1x02_P2.54mm_Vertical", 144.5, 8.0, 0),
-        ("J12", "PinHeader_1x02_P2.54mm_Vertical", 8.0, 88.0, 90),
+        ("J12", "PinHeader_1x02_P2.54mm_Vertical", 8.0, 86.5, 90),
         ("J13", "PinHeader_1x02_P2.54mm_Vertical", 144.5, 84.0, 0),
     ):
         header = load_fp(HEADER_LIB, fp_name)
