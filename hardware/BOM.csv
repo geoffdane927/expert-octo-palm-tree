@@ -41,3 +41,19 @@ PCB-MAIN,1,2-layer FR4 main audio/power PCB,Target enclosure footprint,New layou
 R_CLK,1,180k 1% metal-film resistor,Axial DIN0207,V3102 RC timing resistor between RCext2 and RCext1
 C_CLK,1,68pF C0G/NP0 capacitor,Through-hole disc,V3102 RC timing capacitor between RCext1 and RCext3
 C_BBD_COUPLE,1,10uF/16V electrolytic,Radial,BBD output AC coupling from BBD_SUM to VREF-biased phaser input
+R_AP1_IN,1,47k 1% metal-film resistor,Axial DIN0207,All-pass input-to-inverting node
+R_AP1_FB,1,47k 1% metal-film resistor,Axial DIN0207,All-pass output feedback to inverting node
+R_AP1_RC,1,33k 1% metal-film resistor,Axial DIN0207,All-pass RC input resistor
+C_AP1,1,10nF film/C0G capacitor,Through-hole disc,All-pass RC phase network capacitor to VREF
+R_AP2_IN,1,47k 1% metal-film resistor,Axial DIN0207,All-pass input-to-inverting node
+R_AP2_FB,1,47k 1% metal-film resistor,Axial DIN0207,All-pass output feedback to inverting node
+R_AP2_RC,1,33k 1% metal-film resistor,Axial DIN0207,All-pass RC input resistor
+C_AP2,1,10nF film/C0G capacitor,Through-hole disc,All-pass RC phase network capacitor to VREF
+R_AP3_IN,1,47k 1% metal-film resistor,Axial DIN0207,All-pass input-to-inverting node
+R_AP3_FB,1,47k 1% metal-film resistor,Axial DIN0207,All-pass output feedback to inverting node
+R_AP3_RC,1,33k 1% metal-film resistor,Axial DIN0207,All-pass RC input resistor
+C_AP3,1,10nF film/C0G capacitor,Through-hole disc,All-pass RC phase network capacitor to VREF
+R_AP4_IN,1,47k 1% metal-film resistor,Axial DIN0207,All-pass input-to-inverting node
+R_AP4_FB,1,47k 1% metal-film resistor,Axial DIN0207,All-pass output feedback to inverting node
+R_AP4_RC,1,33k 1% metal-film resistor,Axial DIN0207,All-pass RC input resistor
+C_AP4,1,10nF film/C0G capacitor,Through-hole disc,All-pass RC phase network capacitor to VREF
