@@ -32,7 +32,7 @@ jobs:
           head -n 3 /usr/share/kicad/symbols/Device.kicad_sym
           mkdir -p /tmp/standard-symbol-check
           kicad-cli sym export svg --output /tmp/standard-symbol-check --symbol R /usr/share/kicad/symbols/Device.kicad_sym
-          test -s /tmp/standard-symbol-check/R.svg
+          test -s /tmp/standard-symbol-check/R_unit1.svg
           python3 tools/check_symbol_library.py hardware/Synth.kicad_sym
           mkdir -p /tmp/synth-symbol-check
           kicad-cli sym upgrade --force --output /tmp/Synth_upgraded.kicad_sym "$GITHUB_WORKSPACE/hardware/Synth.kicad_sym"
