@@ -3,11 +3,11 @@ BT1,1,2xAA battery holder,Panel/wire leads,Two AA cells in series; alkaline or N
 SW1,1,SPST slide switch,Panel mount,Disconnects battery positive; wired to main PCB
 U7,1,Adafruit MiniBoost 5V TPS61023 PID 4654,Assembled module,5.2V nominal; verify pad order and battery-current behavior
 U1,1,Texas Instruments TLC555CP,PDIP-8,CMOS low-power 555 pitch oscillator
-U2-U3,2,Microchip MCP6004-I/P,DIP-14,VREF buffer, drive, mix and four fixed-phase op-amp channels
+U2-U3,2,MCP6004 quad op amp,DIP-14,One VREF/drive/mix; one four-stage LDR-swept all-pass phaser
 U4,1,Coolaudio V3102D,DIP-8,BBD two-phase clock driver with delay-modulated RC timing
 U5,1,Coolaudio V3207D,DIP-8,1024-stage BBD with biased input and summed/shunted output filter
 U6,1,Texas Instruments LM386N-1,DIP-8,Mono headphone amplifier; verify with dummy loads
-R_A,1,10k 0.1% metal-film resistor,Axial DIN0207,555 astable fixed resistor
+R_A,1,7.5k 1% metal-film resistor,Axial DIN0207,Series timing resistor; P6 provides 0-5k global tuning trim
 RKEY01A-RKEY20B,40,E96 0.1% metal-film resistors,Axial DIN0207,Two-resistor series/parallel combination per note in keyboard_values.csv
 R_VREF1-R_VREF2,2,47k 1% resistors,Axial DIN0207,VREF divider
 R_BBD_BIAS1-R_BBD_BIAS2,2,47k 1% resistors,Axial DIN0207,BBD input bias divider
@@ -23,7 +23,7 @@ C_VREF,1,10uF electrolytic,Radial,VREF buffer decoupling
 C_DEC1-C_DEC6,6,100nF ceramic capacitors,Through-hole,Local IC supply decoupling
 C_BOOST,1,10uF electrolytic,Radial,Boost output local bulk bypass
 C_BBD_IN,1,10uF/16V electrolytic,Radial,BBD input AC coupling
-C_BBD_WET,1,220nF film/ceramic capacitor,Through-hole,BBD output shunt capacitor from BBD_SUM to AGND
+C_BBD_WET,1,15nF C0G/film capacitor,Disc through-hole,Reconstruction filter for approximately 3.8kHz cutoff
 C_BYPASS,1,10uF/10V electrolytic,Radial,LM386 pin 7 bypass
 C_AMP_IN,1,1uF coupling capacitor,Radial/film,LM386 input coupling
 C_HP_OUT,1,220uF/10V electrolytic,Radial,Positive terminal toward LM386 pin 5
@@ -40,7 +40,7 @@ PCB-KB,1,2-layer FR4 keyboard daughterboard,151x96mm target,20 front copper pads
 PCB-MAIN,1,2-layer FR4 main audio/power PCB,Target enclosure footprint,New layout and routing still outstanding; old pocket_analog_synth.kicad_pcb is obsolete
 R_CLK,1,100k 1% metal-film resistor,Axial DIN0207,Fixed V3102 timing resistance in series with delay control
 C_CLK,1,68pF C0G/NP0 capacitor,Through-hole disc,V3102 RC timing capacitor between RCext1 and RCext3
-C_BBD_COUPLE,1,10uF/16V electrolytic,Radial,BBD output AC coupling from BBD_SUM to VREF-biased phaser input
+C_BBD_COUPLE,1,10uF electrolytic,Radial,AC coupling from BBD output to VREF-biased wet path
 R_AP1_IN,1,47k 1% metal-film resistor,Axial DIN0207,All-pass input-to-inverting node
 R_AP1_FB,1,47k 1% metal-film resistor,Axial DIN0207,All-pass output feedback to inverting node
 R_AP1_RC,1,33k 1% metal-film resistor,Axial DIN0207,All-pass RC input resistor
@@ -60,7 +60,7 @@ C_AP4,1,10nF film/C0G capacitor,Through-hole disc,All-pass RC phase network capa
 R_WET_BIAS,1,100k 1% metal-film resistor,Axial DIN0207,Provides VREF DC bias to the AC-coupled BBD wet/phaser input
 U8,1,Texas Instruments TLC555CP,PDIP-8,Low-frequency modulation oscillator
 P1,1,500k linear potentiometer,Panel mount plus 3-pin lead,Delay-time adjustment
-P2,1,100k linear potentiometer,Panel mount plus 3-pin lead,Chorus/phaser modulation depth
+P2,1,500k linear potentiometer,Panel mount plus 3-pin lead,Chorus/phaser modulation depth
 Q1,1,2N3904 NPN transistor,TO-92,LED driver for the LDR modulation cell
 D1,1,5mm red LED,5mm through-hole,Optically drives all five LDRs in a light-tight sleeve
 LDR_BBD-LDR_PH4,5,GL5528 photoresistors,Custom Synth:Photoresistor_5mm,Four parallel phaser timing controls plus BBD clock modulation; shield from ambient light
@@ -74,3 +74,8 @@ C_LFO_SMOOTH,1,100uF electrolytic,Radial,LED/LDR modulation smoothing capacitor
 R_BASE,1,10k 1% resistor,Axial DIN0207,2N3904 base current limit
 R_BASE_PULLDOWN,1,100k 1% resistor,Axial DIN0207,2N3904 base pulldown
 R_LED,1,470 ohm resistor,Axial DIN0207,LED current limiting
+P6,1,5k 10-turn Bourns 3296W trimmer,Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical,Global VCO pitch calibration; midpoint gives nominal 10k total RA
+R_BBD_IN_FILTER,1,10k 1% resistor,Axial DIN0207,BBD input anti-alias filter series resistor
+C_BBD_IN_FILTER,1,4.7nF C0G capacitor,Disc through-hole,BBD input anti-alias filter shunt capacitor to VREF
+R_BBD_FB,1,470k 1% resistor,Axial DIN0207,Low-level BBD feedback for decaying delay repeats
+SW1,1,2-pin header,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,Connects the panel-mounted main power switch
