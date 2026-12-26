@@ -21,6 +21,43 @@ jobs:
         run: |
           kicad-cli version
           cp hardware/pocket_analog_synth.kicad_sch /tmp/pocket_synth.kicad_sch
+          python - <<'PY'
+          from pathlib import Path
+          source = Path("hardware/pocket_analog_synth.kicad_sch").read_text()
+          start = source.index("(lib_symbols")
+          depth = 0
+          in_string = False
+          escaped = False
+          end = None
+          for i in range(start, len(source)):
+              ch = source[i]
+              if in_string:
+                  if escaped:
+                      escaped = False
+                  elif ch == "\\":
+                      escaped = True
+                  elif ch == '"':
+                      in_string = False
+              else:
+                  if ch == '"':
+                      in_string = True
+                  elif ch == "(":
+                      depth += 1
+                  elif ch == ")":
+                      depth -= 1
+                      if depth == 0:
+                          end = i + 1
+                          break
+          if end is None:
+              raise SystemExit("Could not isolate embedded symbol library")
+          lib = source[start:end]
+          Path("/tmp/libonly.kicad_sch").write_text(
+              '(kicad_sch (version 20250114) (generator eeschema) '
+              '(uuid 22222222-2222-4222-8222-222222222222) (paper "A2")\n'
+              + lib + '\n(sheet_instances (path "/" (page "1")))\n)\n'
+          )
+          PY
+          kicad-cli sch export netlist --format kicadxml --output /tmp/libonly.net /tmp/libonly.kicad_sch
           kicad-cli sch export netlist --format kicadxml --output /tmp/pocket_synth.net /tmp/pocket_synth.kicad_sch
           test -s /tmp/pocket_synth.net
           grep -q 'KEY_TIMING' /tmp/pocket_synth.net
