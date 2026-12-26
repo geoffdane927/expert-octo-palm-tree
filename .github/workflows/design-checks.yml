@@ -66,6 +66,19 @@ jobs:
           grep -q 'AMP_OUT' /tmp/pocket_synth.net
           kicad-cli sch export pdf --output /tmp/pocket_synth.pdf /tmp/pocket_synth.kicad_sch
           kicad-cli sch erc --output /tmp/pocket_synth_erc.rpt /tmp/pocket_synth.kicad_sch
+      - name: Generate and DRC-check routed keyboard daughterboard
+        run: |
+          sudo apt-get install -y python3-pcbnew kicad-footprints
+          /usr/bin/python3 tools/build_keyboard_pcb.py /tmp/pocket_synth.net
+          kicad-cli pcb drc --output /tmp/keyboard_frontend_drc.rpt hardware/keyboard_frontend.kicad_pcb
+      - name: Upload keyboard PCB and DRC report
+        uses: actions/upload-artifact@v4
+        with:
+          name: pocket-analog-synth-keyboard-pcb
+          path: |
+            hardware/keyboard_frontend.kicad_pcb
+            /tmp/keyboard_frontend_drc.rpt
+          if-no-files-found: error
       - name: Upload schematic review files
         uses: actions/upload-artifact@v4
         with:
