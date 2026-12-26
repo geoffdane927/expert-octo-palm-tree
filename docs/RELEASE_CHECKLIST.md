@@ -3,15 +3,15 @@
 **Current status: HOLD — not released for fabrication or assembly.**
 
 ## Design files
-- [ ] Complete native KiCad schematic exists and opens without recovery warnings.
+- [x] Native KiCad schematic opens and exports an XML netlist/PDF in CI; the circuit itself is still incomplete.
 - [ ] Every symbol pin, footprint, value and datasheet reference is verified.
-- [ ] TLC555 key network contains 20 exposed pads and 40 calculated resistor parts.
-- [ ] Schematic-generated netlist matches every PCB pad and net.
+- [x] TLC555 keyboard schematic contains 20 exposed pad symbols and 40 calculated resistor parts.
+- [ ] Keyboard daughterboard generator maps the 20 pads, 40 resistors and KEY_DISCH output; validate generated PCB/netlist parity.
 - [ ] PCB copper is fully routed; no unrouted items remain.
 - [ ] Boost module pad order, battery polarity protection and current budget are verified.
 - [ ] V3207/V3102 reference circuit and filters are reproduced correctly.
 - [ ] LM386 output coupling, stability and headphone load calculations are reviewed.
-- [ ] ERC and DRC reports are attached, reviewed and have zero errors.
+- [ ] Review latest ERC report; resolve all unintended warnings. Keyboard PCB DRC must report zero violations.
 - [ ] Gerbers, drill files, outline and fabrication notes are generated from the released revision.
 - [ ] BOM has exact manufacturer part numbers, quantities, packages and approved alternates.
 - [ ] Assembly drawing, polarity map and test-point map are present.
@@ -31,4 +31,4 @@
 
 ## Known blockers
 
-The repository currently contains an earlier placement-only PCB, not a routed board. The TLC555 reference circuit and resistor calculator are new design inputs, not a complete KiCad schematic. Effects circuits and power protection still need final schematic capture. There are no ERC/DRC reports, Gerbers or measured prototype results. Do not submit the existing board for manufacture.
+The native schematic now opens and exports a netlist/PDF; it includes the 20 touch pads, 40 key resistors, VCO/VREF, BBD bias/mix, drive/master controls and headphone output passives. A two-layer keyboard daughterboard generator is in CI, but its PCB and DRC are not yet validated. The main audio/power PCB is still the old placement-only concept and must not be ordered. Phaser RC stages, V3102 timing control, chorus modulation, BBD filters, drive clipper and power protection remain incomplete. There are no Gerbers or measured prototype results. Do not submit any board for manufacture.
