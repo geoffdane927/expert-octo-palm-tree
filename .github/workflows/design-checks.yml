@@ -4,6 +4,9 @@ concurrency:
   group: design-checks-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: write
+
 on:
   push:
   pull_request:
@@ -166,3 +169,16 @@ jobs:
           assert worst < 0.2, worst
           print(f'20-note keyboard math verified; worst nominal error {worst:.4f} cents')
           PY
+
+      - name: Commit validated PCB layouts
+        if: success() && github.event_name != 'pull_request'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hardware/pocket_analog_synth.kicad_pcb hardware/keyboard_frontend.kicad_pcb
+          if git diff --cached --quiet; then
+            echo "Validated PCB files are already up to date."
+          else
+            git commit -m "Store routed analog synth PCB layouts [skip ci]"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
