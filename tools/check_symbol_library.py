@@ -18,7 +18,7 @@ def balanced_end(source: str, start: int) -> int:
         if quoted:
             if escaped:
                 escaped = False
-            elif char == "\\\\":
+            elif char == "\\":
                 escaped = True
             elif char == '"':
                 quoted = False
@@ -43,7 +43,7 @@ def extract_symbols(source: str):
         if quoted:
             if escaped:
                 escaped = False
-            elif char == "\\\\":
+            elif char == "\\":
                 escaped = True
             elif char == '"':
                 quoted = False
