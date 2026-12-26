@@ -67,6 +67,8 @@ def is_keyboard_component(ref: str) -> bool:
 
 
 def passive_group(ref: str) -> tuple[float, float]:
+    if ref in ("D3", "D4"):
+        return 60.0, 30.0
     if ref.startswith(("R_A", "C_TIMING", "C_CTRL")):
         return 30.0, 30.0
     if ref.startswith(("R_VREF", "C_VREF", "R_DRIVE", "C_AUDIO", "R_AUDIO")):
