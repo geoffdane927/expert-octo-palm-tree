@@ -63,7 +63,7 @@ def load_footprint(footprint_id: str):
 
 
 def is_keyboard_component(ref: str) -> bool:
-    return ref == "J4" or ref.startswith("TP") or ref.startswith("RKEY")
+    return ref in ("J4", "J5") or ref.startswith("TP") or ref.startswith("RKEY")
 
 
 def passive_group(ref: str) -> tuple[float, float]:
@@ -231,7 +231,6 @@ def main():
         "R_BOOST_BOTTOM": (80, 88, 0), "R_EN_PULLDOWN": (45, 88, 0),
         "FB1": (74, 82, 0), "C_BOOST": (82, 82, 0),
         "C_ANALOG_HF": (88, 82, 0), "P6": (15, 52, 0),
-        "J5": (138, 87, 0),
         "Q1": (96, 80, 0), "D1": (116, 78, 0),
         "LDR_BBD": (106, 70, 0), "LDR_PH1": (116, 70, 0),
         "LDR_PH2": (126, 70, 0), "LDR_PH3": (106, 84, 0),
@@ -246,17 +245,34 @@ def main():
     if missing_fixed:
         raise RuntimeError(f"Missing required fixed components: {sorted(missing_fixed)}")
 
-    # Four aligned M2 holes mount the keyboard daughterboard above the
-    # main board on 12mm standoffs.
-    for ref, x, y in (("H1", 5, 5), ("H2", 146, 5), ("H3", 5, 87), ("H4", 146, 87)):
-        hole = load_footprint("MountingHole:MountingHole_2.2mm_M2")
-        hole.SetReference(ref)
-        hole.SetValue("M2 MOUNT")
-        place_component(hole, ref, "MountingHole:MountingHole_2.2mm_M2", x, y, 0, occupied, bounds_cache)
-        board.Add(hole)
-
     for ref, (x, y, rotation) in fixed.items():
         add_fp(ref, x, y, rotation)
+
+    # Four mating board-to-board connectors replace screw/standoff hardware.
+    # J10 carries analog power, ground, audio and the keyboard discharge bus.
+    # J11-J13 are deliberately unconnected 2-pin mechanical supports.
+    socket4 = "Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical"
+    socket2 = "Connector_PinSocket_2.54mm:PinSocket_1x02_P2.54mm_Vertical"
+    interboard_nets = {
+        "1": "+5V_A", "2": "AGND", "3": "AMP_OUT", "4": "KEY_DISCH",
+    }
+    for ref, fp_id, x, y in (
+        ("J10", socket4, 5.5, 8.0),
+        ("J11", socket2, 145.5, 8.0),
+        ("J12", socket2, 5.5, 84.0),
+        ("J13", socket2, 145.5, 84.0),
+    ):
+        fp = load_footprint(fp_id)
+        fp.SetReference(ref)
+        fp.SetValue("BOARD LINK SOCKET" if ref == "J10" else "MECHANICAL SOCKET")
+        fp.Reference().SetLayer(pcbnew.F_Fab)
+        fp.Value().SetLayer(pcbnew.F_Fab)
+        place_component(fp, ref, fp_id, x, y, 0, occupied, bounds_cache)
+        board.Add(fp)
+        for pad in fp.Pads():
+            net_name = interboard_nets.get(pad.GetNumber()) if ref == "J10" else None
+            if net_name:
+                pad.SetNetCode(add_net(net_name).GetNetCode())
 
     # Use the actual package geometry for every candidate; the 2.54mm grid
     # provides enough placement choices for through-hole pads without guessing
@@ -307,7 +323,8 @@ def main():
     print(f"Generated {OUT}")
     print(f"Exported {DSN_OUT}")
     print(f"Main-board footprints: {len(footprints)}; nets: {len(nets)}")
-    print("Keyboard daughterboard-only components (TPxx, RKEYxx, J4) excluded.")
+    print("Keyboard daughterboard-only components (TPxx, RKEYxx, J4/J5) excluded.")
+    print("Four corner sockets installed; J10 carries +5V_A, AGND, AMP_OUT and KEY_DISCH.")
 
 
 if __name__ == "__main__":

@@ -20,6 +20,7 @@ DSN_OUT = Path("/tmp/keyboard_frontend.dsn")
 FP_ROOT = Path("/usr/share/kicad/footprints")
 TOUCH_LIB = HW / "Synth.pretty"
 KEY_LIB = HW / "Synth.pretty"
+HEADER_LIB = FP_ROOT / "Connector_PinHeader_2.54mm.pretty"
 RES_LIB = FP_ROOT / "Resistor_THT.pretty"
 RES_FP = "R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal"
 
@@ -92,15 +93,10 @@ def main():
     for a, b in zip(corners, corners[1:]):
         add_edge(board, a, b)
 
-    # Four M2 mounting holes align this board with the main PCB on 12mm standoffs.
-    for ref, x, y in (("H1", 5, 5), ("H2", 146, 5), ("H3", 5, 87), ("H4", 146, 87)):
-        hole = load_fp(FP_ROOT / "MountingHole.pretty", "MountingHole_2.2mm_M2")
-        hole.SetFPIDAsString("MountingHole:MountingHole_2.2mm_M2")
-        hole.SetReference(ref)
-        hole.SetValue("M2 MOUNT")
-        hole.SetPosition(vec(x, y))
-        board.Add(hole)
-
+    # The four corner pin headers mate directly with sockets on the main PCB.
+    # J10 carries +5V_A, AGND, audio out and KEY_DISCH; J11-J13 are
+    # intentionally unconnected mechanical supports. Headers are fitted on
+    # the rear face so the 20 exposed touch pads remain unobstructed.
     # Two rows of ten large, exposed stylus pads. Precision resistors sit on
     # the rear face so the front remains a clean, playable touch surface.
     for i, row in enumerate(values, start=1):
@@ -134,14 +130,28 @@ def main():
             resistor.Flip(resistor.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
             assign_pad_nets(board, resistor, ref, pin_nets, nets)
 
-    # One-wire KEY_DISCH connection to the main analog board.
-    j4 = load_fp(KEY_LIB, "KeyDisch")
-    j4.SetFPIDAsString("Synth:KeyDisch")
-    j4.SetReference("J4")
-    j4.SetValue("KEY_DISCH")
-    j4.SetPosition(vec(138, 87))
-    board.Add(j4)
-    assign_pad_nets(board, j4, "J4", pin_nets, nets)
+    # Matching male headers. Flip them to the underside to mate with the
+    # female sockets on the main board while leaving the touch surface clear.
+    interboard_nets = {
+        "1": "+5V_A", "2": "AGND", "3": "AMP_OUT", "4": "KEY_DISCH",
+    }
+    for ref, fp_name, x, y in (
+        ("J10", "PinHeader_1x04_P2.54mm_Vertical", 5.5, 8.0),
+        ("J11", "PinHeader_1x02_P2.54mm_Vertical", 145.5, 8.0),
+        ("J12", "PinHeader_1x02_P2.54mm_Vertical", 5.5, 84.0),
+        ("J13", "PinHeader_1x02_P2.54mm_Vertical", 145.5, 84.0),
+    ):
+        header = load_fp(HEADER_LIB, fp_name)
+        header.SetFPIDAsString(f"Connector_PinHeader_2.54mm:{fp_name}")
+        header.SetReference(ref)
+        header.SetValue("BOARD LINK HEADER" if ref == "J10" else "MECHANICAL HEADER")
+        header.SetPosition(vec(x, y))
+        header.Flip(header.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+        board.Add(header)
+        for pad in header.Pads():
+            net_name = interboard_nets.get(pad.GetNumber()) if ref == "J10" else None
+            if net_name:
+                pad.SetNetCode(net_for(board, nets, net_name).GetNetCode())
 
     pcbnew.SaveBoard(str(OUT), board)
     if not hasattr(pcbnew, "ExportSpecctraDSN"):
@@ -153,7 +163,8 @@ def main():
     print(f"Generated {OUT}")
     print(f"Exported {DSN_OUT}")
     print(f"Footprints: {20 + 40 + 1}; nets: {len(nets)}")
-    print("20 exposed stylus pads, 40 precision resistors, one KEY_DISCH output.")
+    print("20 exposed stylus pads, 40 precision resistors and four rear-side corner pin headers.")
+    print("J10 carries +5V_A, AGND, AMP_OUT and KEY_DISCH; J11-J13 are mechanical.")
 
 
 if __name__ == "__main__":
