@@ -1,30 +1,23 @@
-# Main PCB audit
+# Main PCB audit — generated routed prototype
 
-Audit target: `hardware/pocket_analog_synth.kicad_pcb` on main, commit `03048ff5c231c4e9f1bf7bb5ee9d975b8d5291eb`.
+The current CI-generated `hardware/pocket_analog_synth.kicad_pcb` is a new netlist-driven layout, not the obsolete placement-only file previously audited on the main branch.
 
-## Structural inspection
+## Current structural result
 
 | Check | Result |
 |---|---:|
-| Footprints | 48 |
-| Copper track segments | 0 |
-| Vias | 0 |
+| Board size | 151 × 92 mm |
+| Copper layers | 2 |
+| Footprints | 105 |
+| Routed track segments | 773 |
+| Vias | 30 |
 | Copper zones | 0 |
-| Routed nets | 0 |
+| KiCad DRC violations | 0 |
+| Unconnected pads | 0 |
+| Footprint errors | 0 |
 
-The file has an Edge.Cuts rectangle approximately 151 × 92 mm. Its footprints include the old CD40106B and MN3102 labels and do not represent the current TLC555 / V3102D schematic design.
+The board contains the current TLC555 VCO, MCP6004 stages, V3102/V3207 BBD, LM386 output, MCP1640 boost circuit, controls and four female board-link sockets. FreeRouting routes the exported schematic nets; KiCad DRC checks the imported result.
 
-## Conclusion
+## Interpretation
 
-This is an unrouted legacy placement concept, not a finished PCB. It has no copper connectivity and must not be sent to a fabricator. The latest CI run does not run DRC on this file; it checks the native schematic export and the separately generated keyboard daughterboard.
-
-## Required replacement
-
-1. Freeze and complete the electrical schematic, including every passive component and every pin-to-net connection.
-2. Export the schematic netlist and verify all expected parts/nets and no unintended unconnected pins.
-3. Create a new main PCB from that netlist, with footprints verified against exact orderable parts and the 155 × 96 × 35 mm enclosure.
-4. Route all nets; include the ground return, decoupling, test points and mechanical mounting.
-5. Run and review ERC and DRC reports; require zero unconnected items and zero clearance/short/open violations.
-6. Generate Gerbers and drill files, then bench-test a prototype before production release.
-
-**Release status: HOLD.** The 20-key resistor calculations and keyboard daughterboard work do not make the main PCB complete.
+This is a routed, DRC-clean prototype layout. It is not yet production-approved: the board has no copper ground zone, the exact connector stack-height parts have not been selected, and no 3D enclosure clearance or physical analog test has been completed. A zero-violation DRC report does not certify analog noise, audio quality, battery runtime or mechanical fit.
