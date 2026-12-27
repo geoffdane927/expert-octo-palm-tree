@@ -256,7 +256,7 @@ def main():
     interboard_nets = {
         "1": "+5V_A", "2": "AGND", "3": "AMP_OUT", "4": "KEY_DISCH",
     }
-    for ref, fp_id, x, y, rotation in (
+    for ref, fp_id, x, y, header_rotation in (
         ("J10", socket4, 10.5, 8.0, 90),
         ("J11", socket2, 144.5, 8.0, 0),
         ("J12", socket2, 8.0, 86.5, 90),
@@ -267,7 +267,25 @@ def main():
         fp.SetValue("BOARD LINK SOCKET" if ref == "J10" else "MECHANICAL SOCKET")
         fp.Reference().SetLayer(pcbnew.F_Fab)
         fp.Value().SetLayer(pcbnew.F_Fab)
-        place_component(fp, ref, fp_id, x, y, rotation, occupied, bounds_cache)
+
+        # The keyboard header is mounted on the underside and mirrored.
+        # Rotate the top-side socket 180 degrees relative to that header so
+        # numbered pads occupy the same XY coordinates after the stack is
+        # assembled. x/y are the actual pad-1 coordinates, not body centers.
+        socket_rotation = (header_rotation + 180) % 360
+        fp.SetOrientationDegrees(socket_rotation)
+        fp.SetPosition(vec(x, y))
+        bbox = fp.GetBoundingBox(False, False)
+        box = (
+            to_mm(bbox.GetLeft()), to_mm(bbox.GetTop()),
+            to_mm(bbox.GetRight()), to_mm(bbox.GetBottom()),
+        )
+        if not inside_board(box):
+            raise RuntimeError(f"{ref} socket placement outside board: {box}")
+        for other_ref, other_box in occupied:
+            if overlaps(box, other_box):
+                raise RuntimeError(f"Footprint overlap: {ref} with {other_ref} at {(x, y)}")
+        occupied.append((ref, box))
         board.Add(fp)
         for pad in fp.Pads():
             net_name = interboard_nets.get(pad.GetNumber()) if ref == "J10" else None
