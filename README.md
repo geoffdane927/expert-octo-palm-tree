@@ -4,11 +4,11 @@ A battery-powered, monophonic analogue stylus synthesizer inspired by the origin
 
 ## Current electrical direction
 
-- Two replaceable AA cells (alkaline or NiMH) and a discrete MCP1640BT-I/CHY synchronous boost converter (5.13V nominal).
+- Two replaceable AA cells (alkaline or NiMH), an SS14 series reverse-polarity diode and a discrete MCP1640BT-I/CHY synchronous boost converter (5.13V nominal).
 - TLC555CP CMOS timer as the pitch oscillator. Each key selects a precision resistor pair; the probe is wired to the timing capacitor node.
 - 3.5mm stereo headphone jack, mono duplicated to left/right.
 - MCP6004 audio stages, Coolaudio V3102D/V3207D BBD delay core and LM386N-1 headphone amplifier.
-- Five controls: DELAY, CHORUS, PHASER, DRIVE and MASTER.
+- Five controls: DELAY (250kΩ), CHORUS, PHASER, DRIVE and MASTER.
 - Through-hole parts wherever practical.
 
 ## Engineering files

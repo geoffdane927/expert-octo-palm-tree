@@ -1,6 +1,6 @@
 # Electrical connection reference — current KiCad schematic
 
-The native schematic is `hardware/pocket_analog_synth.kicad_sch`. The exported design contains 163 schematic components and 95 named nets. KiCad ERC currently reports zero errors and zero warnings. The pin mappings below reflect the exported netlist.
+The native schematic is `hardware/pocket_analog_synth.kicad_sch`. The exported design contains 166 schematic components and 96 named nets. KiCad ERC currently reports zero errors and zero warnings. The pin mappings below reflect the exported netlist.
 
 ## U1 — TLC555CP pitch oscillator
 
@@ -54,9 +54,9 @@ Each stage uses a 47kΩ input resistor, 47kΩ feedback resistor, 33kΩ RC resist
 - U4 V3102D: 1 +5V_A, 2 BBD_CP1, 3 AGND, 4 BBD_CP2, 5 CLK_RC3, 6 CLK_RC2, 7 CLK_RC1, 8 BBD_VGG.
 - U5 V3207D: 1 AGND, 2 BBD_CP1, 3 BBD_IN, 4 BBD_VGG, 5 +5V_A, 6 BBD_CP2, 7 BBD_OUT1, 8 BBD_OUT2.
 
-The clock network uses R_CLK=100kΩ, P1=250kΩ, C_CLK=68pF, LDR_BBD and R_LDR_LIMIT=100kΩ. LDR_BBD is bounded by the parallel 100kΩ limit resistor. The LFO drives the shared LED/LDR assembly, modulating the BBD clock and the four phaser stages. The actual clock range must still be measured.
+The clock network uses R_CLK=100kΩ, P1=250kΩ, C_CLK=68pF, LDR_BBD and R_LDR_LIMIT=100kΩ. LDR_BBD is bounded by the parallel 100kΩ limit resistor. Scaling from the V3102 reference point (180kΩ/68pF, approximately 40kHz) gives about 16–72kHz nominal and roughly 14–73kHz with tolerances, inside the V3207's 10–200kHz range. The actual clock range must still be measured.
 
-The BBD input path includes C_BBD_IN=10µF, R_BBD_IN_FILTER=10kΩ, C_BBD_IN_FILTER=4.7nF and R_BBD_FB=470kΩ. The two outputs are mixed through 5.6kΩ resistors, shunted by 100kΩ resistors, and filtered by C_BBD_WET=15nF before C_BBD_COUPLE=10µF and R_WET_BIAS=100kΩ bias the wet path to VREF.
+The BBD input path includes C_BBD_IN=10µF, R_BBD_IN_FILTER=10kΩ, C_BBD_IN_FILTER=4.7nF and R_BBD_FB=470kΩ. R_BBD_BIAS1/2 form the 47kΩ/47kΩ BBD_IN midpoint divider; C_BBD_BIAS=10µF bypasses that node to AGND. C_BBD_SUPPLY=22µF X7R provides local +5V_A bulk decoupling beside U4/U5. The two outputs are mixed through 5.6kΩ resistors, shunted by 100kΩ resistors, and filtered by C_BBD_WET=15nF before C_BBD_COUPLE=10µF and R_WET_BIAS=100kΩ bias the wet path to VREF.
 
 ## U6 — LM386N-1 headphone amplifier
 
@@ -82,6 +82,17 @@ Pin 1 NC, pin 2 AGND, pin 3 MASTER_IN, pin 4 AGND, pin 5 AMP_OUT, pin 6 +5V_A, p
 L1=4.7µH from BAT_SW to BOOST_SW. C_BOOST_IN=10µF from BAT_SW to AGND. C_BOOST_OUT1/2=22µF each from +5V_RAW to AGND. R_BOOST_TOP=324kΩ and R_BOOST_BOTTOM=100kΩ set approximately 5.13V. FB1 isolates +5V_RAW from +5V_A.
 
 ## U8 — TLC555CP LFO
+
+| Pin | Function | Net |
+|---:|---|---|
+| 1 | GND | AGND |
+| 2 | TRIG | LFO_TIMING |
+| 3 | OUT | LFO_OUT |
+| 4 | RESET | +5V_A |
+| 5 | CTRL | LFO_CTRL |
+| 6 | THRES | LFO_TIMING |
+| 7 | DISCH | LFO_DISCH |
+| 8 | VDD | +5V_A |
 
 U8 generates the low-frequency modulation waveform. R_LFO_A=10kΩ, R_LFO_B=47kΩ and C_LFO=10µF set the oscillator timing. R_LFO_SMOOTH=1kΩ and C_LFO_SMOOTH=100µF smooth the LED drive. P2 controls modulation depth; Q1 drives D1 through R_LED=470Ω.
 

@@ -8,15 +8,15 @@ The current CI-generated `hardware/pocket_analog_synth.kicad_pcb` is a new netli
 |---|---:|
 | Board size | 151 × 92 mm |
 | Copper layers | 2 |
-| Footprints | 105 |
-| Routed track segments | 774 |
-| Vias | 30 |
+| Footprints | 108 |
+| Routed track segments | 783 |
+| Vias | 40 |
 | Copper zones | 0 |
 | KiCad DRC violations | 0 |
 | Unconnected pads | 0 |
 | Footprint errors | 0 |
 
-The board contains the current TLC555 VCO, MCP6004 stages, V3102/V3207 BBD, LM386 output, MCP1640 boost circuit, controls and four female board-link sockets. FreeRouting routes the exported schematic nets; KiCad DRC checks the imported result.
+The board contains the current TLC555 VCO and LFO, MCP6004 stages, V3102/V3207 BBD with local bias/supply capacitors, LM386 output, MCP1640 boost circuit, SS14 reverse-polarity protection, controls and four female board-link sockets. FreeRouting routes the exported schematic nets; KiCad DRC checks the imported result.
 
 ## Interpretation
 
