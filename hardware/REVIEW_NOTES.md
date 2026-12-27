@@ -12,8 +12,8 @@
 
 ## Remaining release blockers
 
-1. **Connector stack:** select actual manufacturer socket/header parts and verify mating height, insertion depth, pin length and retention. The current KiCad generic footprints do not select a specific stack-height variant.
-2. **3D fit:** inspect the two-board assembly with rear keyboard resistors, main-board components, battery holder, switch, five controls, stylus connector and headphone jack inside the 155×96×35mm enclosure.
+1. **Connector stack:** verify samples of E-tec BE1-004-S131-55 / BE1-002-S131-55 sockets and Harwin M20-9990445 / M20-9990245 headers for insertion depth and retention. The female 13.59mm body plus 2.54mm male housing gives a nominal 16.13mm board gap.
+2. **3D fit:** inspect the two-board assembly at the 16.13mm nominal gap with rear keyboard resistors, main-board components, battery holder, switch, five controls, stylus connector and headphone jack inside the 155×96×35mm enclosure.
 3. **Analog prototype:** measure every note and calibrate P6; check VCO drift, stylus contact effects, boost ripple/current, alkaline/NiMH battery runtime, LFO/LDR response, BBD clock limits and delay sweep.
 4. **Audio safety/quality:** measure output DC, clipping, oscillation, transients and output level into 32Ω and 64Ω dummy loads. Confirm no excessive headphone level.
 5. **Grounding/noise:** the current routed main board has no copper zones; inspect return-current paths and test boost/BBD clock noise coupling into VREF and the VCO. Add a ground pour if measurements show it is needed.

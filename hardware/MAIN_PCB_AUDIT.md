@@ -20,4 +20,4 @@ The board contains the current TLC555 VCO, MCP6004 stages, V3102/V3207 BBD, LM38
 
 ## Interpretation
 
-This is a routed, DRC-clean prototype layout. It is not yet production-approved: the board has no copper ground zone, the exact connector stack-height parts have not been selected, and no 3D enclosure clearance or physical analog test has been completed. A zero-violation DRC report does not certify analog noise, audio quality, battery runtime or mechanical fit.
+This is a routed, DRC-clean prototype layout. It is not yet production-approved: the board has no copper ground zone, the selected 13.59mm E-tec elevated sockets and 2.54mm Harwin male headers still need sample/3D clearance verification, and no 3D enclosure clearance or physical analog test has been completed. A zero-violation DRC report does not certify analog noise, audio quality, battery runtime or mechanical fit.

@@ -14,8 +14,8 @@ Both boards are generated from the current KiCad schematic/netlist by CI and are
 ## Mechanical / production hold
 
 Do not order until:
-1. Exact manufacturer part numbers and heights are selected for the 1×4 and 1×2 socket/header pairs. Verify insertion depth, pin length and the resulting board-to-board gap.
-2. A 3D assembly check confirms that the rear keyboard resistors clear every main-board component and the stack fits the 155×96×35mm enclosure.
+1. The selected E-tec elevated sockets (13.59mm body) and Harwin male headers (2.54mm housing, 6.1mm mating pins) give a nominal 16.13mm board gap. Verify insertion depth and retention with physical samples.
+2. A 3D assembly check confirms that the rear keyboard resistors clear every main-board component with the 16.13mm stack and the assembly fits the 155×96×35mm enclosure.
 3. Battery holder, switch, panel pots, stylus connector and headphone jack are checked against the enclosure openings.
 4. BOM quantities and all connector parts are checked against the selected suppliers.
 5. A physical prototype is measured for all 20 notes, battery sag/runtime, boost ripple, LFO/LDR modulation, BBD clock range, audio noise, headphone output and turn-on/off transients.
