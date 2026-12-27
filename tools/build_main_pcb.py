@@ -257,9 +257,9 @@ def main():
         "1": "+5V_A", "2": "AGND", "3": "AMP_OUT", "4": "KEY_DISCH",
     }
     for ref, fp_id, x, y, header_rotation in (
-        ("J10", socket4, 10.5, 8.0, 90),
+        ("J10", socket4, 12.0, 8.0, 90),
         ("J11", socket2, 144.5, 8.0, 0),
-        ("J12", socket2, 8.0, 86.5, 90),
+        ("J12", socket2, 12.0, 86.5, 90),
         ("J13", socket2, 144.5, 84.0, 0),
     ):
         fp = load_footprint(fp_id)
