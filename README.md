@@ -35,8 +35,8 @@ A battery-powered, monophonic analogue stylus synthesizer inspired by the origin
 
 ## Status: NOT RELEASED FOR FABRICATION
 
-A native KiCad schematic draft now maps the main IC pins to named nets and draws all 40 resistors for the 20-note keyboard. It is a real starting point for netlist generation, but it is **not** the complete component-level effects schematic. The current CI-generated main and keyboard boards route and pass KiCad DRC with zero unconnected pads. Connector pad alignment, component stack clearance, final part-number selection and physical prototype testing remain release gates.
+The KiCad schematic now captures the component-level VCO, LFO, four-stage LDR phaser, V3102/V3207 delay path, drive/mix, LM386 output and discrete boost circuits. ERC reports zero errors or warnings. Both generated PCBs route and pass KiCad DRC with zero violations and zero unconnected pads; an automated check also confirms that all J10–J13 mating pad coordinates match by pin number. Exact connector part numbers/stack height, 3D enclosure clearance and physical prototype testing remain release gates.
 
-The resistor table is ideal math. Actual note accuracy depends on the TLC555, timing capacitor, parasitics, resistor tolerances, stylus contact and temperature. Measure and tune the physical prototype. The BBD and headphone stages also require bench validation.
+The resistor table is ideal math. Actual note accuracy depends on the TLC555, timing capacitor, parasitics, resistor tolerances, stylus contact and temperature. Measure and tune the physical prototype. The BBD clock range, LDR modulation depth, audio noise, headphone output and battery runtime also require bench validation.
 
 **Do not order the current PCB.** This repository is an engineering prototype package, not a production release.
