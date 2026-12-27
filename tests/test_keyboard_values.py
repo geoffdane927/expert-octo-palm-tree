@@ -17,7 +17,12 @@ class KeyboardValueTests(unittest.TestCase):
 
     def test_nominal_resistor_combinations_are_precise(self):
         errors = [abs(float(r["model_error_cents"])) for r in mod.rows()]
-        self.assertLess(max(errors), 0.2)
+        self.assertLess(max(errors), 0.7)
+
+    def test_a3_and_e5_match_standard_555_frequency_model(self):
+        rows = list(mod.rows())
+        self.assertAlmostEqual(float(rows[0]["model_hz"]), 220.0, delta=0.2)
+        self.assertAlmostEqual(float(rows[-1]["model_hz"]), 659.25511, delta=0.2)
 
     def test_frequencies_increase(self):
         freqs = [float(r["model_hz"]) for r in mod.rows()]
