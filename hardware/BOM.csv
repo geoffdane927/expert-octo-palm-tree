@@ -1,7 +1,7 @@
 Ref,Qty,Value / Part,Package,Notes
 BT1,1,2xAA series holder with 2-pin JST-PH pigtail,Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,External holder behind the PCB; use two AA alkaline or NiMH cells in series
 SW1,1,SPST mini slide switch,Button_Switch_THT:SW_DIP_SPSTx01_Slide_6.7x4.1mm_W7.62mm_P2.54mm_LowProfile,PCB-mounted top-actuated power switch; cut a small enclosure slot for the actuator
-U7,1,Microchip MCP1640BT-I/CHY PWM-only synchronous boost regulator,Package_TO_SOT_SMD:SOT-23-6,0.65V-start 2xAA to 5.13V synchronous boost; Microchip DS20002234D
+U7,1,Microchip MCP1640B-I/CHY PWM-only synchronous boost regulator,Package_TO_SOT_SMD:SOT-23-6,0.65V-start 2xAA to 5.13V synchronous boost; Microchip DS20002234D
 U1,1,Texas Instruments TLC555CP,PDIP-8,CMOS low-power 555 pitch oscillator
 U2-U3,2,MCP6004 quad op amp,DIP-14,One VREF/drive/mix; one four-stage LDR-swept all-pass phaser
 U4,1,Coolaudio V3102D,DIP-8,BBD two-phase clock driver with delay-modulated RC timing
