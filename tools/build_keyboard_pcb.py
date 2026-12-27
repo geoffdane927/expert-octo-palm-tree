@@ -147,8 +147,10 @@ def main():
         header.SetValue("BOARD LINK HEADER" if ref == "J10" else "MECHANICAL HEADER")
         header.SetPosition(vec(x, y))
         header.SetOrientationDegrees(rotation)
-        header.Flip(header.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+        # Add the footprint to the board before flipping it. pcbnew's Flip()
+        # can segfault on a detached footprint in KiCad 9's SWIG bindings.
         board.Add(header)
+        header.Flip(header.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
         for pad in header.Pads():
             net_name = interboard_nets.get(pad.GetNumber()) if ref == "J10" else None
             if net_name:
