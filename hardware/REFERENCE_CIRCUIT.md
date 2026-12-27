@@ -28,7 +28,7 @@ For the standard TLC555 astable model:
 f = \frac{1.44}{(R_A + 2R_B)C}
 \]
 
-The 20-note table uses R_A=10kΩ and C=10nF. Its ideal resistor-pair error is below 0.2 cents, but timer thresholds, capacitor tolerance, parasitics, contact resistance and temperature affect the real instrument. Calibrate and measure all notes on the prototype.
+The 20-note table uses R_A=10kΩ and C=10nF. Its corrected E96 resistor pairs have a nominal mathematical error below 0.7 cents. Timer thresholds, capacitor tolerance, parasitics, contact resistance and temperature still affect the real instrument. Calibrate and measure all notes on the prototype.
 
 ## 3. Audio input, drive and mix
 

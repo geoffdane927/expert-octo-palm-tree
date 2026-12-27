@@ -2,6 +2,7 @@
 """Electrical netlist assertions for the 20-note analog synth."""
 from __future__ import annotations
 
+import csv
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -230,19 +231,42 @@ def main() -> None:
     if not footprints.get("SW1"):
         raise AssertionError("SW1 must have a real PCB footprint")
 
+    # Values and wired series/parallel topology must agree with the generated 20-note table.
+    keyboard_csv = Path(__file__).resolve().parents[1] / "hardware" / "keyboard_values.csv"
+    with keyboard_csv.open(newline="", encoding="utf-8") as stream:
+        keyboard_rows = list(csv.DictReader(stream))
+    if len(keyboard_rows) != 20:
+        raise AssertionError(f"Expected 20 keyboard value rows, found {len(keyboard_rows)}")
+
     # The keyboard daughterboard is 20 pads plus 40 precision resistors.
     for i in range(1, 21):
         tp = f"TP{i:02d}"
         if tp not in values:
             raise AssertionError(f"Missing touch pad {tp}")
         expect(tp, 1, f"KEY_PAD_{i}")
-        for suffix in ("A", "B"):
-            ref = f"RKEY{i:02d}{suffix}"
+        row = keyboard_rows[i - 1]
+        ref_a, ref_b = f"RKEY{i:02d}A", f"RKEY{i:02d}B"
+        for ref, column in ((ref_a, "r1_ohms"), (ref_b, "r2_ohms")):
             if ref not in values:
                 raise AssertionError(f"Missing keyboard resistor {ref}")
+            expected_value = f"{float(row[column]):.3f} ohm"
+            if values[ref] != expected_value:
+                raise AssertionError(f"{ref}: expected {expected_value}, got {values[ref]}")
             for pin in (1, 2):
                 if (ref, str(pin)) not in pin_net:
                     raise AssertionError(f"Unconnected keyboard resistor pad {ref}.{pin}")
+        a_nets = {pin_net[(ref_a, "1")], pin_net[(ref_a, "2")]}
+        b_nets = {pin_net[(ref_b, "1")], pin_net[(ref_b, "2")]}
+        if row["topology"] == "parallel":
+            expected = {f"KEY_PAD_{i}", "KEY_DISCH"}
+            if a_nets != expected or b_nets != expected:
+                raise AssertionError(f"RKEY{i:02d} pair is not wired in parallel as CSV specifies")
+        elif row["topology"] == "series":
+            midpoint = f"KEY_MID_{i}"
+            if a_nets != {f"KEY_PAD_{i}", midpoint} or b_nets != {midpoint, "KEY_DISCH"}:
+                raise AssertionError(f"RKEY{i:02d} pair is not wired in series as CSV specifies")
+        else:
+            raise AssertionError(f"Unsupported topology for key {i}: {row['topology']}")
 
     print("Schematic netlist verified: VCO trim, 20 keys, BBD delay/chorus, swept phaser, drive and output.")
 
