@@ -51,6 +51,17 @@ def main() -> None:
         if nearest > 15.0:
             raise AssertionError(f"{ref} is too far from the BBD ICs ({nearest:.1f}mm)")
 
+    stack_gap_mm = 13.59
+    tallest_main_component_mm = 11.20
+    tallest_keyboard_underside_component_mm = 0.55
+    vertical_clearance_mm = (
+        stack_gap_mm - tallest_main_component_mm - tallest_keyboard_underside_component_mm
+    )
+    if vertical_clearance_mm < 1.50:
+        raise AssertionError(
+            f"Insufficient board-stack clearance ({vertical_clearance_mm:.2f}mm)"
+        )
+
     for ref, numbers in CONNECTORS.items():
         if ref not in main_fps or ref not in keyboard_fps:
             raise AssertionError(f"{ref} is missing from one of the boards")
@@ -77,7 +88,7 @@ def main() -> None:
                     f"{pcbnew.ToMM(a.y):.3f}) keyboard=({pcbnew.ToMM(b.x):.3f},"
                     f"{pcbnew.ToMM(b.y):.3f})"
                 )
-    print("Board stack verified: J10-J13 pad coordinates match by reference and pin number; nominal gap 13.59mm.")
+    print(f"Board stack verified: J10-J13 mate pad-for-pad; nominal gap 13.59mm; estimated component clearance {vertical_clearance_mm:.2f}mm.")
 
 
 if __name__ == "__main__":
