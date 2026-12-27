@@ -35,6 +35,22 @@ def main() -> None:
         if len(pads) != 2 or any(pad.GetAttribute() != pcbnew.PAD_ATTRIB_SMD for pad in pads):
             raise AssertionError(f"{fp.GetReference()} is not a two-pad SMD resistor")
 
+    if "D2" not in main_fps:
+        raise AssertionError("D2 reverse-polarity diode is missing from the main board")
+    if round(main_fps["D2"].GetOrientationDegrees()) % 360 != 180:
+        raise AssertionError("D2 must be rotated 180 degrees so its cathode faces SW1")
+    for ref in ("C_BBD_BIAS", "C_BBD_SUPPLY"):
+        if ref not in main_fps:
+            raise AssertionError(f"{ref} is missing from the main board")
+        cap_pos = main_fps[ref].GetPosition()
+        nearest = min(
+            ((pcbnew.ToMM(cap_pos.x - main_fps[u].GetPosition().x)) ** 2
+             + (pcbnew.ToMM(cap_pos.y - main_fps[u].GetPosition().y)) ** 2) ** 0.5
+            for u in ("U4", "U5")
+        )
+        if nearest > 15.0:
+            raise AssertionError(f"{ref} is too far from the BBD ICs ({nearest:.1f}mm)")
+
     for ref, numbers in CONNECTORS.items():
         if ref not in main_fps or ref not in keyboard_fps:
             raise AssertionError(f"{ref} is missing from one of the boards")
