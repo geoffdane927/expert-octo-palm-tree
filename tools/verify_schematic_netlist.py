@@ -67,6 +67,7 @@ def main() -> None:
     expect("U5", 8, "BBD_OUT2")
     expect("R_CLK", 1, "CLK_RC2")
     expect("R_CLK", 2, "CLK_ADJ")
+    expect_value("P1", "250k DELAY")
     expect("P1", 1, "CLK_ADJ")
     expect("P1", 2, "CLK_PHOTO")
     expect("P1", 3, "CLK_PHOTO")
@@ -128,6 +129,15 @@ def main() -> None:
                     f"R_AP{stage}_RC", f"C_AP{stage}"):
             if ref not in values:
                 raise AssertionError(f"Missing phaser component {ref}")
+
+    # V3102 reference point: approximately 40kHz at 180k/68pF.
+    # Bound 100k fixed + 250k pot + 100k LDR limiter with tolerances.
+    r_max = 101_000 + 300_000 + 101_000
+    r_min = 99_000
+    f_min = 40_000 * 180_000 / r_max
+    f_max = 40_000 * 180_000 / r_min
+    if f_min < 10_000 or f_max > 200_000:
+        raise AssertionError(f"V3102 clock estimate outside 10-200kHz: {f_min:.0f}-{f_max:.0f}Hz")
 
     # Discrete MCP1640 synchronous converter: 2xAA input, 5.13V output and
     # ferrite-isolated analog rail.
@@ -208,8 +218,13 @@ def main() -> None:
     expect("J2", 1, "KEY_TIMING")
     expect("J2", 2, "AGND")
     expect("J5", 1, "KEY_DISCH")
-    expect("BT1", 1, "BAT_RAW")
+    expect("BT1", 1, "BAT_IN")
     expect("BT1", 2, "AGND")
+    expect("D2", 2, "BAT_IN")
+    expect("D2", 1, "BAT_RAW")
+    expect_value("D2", "SS14 REVERSE PROTECTION")
+    if footprints.get("D2") != "Diode_SMD:D_SMA":
+        raise AssertionError("D2 must use the SMA Schottky footprint")
     expect("SW1", 1, "BAT_RAW")
     expect("SW1", 2, "BAT_SW")
     if not footprints.get("SW1"):
