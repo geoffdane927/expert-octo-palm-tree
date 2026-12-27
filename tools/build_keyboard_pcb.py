@@ -102,7 +102,7 @@ def main():
     for i, row in enumerate(values, start=1):
         col = (i - 1) % 10
         group = (i - 1) // 10
-        x = 14 + 13.5 * col
+        x = 20 + 12.5 * col
         pad_y = 10 if group == 0 else 25
         r1_y, r2_y = ((44, 56) if group == 0 else (68, 77))
 
