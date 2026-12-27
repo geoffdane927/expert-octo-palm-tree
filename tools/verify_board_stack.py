@@ -51,7 +51,7 @@ def main() -> None:
                     f"{pcbnew.ToMM(a.y):.3f}) keyboard=({pcbnew.ToMM(b.x):.3f},"
                     f"{pcbnew.ToMM(b.y):.3f})"
                 )
-    print("Board stack verified: J10-J13 pad coordinates match by reference and pin number.")
+    print("Board stack verified: J10-J13 pad coordinates match by reference and pin number; nominal gap 13.59mm.")
 
 
 if __name__ == "__main__":

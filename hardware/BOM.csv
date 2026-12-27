@@ -8,7 +8,7 @@ U4,1,Coolaudio V3102D,DIP-8,BBD two-phase clock driver with delay-modulated RC t
 U5,1,Coolaudio V3207D,DIP-8,1024-stage BBD with biased input and summed/shunted output filter
 U6,1,Texas Instruments LM386N-1,DIP-8,Mono headphone amplifier; verify with dummy loads
 R_A,1,7.5k 1% metal-film resistor,Axial DIN0207,Series timing resistor; P6 provides 0-5k global tuning trim
-RKEY01A-RKEY20B,40,E96 0.1% metal-film resistors,Axial DIN0204 7.62mm pitch 1/8W,Two-resistor series/parallel combination per note in keyboard_values.csv
+RKEY01A-RKEY20B,40,E96 0.1% thin-film SMD resistors,Resistor_SMD R_0805_2012Metric 0.125W,Two-resistor series/parallel combination per note in keyboard_values.csv
 R_VREF1-R_VREF2,2,47k 1% resistors,Axial DIN0207,VREF divider
 R_BBD_BIAS1-R_BBD_BIAS2,2,47k 1% resistors,Axial DIN0207,BBD input bias divider
 R_BBD_OUT1-R_BBD_OUT2,2,5.6k 1% resistors,Axial DIN0207,BBD output mixing
