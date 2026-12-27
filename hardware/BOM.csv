@@ -90,3 +90,6 @@ R_EN_PULLDOWN,1,100k 1% 0603,Resistor_SMD:R_0603_1608Metric,Pulls boost VIN/EN i
 FB1,1,600 ohm at 100MHz ferrite bead 0805,Inductor_SMD:L_0805_2012Metric,Isolates switching ripple from the analog 5V rail
 C_ANALOG_HF,1,100nF 50V X7R,Capacitor_SMD:C_0603_1608Metric,Analog rail high-frequency decoupling after ferrite bead
 D3-D4,2,1N4148 switching diode,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,Antiparallel feedback clipper pair for adjustable overdrive
+
+C_BBD_BIAS,1,10uF 16V SMD aluminum electrolytic,Capacitor_SMD:CP_Elec_4x5.4,Stabilizes the 47k/47k BBD_IN bias midpoint to AGND
+C_BBD_SUPPLY,1,22uF 10V X7R,Capacitor_SMD:C_1206_3216Metric,Local bulk decoupling for the V3102/V3207 +5V_A supply

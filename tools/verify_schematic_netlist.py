@@ -82,6 +82,16 @@ def main() -> None:
     expect("R_BBD_IN_FILTER", 2, "BBD_IN")
     expect("C_BBD_IN_FILTER", 1, "BBD_IN")
     expect("C_BBD_IN_FILTER", 2, "VREF")
+    expect("C_BBD_BIAS", 1, "BBD_IN")
+    expect("C_BBD_BIAS", 2, "AGND")
+    expect("C_BBD_SUPPLY", 1, "+5V_A")
+    expect("C_BBD_SUPPLY", 2, "AGND")
+    expect_value("C_BBD_BIAS", "10uF/16V")
+    expect_value("C_BBD_SUPPLY", "22uF/10V X7R")
+    if footprints.get("C_BBD_BIAS") != "Capacitor_SMD:CP_Elec_4x5.4":
+        raise AssertionError("C_BBD_BIAS must use a low-profile SMD electrolytic footprint")
+    if footprints.get("C_BBD_SUPPLY") != "Capacitor_SMD:C_1206_3216Metric":
+        raise AssertionError("C_BBD_SUPPLY must use a 1206 SMD footprint")
     expect("R_BBD_FB", 1, "WET_MIX")
     expect("R_BBD_FB", 2, "BBD_IN")
     expect("C_BBD_WET", 1, "AGND")

@@ -10,6 +10,8 @@
 | BBD clock | Coolaudio V3102D | DIP-8 | Two-phase clock generator |
 | BBD delay | Coolaudio V3207D | DIP-8 | 1024-stage BBD; 10–200kHz clock range |
 | Headphone amp | TI LM386N-1 | DIP-8 | Mono headphone driver; verify with 32Ω/64Ω dummy loads |
+| BBD bias bypass | 10uF 16V SMD aluminum electrolytic | 4×5.4mm | Stabilizes the 47kΩ/47kΩ BBD input bias midpoint |
+| BBD local supply | 22uF 10V X7R MLCC | 1206 | Bulk decoupling adjacent to V3102/V3207 |
 | Drive clipper | 1N4148 ×2 | DO-35 | Antiparallel feedback clipping pair |
 | Phaser / clock modulation | GL5528 LDR ×5 and red LED | 5mm through-hole | Four LDRs in the all-pass stages and one in the BBD clock network; all optically driven by one LED |
 | Controls | P1/P2 500k linear; P3/P4 100k linear; P5 100k audio; P6 5k 10-turn trim | Panel pots / PCB trim | Delay, LFO modulation depth, phaser mix, drive, master and VCO calibration |
