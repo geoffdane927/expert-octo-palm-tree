@@ -1,11 +1,10 @@
-# Electrical connection reference — KiCad schematic draft
+# Electrical connection reference — current KiCad schematic
 
-The native KiCad schematic is now at `hardware/pocket_analog_synth.kicad_sch`. It assigns every pin on U1–U7, battery, power switch, stylus and headphone connector to a named net. It also draws the full 20-note keyboard resistor network: 40 individual resistor symbols, with each note using the exact two-resistor series or parallel pair from `hardware/keyboard_values.csv`.
+The native schematic is `hardware/pocket_analog_synth.kicad_sch`. The exported design contains 163 schematic components and 95 named nets. KiCad ERC currently reports zero errors and zero warnings. The pin mappings below reflect the exported netlist.
 
-## Pin-level assignments
+## U1 — TLC555CP pitch oscillator
 
-### U1 — TLC555CP VCO (PDIP-8)
-| Pin | Signal | Net |
+| Pin | Function | Net |
 |---:|---|---|
 | 1 | GND | AGND |
 | 2 | TRIG | KEY_TIMING |
@@ -16,47 +15,75 @@ The native KiCad schematic is now at `hardware/pocket_analog_synth.kicad_sch`. I
 | 7 | DISCH | KEY_DISCH |
 | 8 | VDD | +5V_A |
 
-C_TIMING = 10nF from KEY_TIMING to AGND; C_CTRL = 10nF from CTRL_CAP to AGND. R_A = 10k from +5V_A to KEY_DISCH. Stylus J2 pin 1 connects KEY_TIMING. The 20 physical touch pads each connect to KEY_DISCH through their individual resistor pair. J4 and J5 are the single-wire KEY_DISCH daughterboard/mainboard interconnects.
+C_TIMING = 10nF from KEY_TIMING to AGND; C_CTRL = 10nF from CTRL_CAP to AGND. R_A = 7.5kΩ from +5V_A to RA_TRIM. P6 is a 5kΩ trimmer: pin 1 = RA_TRIM and pins 2/3 = KEY_DISCH. Its midpoint gives about 10kΩ total R_A. J2 pin 1 is KEY_TIMING and pin 2 is AGND. Each touch pad TP01–TP20 has its own KEY_PAD_n net and reaches KEY_DISCH through its individual two-resistor series/parallel network.
 
-### U2 — MCP6004 VREF / drive / mix (DIP-14)
+J4/J5 remain schematic-only legacy KEY_DISCH markers and are excluded from both generated PCBs. The physical inter-board connection is J10 pin 4.
+
+## U2 — MCP6004 VREF / drive / mix
+
 | Pin | Function | Net |
 |---:|---|---|
-| 1 | OUT A | VREF |
-| 2 | IN A− | VREF |
-| 3 | IN A+ | VREF_RAW |
+| 1 | OUT A | OUT_BUFFER |
+| 2 | IN A− | OUT_BUFFER |
+| 3 | IN A+ | MIX_OUT |
 | 4 | VDD | +5V_A |
-| 5 | IN B+ | AUDIO_IN |
-| 6 | IN B− | DRIVE_FB |
-| 7 | OUT B | DRIVE_OUT |
-| 8 | OUT C | DRY_MIX |
-| 9 | IN C− | DRY_MIX |
-| 10 | IN C+ | VCO_BUFFER |
+| 5 | IN B+ | DRIVE_OUT |
+| 6 | IN B− | DRY_MIX |
+| 7 | OUT B | DRY_MIX |
+| 8 | OUT C | DRIVE_OUT |
+| 9 | IN C− | DRIVE_FB |
+| 10 | IN C+ | AUDIO_IN |
 | 11 | VSS | AGND |
-| 12 | IN D+ | MIX_OUT |
-| 13 | IN D− | OUT_BUFFER |
-| 14 | OUT D | OUT_BUFFER |
+| 12 | IN D+ | VREF_RAW |
+| 13 | IN D− | VREF |
+| 14 | OUT D | VREF |
 
-### U3 — MCP6004 four-stage fixed phaser (DIP-14)
-| Pin | Function | Net |
-|---:|---|---|
-| 1/2/3 | A out / − / + | PH1_OUT / PH1_INV / PH1_IN |
-| 4 | VDD | +5V_A |
-| 5/6/7 | B + / − / out | PH2_IN / PH2_INV / PH2_OUT |
-| 8/9/10 | C out / − / + | PH3_OUT / PH3_INV / PH3_IN |
-| 11 | VSS | AGND |
-| 12/13/14 | D + / − / out | PH4_IN / PH4_INV / PH4_OUT |
+## U3 — MCP6004 four-stage LDR-controlled phaser
 
-### U4/U5 — BBD clock and delay
+| Channel | Output | Inverting input | Non-inverting input |
+|---|---|---|---|
+| A | PH4_OUT (pin 1) | PH4_INV (pin 2) | PH4_IN (pin 3) |
+| B | PH3_OUT (pin 7) | PH3_INV (pin 6) | PH3_IN (pin 5) |
+| C | PH2_OUT (pin 8) | PH2_INV (pin 9) | PH2_IN (pin 10) |
+| D | PH1_OUT (pin 14) | PH1_INV (pin 13) | PH1_IN (pin 12) |
+
+Each stage uses a 47kΩ input resistor, 47kΩ feedback resistor, 33kΩ RC resistor and 10nF capacitor. LDR_PH1–LDR_PH4 sit in the stage RC input paths and are illuminated by the shared LFO LED. P3 blends dry and wet signals.
+
+## U4/U5 — BBD clock and delay
+
 - U4 V3102D: 1 +5V_A, 2 BBD_CP1, 3 AGND, 4 BBD_CP2, 5 CLK_RC3, 6 CLK_RC2, 7 CLK_RC1, 8 BBD_VGG.
 - U5 V3207D: 1 AGND, 2 BBD_CP1, 3 BBD_IN, 4 BBD_VGG, 5 +5V_A, 6 BBD_CP2, 7 BBD_OUT1, 8 BBD_OUT2.
 
-### U6/U7 — headphone amplifier and boost module
-- U6 LM386N-1: pin 1 NC, 2 AGND, 3 MASTER_IN, 4 AGND, 5 AMP_OUT, 6 +5V_A, 7 AMP_BYPASS, 8 NC. Pins 1 and 8 are marked no-connect in the schematic.
-- U7 boost module: pin 1 BAT_SW, 2 AGND, 3 +5V_A, 4 BAT_SW (enable).
+The clock network uses R_CLK=100kΩ, P1=500kΩ, C_CLK=68pF, LDR_BBD and R_LDR_LIMIT=100kΩ. LDR_BBD is bounded by the parallel 100kΩ limit resistor. The LFO drives the shared LED/LDR assembly, modulating the BBD clock and the four phaser stages. The actual clock range must still be measured.
 
-### Keyboard resistor network
-Each key pad is its own `KEY_PAD_n` net. Each note's two E96 resistors are explicitly wired in the schematic as either series or parallel. The pad-to-probe timing arrangement remains: stylus = KEY_TIMING; selected key pad = KEY_DISCH through the resistor pair.
+The BBD input path includes C_BBD_IN=10µF, R_BBD_IN_FILTER=10kΩ, C_BBD_IN_FILTER=4.7nF and R_BBD_FB=470kΩ. The two outputs are mixed through 5.6kΩ resistors, shunted by 100kΩ resistors, and filtered by C_BBD_WET=15nF before C_BBD_COUPLE=10µF and R_WET_BIAS=100kΩ bias the wet path to VREF.
 
-## What this schematic does not yet claim
+## U6 — LM386N-1 headphone amplifier
 
-This is a pin-connection and keyboard-network schematic, not a fully reviewed production schematic. It still needs the actual passive audio network drawn and checked: VREF decoupling, VCO/audio coupling, drive feedback and clipper, all four phaser RC networks, V3102 timing network and delay control, V3207 input/output filters and bias network, wet/dry mix, master pot, LM386 coupling/Zobel/headphone isolation, and local power decoupling. The schematic's logical JKEY symbol is not a physical connector; the 20 touch pads are PCB copper features to be placed on the new board.
+Pin 1 NC, pin 2 AGND, pin 3 MASTER_IN, pin 4 AGND, pin 5 AMP_OUT, pin 6 +5V_A, pin 7 AMP_BYPASS, pin 8 NC. C_BYPASS is 10µF; C_HP_OUT is 220µF; R_ZOBEL/C_ZOBEL are 10Ω/47nF; R_HP_TIP/R_HP_RING are separate 10Ω series resistors.
+
+## U7 — MCP1640BT-I/CHY boost converter
+
+| Pin | Function | Net |
+|---:|---|---|
+| 1 | SW | BOOST_SW |
+| 2 | GND | AGND |
+| 3 | EN | BAT_SW |
+| 4 | VFB | BOOST_FB |
+| 5 | VOUT | +5V_RAW |
+| 6 | VIN | BAT_SW |
+
+L1=4.7µH from BAT_SW to BOOST_SW. C_BOOST_IN=10µF from BAT_SW to AGND. C_BOOST_OUT1/2=22µF each from +5V_RAW to AGND. R_BOOST_TOP=324kΩ and R_BOOST_BOTTOM=100kΩ set approximately 5.13V. FB1 isolates +5V_RAW from +5V_A.
+
+## U8 — TLC555CP LFO
+
+U8 generates the low-frequency modulation waveform. R_LFO_A=10kΩ, R_LFO_B=47kΩ and C_LFO=10µF set the oscillator timing. R_LFO_SMOOTH=1kΩ and C_LFO_SMOOTH=100µF smooth the LED drive. P2 controls modulation depth; Q1 drives D1 through R_LED=470Ω.
+
+## Physical board link
+
+- J10 is a 1×4 link: pin 1 +5V_A, pin 2 AGND, pin 3 AMP_OUT, pin 4 KEY_DISCH.
+- J11, J12 and J13 are unconnected 1×2 mechanical supports.
+- Female sockets are on the main PCB; male headers are on the keyboard PCB underside.
+- CI compares every mating pad coordinate by connector reference and pin number.
+
+The KiCad-generated main and keyboard boards both pass DRC with zero violations and zero unconnected pads. This verifies PCB connectivity and geometry, not analog performance, connector stack height or enclosure fit.
