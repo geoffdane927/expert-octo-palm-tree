@@ -272,7 +272,7 @@ def main():
         # Rotate the top-side socket 180 degrees relative to that header so
         # numbered pads occupy the same XY coordinates after the stack is
         # assembled. x/y are the actual pad-1 coordinates, not body centers.
-        socket_rotation = (header_rotation + 180) % 360
+        socket_rotation = (-header_rotation) % 360
         fp.SetOrientationDegrees(socket_rotation)
         fp.SetPosition(vec(x, y))
         bbox = fp.GetBoundingBox(False, False)

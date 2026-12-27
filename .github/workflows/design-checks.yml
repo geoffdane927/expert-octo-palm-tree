@@ -137,6 +137,7 @@ jobs:
           /usr/bin/python3 -c 'import pcbnew; print(pcbnew.GetBuildVersion())'
           /usr/bin/python3 tools/build_keyboard_pcb.py /tmp/pocket_synth.net
           test -s /tmp/keyboard_frontend.dsn
+          /usr/bin/python3 tools/verify_board_stack.py
           "$FREEROUTING_BIN" -de "/tmp/keyboard_frontend.dsn+hardware/pocket_analog_synth.kicad_pro+hardware/keyboard_frontend.kicad_pcb" -do /tmp/keyboard_frontend.ses --router.autorouter.max_passes=30 --router.max_threads=4
           test -s /tmp/keyboard_frontend.ses
           /usr/bin/python3 tools/import_freerouting.py hardware/keyboard_frontend.kicad_pcb /tmp/keyboard_frontend.ses

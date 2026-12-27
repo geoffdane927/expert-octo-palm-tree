@@ -35,7 +35,10 @@ P5,1,100k Alpha RV09 9mm audio/log panel potentiometer,Connector_JST:JST_PH_B3B-
 TP01-TP20,20,Exposed copper touch pads,Custom Synth:TouchPad SMD footprint,Front-side stylus contact pads; no separate bought component
 J2,1,2-pin JST-PH stylus cable connector,Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,Two-wire tethered conductive stylus; pin 1 KEY_TIMING and pin 2 AGND
 J3,1,CUI SJ1-3533NG 3.5mm TRS jack,Connector_Audio:Jack_3.5mm_CUI_SJ1-3533NG_Horizontal,Mono duplicated to tip and ring through separate isolation resistors
-J4-J5,2,Single-pin KEY_DISCH interconnect,Custom Synth:KeyDisch footprint,J4 on keyboard daughterboard and J5 on mainboard
+J10-MAIN,1,1x04 2.54mm female socket strip,Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical,Top-side socket for the four-signal board link; select a mating height after stack-clearance verification
+J10-KB,1,1x04 2.54mm male pin header,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,Underside keyboard-board header mating with J10-MAIN
+J11-J13-MAIN,3,1x02 2.54mm female socket strips,Connector_PinSocket_2.54mm:PinSocket_1x02_P2.54mm_Vertical,Top-side mechanical support sockets; select mating height after stack-clearance verification
+J11-J13-KB,3,1x02 2.54mm male pin headers,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,Underside keyboard-board mechanical support headers
 PCB-KB,1,2-layer FR4 keyboard daughterboard,151x96mm target,20 front copper pads and 40 rear-side precision resistors; route/DRC still being validated
 PCB-MAIN,1,2-layer FR4 main audio/power PCB,Target enclosure footprint,New layout and routing still outstanding; old pocket_analog_synth.kicad_pcb is obsolete
 R_CLK,1,100k 1% metal-film resistor,Axial DIN0207,Fixed V3102 timing resistance in series with delay control
@@ -87,4 +90,3 @@ R_EN_PULLDOWN,1,100k 1% 0603,Resistor_SMD:R_0603_1608Metric,Pulls boost VIN/EN i
 FB1,1,600 ohm at 100MHz ferrite bead 0805,Inductor_SMD:L_0805_2012Metric,Isolates switching ripple from the analog 5V rail
 C_ANALOG_HF,1,100nF 50V X7R,Capacitor_SMD:C_0603_1608Metric,Analog rail high-frequency decoupling after ferrite bead
 D3-D4,2,1N4148 switching diode,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,Antiparallel feedback clipper pair for adjustable overdrive
-H1-H4,4,M2 2.2mm NPTH mounting holes,MountingHole:MountingHole_2.2mm_M2,Aligned holes for both boards; use M2 screws and 12mm standoffs to clear rear keyboard resistors and main-board components

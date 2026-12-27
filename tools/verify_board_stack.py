@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""Verify that underside keyboard headers mate pad-for-pad with main-board sockets."""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+import pcbnew
+
+
+ROOT = Path(__file__).resolve().parents[1]
+MAIN = ROOT / "hardware" / "pocket_analog_synth.kicad_pcb"
+KEYBOARD = ROOT / "hardware" / "keyboard_frontend.kicad_pcb"
+CONNECTORS = {"J10": ("1", "2", "3", "4"), "J11": ("1", "2"), "J12": ("1", "2"), "J13": ("1", "2")}
+TOLERANCE_MM = 0.02
+
+
+def footprints_by_ref(board):
+    return {fp.GetReference(): fp for fp in board.GetFootprints()}
+
+
+def main() -> None:
+    main_board = pcbnew.LoadBoard(str(MAIN))
+    keyboard_board = pcbnew.LoadBoard(str(KEYBOARD))
+    main_fps = footprints_by_ref(main_board)
+    keyboard_fps = footprints_by_ref(keyboard_board)
+
+    for ref, numbers in CONNECTORS.items():
+        if ref not in main_fps or ref not in keyboard_fps:
+            raise AssertionError(f"{ref} is missing from one of the boards")
+        main_pads = {p.GetNumber(): p for p in main_fps[ref].Pads()}
+        keyboard_pads = {p.GetNumber(): p for p in keyboard_fps[ref].Pads()}
+        for number in numbers:
+            if number not in main_pads or number not in keyboard_pads:
+                raise AssertionError(f"{ref}.{number} is missing")
+            a = main_pads[number].GetPosition()
+            b = keyboard_pads[number].GetPosition()
+            dx = abs(pcbnew.ToMM(a.x - b.x))
+            dy = abs(pcbnew.ToMM(a.y - b.y))
+            if dx > TOLERANCE_MM or dy > TOLERANCE_MM:
+                raise AssertionError(
+                    f"{ref}.{number} does not mate: main=({pcbnew.ToMM(a.x):.3f},"
+                    f"{pcbnew.ToMM(a.y):.3f}) keyboard=({pcbnew.ToMM(b.x):.3f},"
+                    f"{pcbnew.ToMM(b.y):.3f})"
+                )
+    print("Board stack verified: J10-J13 pad coordinates match by reference and pin number.")
+
+
+if __name__ == "__main__":
+    main()
