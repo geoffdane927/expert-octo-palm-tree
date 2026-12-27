@@ -19,7 +19,7 @@ The MCP1640 SOT-23-6 pin assignment and 1.21V feedback reference follow Microchi
 - Pin 1 GND = AGND; pin 2 TRIG and pin 6 THRES = KEY_TIMING; pin 3 OUT = VCO_SQUARE; pin 4 RESET = +5V_A; pin 5 CTRL = CTRL_CAP; pin 7 DISCH = KEY_DISCH; pin 8 VDD = +5V_A.
 - C_TIMING = 10nF from KEY_TIMING to AGND; C_CTRL = 10nF from CTRL_CAP to AGND.
 - R_A = 7.5kΩ in series with P6, a 5kΩ 10-turn calibration trimmer. The nominal calculation assumes 10kΩ total R_A at the trim midpoint.
-- J2 pin 1 connects the stylus to KEY_TIMING; J2 pin 2 is AGND. Each of the 20 copper key pads connects to KEY_DISCH through its own two-resistor E96 network.
+- J2 pin 1 connects the stylus to KEY_TIMING; J2 pin 2 is AGND. Each of the 20 copper key pads connects to KEY_DISCH through its own two-resistor E96 network. The 40 resistors are 0805 0.1% thin-film SMD parts on the keyboard PCB underside.
 
 For the standard TLC555 astable model:
 
@@ -62,8 +62,8 @@ U6 is an LM386N-1 at gain 20 (pins 1 and 8 open). Pin 6 = +5V_A; pin 4 = AGND; p
 - P5 MASTER: 100kΩ audio/log.
 - P6 VCO CAL: 5kΩ 10-turn trimmer.
 - J10 board link: +5V_A, AGND, AMP_OUT and KEY_DISCH on pins 1–4.
-- J11–J13 are 1×2 mechanical support connector pairs. Female sockets are on the main board; male headers are on the underside of the keyboard board.
+- J11–J13 are 1×2 mechanical support connector pairs. Female sockets are on the main board; male headers are on the underside of the keyboard board. E-tec BE1-004-S112-55 / BE1-002-S112-55 sockets plus Harwin M20-9990445 / M20-9990245 headers give a nominal 13.59mm board gap.
 
 ## 8. Release checks still required
 
-The generated main and keyboard boards route and pass KiCad DRC with zero violations and zero unconnected pads. CI also checks that all J10–J13 pad coordinates match by pin number. Before ordering, select exact connector manufacturer parts and confirm their mating height/pin length, inspect a 3D stack against the 155×96×35mm enclosure, and verify rear keyboard resistors clear main-board components. Then bench-test pitch calibration, boost ripple/current, LFO/LDR response, BBD clock range, audio noise, headphone output and battery runtime. Do not treat DRC as proof of analog performance.
+The generated main and keyboard boards route and pass KiCad DRC with zero violations and zero unconnected pads. CI also checks that all J10–J13 pad coordinates match by pin number. Before ordering, confirm sample mating depth and retention for the selected E-tec S112 / Harwin M20 connector pairs, inspect a 3D stack against the 155×96×35mm enclosure, and verify rear keyboard resistors clear main-board components. Then bench-test pitch calibration, boost ripple/current, LFO/LDR response, BBD clock range, audio noise, headphone output and battery runtime. Do not treat DRC as proof of analog performance.

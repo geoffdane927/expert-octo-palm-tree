@@ -15,7 +15,7 @@ The native schematic is `hardware/pocket_analog_synth.kicad_sch`. The exported d
 | 7 | DISCH | KEY_DISCH |
 | 8 | VDD | +5V_A |
 
-C_TIMING = 10nF from KEY_TIMING to AGND; C_CTRL = 10nF from CTRL_CAP to AGND. R_A = 7.5kΩ from +5V_A to RA_TRIM. P6 is a 5kΩ trimmer: pin 1 = RA_TRIM and pins 2/3 = KEY_DISCH. Its midpoint gives about 10kΩ total R_A. J2 pin 1 is KEY_TIMING and pin 2 is AGND. Each touch pad TP01–TP20 has its own KEY_PAD_n net and reaches KEY_DISCH through its individual two-resistor series/parallel network.
+C_TIMING = 10nF from KEY_TIMING to AGND; C_CTRL = 10nF from CTRL_CAP to AGND. R_A = 7.5kΩ from +5V_A to RA_TRIM. P6 is a 5kΩ trimmer: pin 1 = RA_TRIM and pins 2/3 = KEY_DISCH. Its midpoint gives about 10kΩ total R_A. J2 pin 1 is KEY_TIMING and pin 2 is AGND. Each touch pad TP01–TP20 has its own KEY_PAD_n net and reaches KEY_DISCH through its individual two-resistor series/parallel network. All 40 RKEY resistors use 0805 0.1% thin-film SMD footprints on the keyboard PCB underside.
 
 J4/J5 remain schematic-only legacy KEY_DISCH markers and are excluded from both generated PCBs. The physical inter-board connection is J10 pin 4.
 
@@ -84,6 +84,6 @@ U8 generates the low-frequency modulation waveform. R_LFO_A=10kΩ, R_LFO_B=47kΩ
 - J10 is a 1×4 link: pin 1 +5V_A, pin 2 AGND, pin 3 AMP_OUT, pin 4 KEY_DISCH.
 - J11, J12 and J13 are unconnected 1×2 mechanical supports.
 - Female sockets are on the main PCB; male headers are on the keyboard PCB underside.
-- CI compares every mating pad coordinate by connector reference and pin number.
+- The selected E-tec S112 female sockets (11.05mm body) and Harwin M20 male headers (2.54mm housing) give a nominal 13.59mm board gap. CI compares every mating pad coordinate by connector reference and pin number.
 
 The KiCad-generated main and keyboard boards both pass DRC with zero violations and zero unconnected pads. This verifies PCB connectivity and geometry, not analog performance, connector stack height or enclosure fit.
