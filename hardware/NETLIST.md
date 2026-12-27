@@ -73,9 +73,9 @@ Pin 1 NC, pin 2 AGND, pin 3 MASTER_IN, pin 4 AGND, pin 5 AMP_OUT, pin 6 +5V_A, p
 | Pin | Function | Net |
 |---:|---|---|
 | 1 | SW | BOOST_SW |
-| 2 | GND | AGND |
-| 3 | EN | BAT_SW |
-| 4 | VFB | BOOST_FB |
+| 2 | VFB | BOOST_FB |
+| 3 | GND | AGND |
+| 4 | EN | BAT_SW |
 | 5 | VOUT | +5V_RAW |
 | 6 | VIN | BAT_SW |
 

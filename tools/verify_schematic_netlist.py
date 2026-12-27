@@ -142,8 +142,8 @@ def main() -> None:
     # Discrete MCP1640 synchronous converter: 2xAA input, 5.13V output and
     # ferrite-isolated analog rail.
     for pin, net in {
-        1: "BOOST_SW", 2: "AGND", 3: "BAT_SW",
-        4: "BOOST_FB", 5: "+5V_RAW", 6: "BAT_SW",
+        1: "BOOST_SW", 2: "BOOST_FB", 3: "AGND",
+        4: "BAT_SW", 5: "+5V_RAW", 6: "BAT_SW",
     }.items():
         expect("U7", pin, net)
     expect("D3", 1, "DRIVE_OUT")
