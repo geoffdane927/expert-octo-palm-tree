@@ -25,6 +25,16 @@ def main() -> None:
     main_fps = footprints_by_ref(main_board)
     keyboard_fps = footprints_by_ref(keyboard_board)
 
+    rkey_fps = [fp for ref, fp in keyboard_fps.items() if ref.startswith("RKEY")]
+    if len(rkey_fps) != 40:
+        raise AssertionError(f"Expected 40 keyboard resistors, found {len(rkey_fps)}")
+    for fp in rkey_fps:
+        if fp.GetLayer() != pcbnew.B_Cu:
+            raise AssertionError(f"{fp.GetReference()} is not on the keyboard underside")
+        pads = list(fp.Pads())
+        if len(pads) != 2 or any(pad.GetAttribute() != pcbnew.PAD_ATTRIB_SMD for pad in pads):
+            raise AssertionError(f"{fp.GetReference()} is not a two-pad SMD resistor")
+
     for ref, numbers in CONNECTORS.items():
         if ref not in main_fps or ref not in keyboard_fps:
             raise AssertionError(f"{ref} is missing from one of the boards")
