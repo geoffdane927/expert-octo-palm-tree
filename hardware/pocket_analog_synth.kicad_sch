@@ -1966,12 +1966,12 @@
 )
 
 
-(global_label "+5V_A" (shape bidirectional) (at 467.36 279.4 180) (fields_autoplaced)
+(global_label "AGND" (shape bidirectional) (at 467.36 279.4 180) (fields_autoplaced)
   (effects (font (size 1.27 1.27)) (justify left))
   (uuid f1f1f1f1-1111-4111-8111-000000000303)
   (property "Intersheet References" "${INTERSHEET_REFS}" (at 475.56 279.63 0) (effects (font (size 1.27 1.27)) hide))
 )
-(global_label "AGND" (shape bidirectional) (at 467.36 281.94 180) (fields_autoplaced)
+(global_label "+5V_A" (shape bidirectional) (at 467.36 281.94 180) (fields_autoplaced)
   (effects (font (size 1.27 1.27)) (justify left))
   (uuid f1f1f1f1-1111-4111-8111-000000000304)
   (property "Intersheet References" "${INTERSHEET_REFS}" (at 475.56 282.17 0) (effects (font (size 1.27 1.27)) hide))
