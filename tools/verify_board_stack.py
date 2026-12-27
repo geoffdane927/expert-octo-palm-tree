@@ -28,6 +28,14 @@ def main() -> None:
     for ref, numbers in CONNECTORS.items():
         if ref not in main_fps or ref not in keyboard_fps:
             raise AssertionError(f"{ref} is missing from one of the boards")
+        if main_fps[ref].GetLayer() != pcbnew.F_Cu:
+            raise AssertionError(f"{ref} female socket is not on the main-board top side")
+        if keyboard_fps[ref].GetLayer() != pcbnew.B_Cu:
+            raise AssertionError(f"{ref} male header is not on the keyboard-board underside")
+        if not list(main_fps[ref].Models()):
+            raise AssertionError(f"{ref} female socket has no 3D model")
+        if not any(abs(model.m_Scale.z - (13.59 / 8.5)) < 0.002 for model in main_fps[ref].Models()):
+            raise AssertionError(f"{ref} socket 3D model is not scaled for the 13.59mm elevated part")
         main_pads = {p.GetNumber(): p for p in main_fps[ref].Pads()}
         keyboard_pads = {p.GetNumber(): p for p in keyboard_fps[ref].Pads()}
         for number in numbers:
