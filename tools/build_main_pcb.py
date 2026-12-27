@@ -251,8 +251,8 @@ def main():
     # Four mating board-to-board connectors replace screw/standoff hardware.
     # J10 carries analog power, ground, audio and the keyboard discharge bus.
     # J11-J13 are deliberately unconnected 2-pin mechanical supports.
-    socket4 = "Connector_PinSocket_2.54mm:PinSocket_1x04_P2.54mm_Vertical"
-    socket2 = "Connector_PinSocket_2.54mm:PinSocket_1x02_P2.54mm_Vertical"
+    socket4 = "Synth:PinSocket_1x04_P2.54mm_Elevated_13.59mm"
+    socket2 = "Synth:PinSocket_1x02_P2.54mm_Elevated_13.59mm"
     interboard_nets = {
         "1": "+5V_A", "2": "AGND", "3": "AMP_OUT", "4": "KEY_DISCH",
     }
@@ -274,11 +274,6 @@ def main():
         # assembled. x/y are the actual pad-1 coordinates, not body centers.
         socket_rotation = (-header_rotation) % 360
         fp.SetOrientationDegrees(socket_rotation)
-        # E-tec BE1-xxx-S131-55 elevated socket body is 13.59mm high;
-        # scale the stock 8.5mm KiCad socket model to match the selected part.
-        for model in fp.Models():
-            scale = model.m_Scale
-            model.m_Scale = pcbnew.VECTOR3D(scale.x, scale.y, scale.z * (13.59 / 8.5))
         fp.SetPosition(vec(x, y))
         bbox = fp.GetBoundingBox(False, False)
         box = (
