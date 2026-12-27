@@ -9,7 +9,7 @@ The current CI-generated `hardware/pocket_analog_synth.kicad_pcb` is a new netli
 | Board size | 151 × 92 mm |
 | Copper layers | 2 |
 | Footprints | 105 |
-| Routed track segments | 773 |
+| Routed track segments | 774 |
 | Vias | 30 |
 | Copper zones | 0 |
 | KiCad DRC violations | 0 |
