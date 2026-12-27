@@ -21,8 +21,8 @@ FP_ROOT = Path("/usr/share/kicad/footprints")
 TOUCH_LIB = HW / "Synth.pretty"
 KEY_LIB = HW / "Synth.pretty"
 HEADER_LIB = FP_ROOT / "Connector_PinHeader_2.54mm.pretty"
-RES_LIB = FP_ROOT / "Resistor_THT.pretty"
-RES_FP = "R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal"
+RES_LIB = FP_ROOT / "Resistor_SMD.pretty"
+RES_FP = "R_0805_2012Metric"
 
 
 def mm(value: float) -> int:
@@ -118,13 +118,13 @@ def main():
         for suffix, cy in (("A", r1_y), ("B", r2_y)):
             ref = f"RKEY{i:02d}{suffix}"
             resistor = load_fp(RES_LIB, RES_FP)
-            resistor.SetFPIDAsString(f"Resistor_THT:{RES_FP}")
+            resistor.SetFPIDAsString(f"Resistor_SMD:{RES_FP}")
             resistor.SetReference(ref)
             resistor.SetValue(row["r1_ohms"] if suffix == "A" else row["r2_ohms"])
-            # The DIN0204 footprint origin is pad 1. Place it with a
-            # 7.62mm offset, then mirror around that origin so the two
-            # through-hole pads occupy [x, x+7.62] on the rear face.
-            resistor.SetPosition(vec(x + 7.62, cy))
+            # 0805 origin is centered between pads. Keep the resistor body
+            # centered at the former DIN0204 body position and mount it on
+            # the underside to reduce the inter-board clearance requirement.
+            resistor.SetPosition(vec(x + 3.81, cy))
             resistor.SetOrientationDegrees(0)
             board.Add(resistor)
             resistor.Flip(resistor.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
