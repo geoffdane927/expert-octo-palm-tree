@@ -45,7 +45,7 @@ U4 is a Coolaudio V3102D two-phase clock generator; U5 is a Coolaudio V3207D 102
 
 The clock timing network uses R_CLK=100kΩ, P1=500kΩ, C_CLK=68pF, LDR_BBD and R_LDR_LIMIT=100kΩ. The LDR is bounded by the 100kΩ limit resistor; the shared LFO LED modulates it. Measure the complete clock range at both extremes of P1 and P2 before accepting the delay control.
 
-The input path uses C_BBD_IN=10µF, R_BBD_IN_FILTER=10kΩ and C_BBD_IN_FILTER=4.7nF, with R_BBD_FB=470kΩ returning part of the wet signal. The two BBD outputs each feed the summing node through 5.6kΩ resistors and have 100kΩ shunts. C_BBD_WET=15nF provides the reconstruction low-pass; C_BBD_COUPLE=10µF AC-couples the wet output and R_WET_BIAS=100kΩ biases it to VREF.
+The input path uses C_BBD_IN=10µF, R_BBD_IN_FILTER=10kΩ and C_BBD_IN_FILTER=4.7nF, with R_BBD_FB=470kΩ returning part of the wet signal. R_BBD_BIAS1/2 form the 47kΩ/47kΩ BBD_IN midpoint divider and C_BBD_BIAS=10µF bypasses that bias node to AGND. C_BBD_SUPPLY=22µF X7R is placed across +5V_A/AGND beside U4/U5, in addition to the 100nF local IC decouplers. The two BBD outputs each feed the summing node through 5.6kΩ resistors and have 100kΩ shunts. C_BBD_WET=15nF provides the reconstruction low-pass; C_BBD_COUPLE=10µF AC-couples the wet output and R_WET_BIAS=100kΩ biases it to VREF.
 
 The V3207 provides approximately 2.56–51.2ms delay over its specified clock range: this is chorus/flanging/short slap territory, not long echo.
 
