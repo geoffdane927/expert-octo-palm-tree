@@ -39,8 +39,8 @@ J10-MAIN,1,1x04 2.54mm female socket strip,Connector_PinSocket_2.54mm:PinSocket_
 J10-KB,1,1x04 2.54mm male pin header,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,Underside keyboard-board header mating with J10-MAIN
 J11-J13-MAIN,3,1x02 2.54mm female socket strips,Connector_PinSocket_2.54mm:PinSocket_1x02_P2.54mm_Vertical,Top-side mechanical support sockets; select mating height after stack-clearance verification
 J11-J13-KB,3,1x02 2.54mm male pin headers,Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical,Underside keyboard-board mechanical support headers
-PCB-KB,1,2-layer FR4 keyboard daughterboard,151x96mm target,20 front copper pads and 40 rear-side precision resistors; route/DRC still being validated
-PCB-MAIN,1,2-layer FR4 main audio/power PCB,Target enclosure footprint,New layout and routing still outstanding; old pocket_analog_synth.kicad_pcb is obsolete
+PCB-KB,1,2-layer FR4 keyboard daughterboard,151x92mm,20 front copper pads and 40 rear-side precision resistors; routed and DRC-checked
+PCB-MAIN,1,2-layer FR4 main audio/power PCB,151x92mm,Generated routed layout; DRC-checked, final mechanical/bench validation still required
 R_CLK,1,100k 1% metal-film resistor,Axial DIN0207,Fixed V3102 timing resistance in series with delay control
 C_CLK,1,68pF C0G/NP0 capacitor,Through-hole disc,V3102 RC timing capacitor between RCext1 and RCext3
 C_BBD_COUPLE,1,10uF electrolytic,Radial,AC coupling from BBD output to VREF-biased wet path
