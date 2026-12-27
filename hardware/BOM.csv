@@ -62,7 +62,7 @@ R_AP4_RC,1,33k 1% metal-film resistor,Axial DIN0207,All-pass RC input resistor
 C_AP4,1,10nF film/C0G capacitor,Through-hole disc,All-pass RC phase network capacitor to VREF
 R_WET_BIAS,1,100k 1% metal-film resistor,Axial DIN0207,Provides VREF DC bias to the AC-coupled BBD wet/phaser input
 U8,1,Texas Instruments TLC555CP,PDIP-8,Low-frequency modulation oscillator
-P1,1,500k Alpha RV09 9mm linear panel potentiometer,Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical,Delay-time adjustment; connect with 3-pin JST-PH cable
+P1,1,250k Alpha RV09 9mm linear panel potentiometer,Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical,Delay-time adjustment; connect with 3-pin JST-PH cable
 P2,1,500k Alpha RV09 9mm linear panel potentiometer,Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical,Chorus/phaser modulation depth; connect with 3-pin JST-PH cable
 Q1,1,2N3904 NPN transistor,TO-92,LED driver for the LDR modulation cell
 D1,1,5mm red LED,5mm through-hole,Optically drives all five LDRs in a light-tight sleeve
@@ -93,3 +93,4 @@ D3-D4,2,1N4148 switching diode,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,Antipa
 
 C_BBD_BIAS,1,10uF 16V SMD aluminum electrolytic,Capacitor_SMD:CP_Elec_4x5.4,Stabilizes the 47k/47k BBD_IN bias midpoint to AGND
 C_BBD_SUPPLY,1,22uF 10V X7R,Capacitor_SMD:C_1206_3216Metric,Local bulk decoupling for the V3102/V3207 +5V_A supply
+D2,1,SS14 1A 40V Schottky diode,Diode_SMD:D_SMA,Series reverse-polarity protection between the AA holder and power switch

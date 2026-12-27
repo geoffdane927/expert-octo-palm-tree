@@ -3,6 +3,7 @@
 | Function | Selected part | Package | Notes |
 |---|---|---|---|
 | Battery | 2×AA holder, series | External pigtail | Alkaline or NiMH pair; do not mix cells |
+| Reverse polarity | SS14 Schottky diode | SMA | 1A series protection between battery positive and SW1 |
 | Boost | Microchip MCP1640BT-I/CHY | SOT-23-6 | Discrete synchronous boost; 4.7µH inductor, 10µF input, 2×22µF output, 324kΩ/100kΩ feedback divider; 5.13V nominal |
 | Pitch oscillator | TI TLC555CP | PDIP-8 | CMOS 555, key-selectable astable VCO |
 | LFO | TI TLC555CP | PDIP-8 | Low-frequency oscillator for shared LED/LDR modulation |
@@ -14,7 +15,7 @@
 | BBD local supply | 22uF 10V X7R MLCC | 1206 | Bulk decoupling adjacent to V3102/V3207 |
 | Drive clipper | 1N4148 ×2 | DO-35 | Antiparallel feedback clipping pair |
 | Phaser / clock modulation | GL5528 LDR ×5 and red LED | 5mm through-hole | Four LDRs in the all-pass stages and one in the BBD clock network; all optically driven by one LED |
-| Controls | P1/P2 500k linear; P3/P4 100k linear; P5 100k audio; P6 5k 10-turn trim | Panel pots / PCB trim | Delay, LFO modulation depth, phaser mix, drive, master and VCO calibration |
+| Controls | P1 250k linear; P2 500k linear; P3/P4 100k linear; P5 100k audio; P6 5k 10-turn trim | Panel pots / PCB trim | Delay, LFO modulation depth, phaser mix, drive, master and VCO calibration |
 | Board link | E-tec BE1-004-S112-55 and BE1-002-S112-55 elevated female headers; Harwin M20-9990445 and M20-9990245 male headers | 2.54mm THT | 11.05mm female body + 2.54mm male housing gives 13.59mm board gap; 6.1mm mating pins; J10 electrical, J11–J13 mechanical supports. |
 
 ## Keyboard oscillator

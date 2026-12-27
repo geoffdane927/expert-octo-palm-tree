@@ -54,13 +54,19 @@ Each stage uses a 47kΩ input resistor, 47kΩ feedback resistor, 33kΩ RC resist
 - U4 V3102D: 1 +5V_A, 2 BBD_CP1, 3 AGND, 4 BBD_CP2, 5 CLK_RC3, 6 CLK_RC2, 7 CLK_RC1, 8 BBD_VGG.
 - U5 V3207D: 1 AGND, 2 BBD_CP1, 3 BBD_IN, 4 BBD_VGG, 5 +5V_A, 6 BBD_CP2, 7 BBD_OUT1, 8 BBD_OUT2.
 
-The clock network uses R_CLK=100kΩ, P1=500kΩ, C_CLK=68pF, LDR_BBD and R_LDR_LIMIT=100kΩ. LDR_BBD is bounded by the parallel 100kΩ limit resistor. The LFO drives the shared LED/LDR assembly, modulating the BBD clock and the four phaser stages. The actual clock range must still be measured.
+The clock network uses R_CLK=100kΩ, P1=250kΩ, C_CLK=68pF, LDR_BBD and R_LDR_LIMIT=100kΩ. LDR_BBD is bounded by the parallel 100kΩ limit resistor. The LFO drives the shared LED/LDR assembly, modulating the BBD clock and the four phaser stages. The actual clock range must still be measured.
 
 The BBD input path includes C_BBD_IN=10µF, R_BBD_IN_FILTER=10kΩ, C_BBD_IN_FILTER=4.7nF and R_BBD_FB=470kΩ. The two outputs are mixed through 5.6kΩ resistors, shunted by 100kΩ resistors, and filtered by C_BBD_WET=15nF before C_BBD_COUPLE=10µF and R_WET_BIAS=100kΩ bias the wet path to VREF.
 
 ## U6 — LM386N-1 headphone amplifier
 
 Pin 1 NC, pin 2 AGND, pin 3 MASTER_IN, pin 4 AGND, pin 5 AMP_OUT, pin 6 +5V_A, pin 7 AMP_BYPASS, pin 8 NC. C_BYPASS is 10µF; C_HP_OUT is 220µF; R_ZOBEL/C_ZOBEL are 10Ω/47nF; R_HP_TIP/R_HP_RING are separate 10Ω series resistors.
+
+## Battery input and reverse protection
+
+- BT1 pin 1 = BAT_IN; pin 2 = AGND.
+- D2 SS14 pin 2 (anode) = BAT_IN; pin 1 (cathode) = BAT_RAW.
+- SW1 pin 1 = BAT_RAW; pin 2 = BAT_SW.
 
 ## U7 — MCP1640BT-I/CHY boost converter
 

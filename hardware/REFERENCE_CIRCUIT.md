@@ -5,7 +5,8 @@ This document describes the circuit presently captured in `hardware/pocket_analo
 ## 1. Battery and boost supply
 
 - BT1: two AA cells in series (alkaline or NiMH). Do not mix cell chemistries, brands, ages or charge states.
-- SW1 disconnects battery positive; BAT_SW feeds both MCP1640 VIN and EN.
+- D2 is an SS14 Schottky diode in series with BT1 positive: BT1 pin 1 BAT_IN -> D2 pin 2 anode; D2 pin 1 cathode -> BAT_RAW -> SW1 pin 1. This blocks reverse-polarity battery insertion.
+- SW1 disconnects protected battery positive; SW1 pin 2 BAT_SW feeds both MCP1640 VIN and EN.
 - U7: MCP1640BT-I/CHY, SOT-23-6. Pin 1 SW = BOOST_SW; pin 2 GND = AGND; pin 3 EN = BAT_SW; pin 4 VFB = BOOST_FB; pin 5 VOUT = +5V_RAW; pin 6 VIN = BAT_SW.
 - L1 = 4.7µH from BAT_SW to BOOST_SW. C_BOOST_IN = 10µF from BAT_SW to AGND. C_BOOST_OUT1 and C_BOOST_OUT2 = 22µF each from +5V_RAW to AGND.
 - R_BOOST_TOP = 324kΩ from +5V_RAW to BOOST_FB; R_BOOST_BOTTOM = 100kΩ from BOOST_FB to AGND. With the MCP1640's 1.21V feedback reference this sets approximately 5.13V.
@@ -43,7 +44,7 @@ The LED illuminates five GL5528 LDRs in a light-tight assembly: four LDRs are in
 
 U4 is a Coolaudio V3102D two-phase clock generator; U5 is a Coolaudio V3207D 1024-stage BBD. U4 pins 2/4 drive U5 pins 2/6; U4 pin 8 provides U5 VGG. The V3207 operates from 4–10V and specifies a 10–200kHz clock range.
 
-The clock timing network uses R_CLK=100kΩ, P1=500kΩ, C_CLK=68pF, LDR_BBD and R_LDR_LIMIT=100kΩ. The LDR is bounded by the 100kΩ limit resistor; the shared LFO LED modulates it. Measure the complete clock range at both extremes of P1 and P2 before accepting the delay control.
+The clock timing network uses R_CLK=100kΩ, P1=250kΩ, C_CLK=68pF, LDR_BBD and R_LDR_LIMIT=100kΩ. The LDR is bounded by the 100kΩ limit resistor; the shared LFO LED modulates it. The nominal total resistance is about 100–450kΩ. Scaling from the V3102 reference point (180kΩ/68pF, approximately 40kHz) gives about 16–72kHz nominal and roughly 14–73kHz with component tolerances, inside the V3207's 10–200kHz range. Confirm with an oscilloscope before accepting the delay control.
 
 The input path uses C_BBD_IN=10µF, R_BBD_IN_FILTER=10kΩ and C_BBD_IN_FILTER=4.7nF, with R_BBD_FB=470kΩ returning part of the wet signal. R_BBD_BIAS1/2 form the 47kΩ/47kΩ BBD_IN midpoint divider and C_BBD_BIAS=10µF bypasses that bias node to AGND. C_BBD_SUPPLY=22µF X7R is placed across +5V_A/AGND beside U4/U5, in addition to the 100nF local IC decouplers. The two BBD outputs each feed the summing node through 5.6kΩ resistors and have 100kΩ shunts. C_BBD_WET=15nF provides the reconstruction low-pass; C_BBD_COUPLE=10µF AC-couples the wet output and R_WET_BIAS=100kΩ biases it to VREF.
 
@@ -55,7 +56,7 @@ U6 is an LM386N-1 at gain 20 (pins 1 and 8 open). Pin 6 = +5V_A; pin 4 = AGND; p
 
 ## 7. Controls and board link
 
-- P1 DELAY: 500kΩ linear.
+- P1 DELAY: 250kΩ linear.
 - P2 MOD DEPTH: 500kΩ linear.
 - P3 PHASER MIX: 100kΩ linear.
 - P4 DRIVE: 100kΩ linear.
