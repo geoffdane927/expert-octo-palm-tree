@@ -7,7 +7,7 @@ Transform { translation -0.00095 0.00127 0.002665 children [ Shape { appearance 
 Transform { translation 0.00095 0.00127 0.002665 children [ Shape { appearance Appearance { material Material { diffuseColor 0.10 0.10 0.11 } } geometry Box { size 0.0004 0.00558 0.00533 } } ] }
 Transform { translation 0 0 -0.00115 children [ Shape { appearance Appearance { material Material { diffuseColor 0.78 0.65 0.28 } } geometry Box { size 0.00064 0.0006 0.0023 } } ] }
 Transform { translation 0 0 0.00958 children [ Shape { appearance Appearance { material Material { diffuseColor 0.72 0.60 0.30 } } geometry Box { size 0.0005200000000000001 0.00047999999999999996 0.0081 } } ] }
-Transform { translation 0 0 0.01385 children [ Shape { appearance Appearance { material Material { diffuseColor 0.04 0.04 0.04 } } geometry Box { size 0.00082 0.00082 0.00008 } } ] }
+Transform { translation 0 0 0.01381 children [ Shape { appearance Appearance { material Material { diffuseColor 0.04 0.04 0.04 } } geometry Box { size 0.00082 0.00082 0.00004 } } ] }
 Transform { translation 0 0.00254 -0.00115 children [ Shape { appearance Appearance { material Material { diffuseColor 0.78 0.65 0.28 } } geometry Box { size 0.00064 0.0006 0.0023 } } ] }
 Transform { translation 0 0.00254 0.00958 children [ Shape { appearance Appearance { material Material { diffuseColor 0.72 0.60 0.30 } } geometry Box { size 0.0005200000000000001 0.00047999999999999996 0.0081 } } ] }
 Transform { translation 0 0.00254 0.01385 children [ Shape { appearance Appearance { material Material { diffuseColor 0.04 0.04 0.04 } } geometry Box { size 0.00082 0.00082 0.00008 } } ] }
