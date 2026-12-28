@@ -64,7 +64,7 @@ def main() -> None:
         raise AssertionError("D2 reverse-polarity diode is missing from the main board")
     if round(main_fps["D2"].GetOrientationDegrees()) % 360 != 180:
         raise AssertionError("D2 must be rotated 180 degrees so its cathode faces SW1")
-    for ref in ("C_BBD_BIAS", "C_BBD_SUPPLY"):
+    for ref in ("C_BBD_BIAS1", "C_BBD_SUPPLY1"):
         if ref not in main_fps:
             raise AssertionError(f"{ref} is missing from the main board")
         cap_pos = main_fps[ref].GetPosition()
