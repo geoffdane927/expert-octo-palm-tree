@@ -95,8 +95,8 @@ def main():
     for a, b in zip(corners, corners[1:]):
         add_edge(board, a, b)
 
-    # The four corner pin headers mate directly with sockets on the main PCB.
-    # J10 carries +5V_A, AGND, audio out and KEY_DISCH; J11-J13 are
+    # The four corner pin headers mate directly with the main-board sockets.
+    # J14 carries +5V_A, AGND, audio out and KEY_DISCH; J15-J17 are
     # intentionally unconnected mechanical supports. Headers are fitted on
     # the rear face so the 20 exposed touch pads remain unobstructed.
     # Two rows of ten large, exposed stylus pads. Precision resistors sit on

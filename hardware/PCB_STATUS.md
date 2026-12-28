@@ -6,7 +6,7 @@ Both boards are generated from the current KiCad schematic/netlist by CI. They a
 
 - Main board: 108 footprints; autorouted and DRC-checked.
 - Keyboard board: 64 footprints; 20 front-side exposed touch pads, 40 rear-side 0805 precision resistors and four underside male headers; autorouted and DRC-checked.
-- The main-board female sockets and keyboard-board underside headers are paired at J10–J13. J10 carries +5V_A, AGND, AMP_OUT and KEY_DISCH; J11–J13 are unconnected mechanical supports.
+- The main-board female sockets and keyboard-board underside headers are paired at J10–J13 on the main board mate with J14–J17 on the keyboard board. J10/J14 carry +5V_A, AGND, AMP_OUT and KEY_DISCH; J11–J13/J15–J17 are unconnected mechanical supports.
 - Female sockets: E-tec BE1-004-S161-55 (1×4) and BE1-002-S161-55 (1×2). The S161 style has a 16.13mm dimension A and 2.30mm dimension B; E-tec specifies compatibility with 0.64mm square pins. Male headers: Harwin M20-9990445 and M20-9990245, with 6.1mm mating pins and 2.54mm housing.
 - Harwin lists a 16.54mm mated stacking height for the M20 family. The E-tec and Harwin parts are cross-brand, so insertion depth, retention and the actual board gap still require a physical sample test. The previous 13.59mm stack calculation was not valid and has been replaced.
 - The battery input is a JST-PH 2-pin PCB header (BT1) for an Adafruit 4194 2×AA series holder (58.2×32×13.6mm). Using the 16.54mm mated stack, two 1.6mm PCBs and the holder gives a raw 33.34mm height budget. The enclosure target is now 155×96×42mm, leaving 5.66mm including a 3mm nominal holder standoff, before insulation and enclosure walls.
