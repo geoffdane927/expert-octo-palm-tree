@@ -165,7 +165,7 @@ def main():
 
     print(f"Generated {OUT}")
     print(f"Exported {DSN_OUT}")
-    print(f"Footprints: {20 + 40 + 1}; nets: {len(nets)}")
+    print(f"Footprints: {len(list(board.GetFootprints()))}; nets: {len(nets)}")
     print("20 exposed stylus pads, 40 precision resistors and four rear-side corner pin headers.")
     print("J10 carries +5V_A, AGND, AMP_OUT and KEY_DISCH; J11-J13 are mechanical.")
 

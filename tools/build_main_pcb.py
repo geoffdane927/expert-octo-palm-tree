@@ -340,7 +340,7 @@ def main():
 
     print(f"Generated {OUT}")
     print(f"Exported {DSN_OUT}")
-    print(f"Main-board footprints: {len(footprints)}; nets: {len(nets)}")
+    print(f"Main-board footprints: {len(list(board.GetFootprints()))}; nets: {len(nets)}")
     print("Keyboard daughterboard-only components (TPxx, RKEYxx, J4/J5) excluded.")
     print("Four corner sockets installed; J10 carries +5V_A, AGND, AMP_OUT and KEY_DISCH.")
 

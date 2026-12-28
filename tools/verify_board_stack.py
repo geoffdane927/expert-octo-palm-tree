@@ -24,6 +24,10 @@ def main() -> None:
     keyboard_board = pcbnew.LoadBoard(str(KEYBOARD))
     main_fps = footprints_by_ref(main_board)
     keyboard_fps = footprints_by_ref(keyboard_board)
+    if len(main_fps) != 108:
+        raise AssertionError(f"Expected 108 main-board footprints, found {len(main_fps)}")
+    if len(keyboard_fps) != 64:
+        raise AssertionError(f"Expected 64 keyboard-board footprints, found {len(keyboard_fps)}")
 
     rkey_fps = [fp for ref, fp in keyboard_fps.items() if ref.startswith("RKEY")]
     if len(rkey_fps) != 40:
