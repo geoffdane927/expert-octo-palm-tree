@@ -34,6 +34,16 @@ def main():
     agnd_code = board.GetNetcodeFromNetname("AGND")
     if agnd_code <= 0:
         raise RuntimeError("AGND net is missing; cannot create the ground plane")
+    # This decoupler's ground pad sits in a narrow copper pocket. Use a
+    # solid connection there instead of a starved four-spoke thermal.
+    decoupler = board.FindFootprintByReference("C_DEC3")
+    if decoupler is None:
+        raise RuntimeError("C_DEC3 footprint is missing")
+    ground_pad = next((pad for pad in decoupler.Pads() if pad.GetNumber() == "1"), None)
+    if ground_pad is None or ground_pad.GetNetname() != "AGND":
+        raise RuntimeError("C_DEC3 pad 1 is not the expected AGND pad")
+    ground_pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+
     zone = pcbnew.ZONE(board)
     zone.SetLayer(pcbnew.B_Cu)
     zone.SetNetCode(agnd_code)
