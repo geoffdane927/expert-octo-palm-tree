@@ -8,28 +8,28 @@ U2-U3,2,MCP6004 quad op amp,DIP-14,One VREF/drive/mix; one four-stage LDR-swept 
 U4,1,Coolaudio V3102D,DIP-8,BBD two-phase clock driver with delay-modulated RC timing
 U5,1,Coolaudio V3207D,DIP-8,1024-stage BBD with biased input and summed/shunted output filter
 U6,1,Texas Instruments LM386N-1,DIP-8,Mono headphone amplifier; verify with dummy loads
-R_A,1,7.5k 1% metal-film resistor,Axial DIN0207,Series timing resistor; P6 provides 0-5k global tuning trim
-RKEY01A-RKEY20B,40,E96 0.1% thin-film SMD resistors,Resistor_SMD R_0805_2012Metric 0.125W,Two-resistor series/parallel combination per note in keyboard_values.csv
+R_A1,1,7.5k 1% metal-film resistor,Axial DIN0207,Series timing resistor; P6 provides 0-5k global tuning trim
+RKEY01A1-RKEY20B1,40,E96 0.1% thin-film SMD resistors,Resistor_SMD R_0805_2012Metric 0.125W,Two-resistor series/parallel combination per note in keyboard_values.csv
 R_VREF1-R_VREF2,2,47k 1% resistors,Axial DIN0207,VREF divider
 R_BBD_BIAS1-R_BBD_BIAS2,2,47k 1% resistors,Axial DIN0207,BBD input bias divider
 R_BBD_OUT1-R_BBD_OUT2,2,5.6k 1% resistors,Axial DIN0207,BBD output mixing
 R_BBD_SH1-R_BBD_SH2,2,100k 1% resistors,Axial DIN0207,BBD output shunts
-R_DRIVE_GAIN,1,10k 1% resistor,Axial DIN0207,Drive-stage gain resistor to VREF
-R_HP_TIP-R_HP_RING,2,10 ohm resistors,Axial DIN0207,Separate 10 ohm headphone channel isolation
-R_ZOBEL,1,10 ohm resistor,Axial DIN0207,Series Zobel network with C_ZOBEL
-R_AUDIO_BIAS,1,100k 1% resistor,Axial DIN0207,VREF bias for VCO audio coupling
-C_TIMING,1,10nF C0G/NP0 capacitor,Through-hole disc,555 timing capacitor; place close to pins 2 and 6
-C_CTRL,1,10nF ceramic capacitor,Through-hole,TLC555 pin 5 to AGND
-C_VREF,1,10uF electrolytic,Radial,VREF buffer decoupling
+R_DRIVE_GAIN1,1,10k 1% resistor,Axial DIN0207,Drive-stage gain resistor to VREF
+R_HP_TIP1-R_HP_RING1,2,10 ohm resistors,Axial DIN0207,Separate 10 ohm headphone channel isolation
+R_ZOBEL1,1,10 ohm resistor,Axial DIN0207,Series Zobel network with C_ZOBEL1
+R_AUDIO_BIAS1,1,100k 1% resistor,Axial DIN0207,VREF bias for VCO audio coupling
+C_TIMING1,1,10nF C0G/NP0 capacitor,Through-hole disc,555 timing capacitor; place close to pins 2 and 6
+C_CTRL1,1,10nF ceramic capacitor,Through-hole,TLC555 pin 5 to AGND
+C_VREF1,1,10uF electrolytic,Radial,VREF buffer decoupling
 C_DEC1-C_DEC7,7,100nF ceramic capacitors,Through-hole,Local IC supply decoupling for U1-U6 and U8
-C_BOOST,1,10uF electrolytic,Capacitor_THT:CP_Radial_D5.0mm_P2.00mm,Analog rail bulk bypass after ferrite bead
-C_BBD_IN,1,10uF/16V electrolytic,Radial,BBD input AC coupling
-C_BBD_WET,1,15nF C0G/film capacitor,Disc through-hole,Reconstruction filter for approximately 3.8kHz cutoff
-C_BYPASS,1,10uF/10V electrolytic,Radial,LM386 pin 7 bypass
-C_AMP_IN,1,1uF coupling capacitor,Radial/film,LM386 input coupling
-C_HP_OUT,1,220uF/10V electrolytic,Radial,Positive terminal toward LM386 pin 5
-C_ZOBEL,1,47nF ceramic/film capacitor,Through-hole,Series with R_ZOBEL from LM386 output to AGND
-C_AUDIO_IN,1,1uF coupling capacitor,Radial/film,VCO square-wave audio coupling
+C_BOOST1,1,10uF electrolytic,Capacitor_THT:CP_Radial_D5.0mm_P2.00mm,Analog rail bulk bypass after ferrite bead
+C_BBD_IN1,1,10uF/16V electrolytic,Radial,BBD input AC coupling
+C_BBD_WET1,1,15nF C0G/film capacitor,Disc through-hole,Reconstruction filter for approximately 3.8kHz cutoff
+C_BYPASS1,1,10uF/10V electrolytic,Radial,LM386 pin 7 bypass
+C_AMP_IN1,1,1uF coupling capacitor,Radial/film,LM386 input coupling
+C_HP_OUT1,1,220uF/10V electrolytic,Radial,Positive terminal toward LM386 pin 5
+C_ZOBEL1,1,47nF ceramic/film capacitor,Through-hole,Series with R_ZOBEL1 from LM386 output to AGND
+C_AUDIO_IN1,1,1uF coupling capacitor,Radial/film,VCO square-wave audio coupling
 P3,1,100k Alpha RV09 9mm linear panel potentiometer,Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical,Phaser wet/dry blend; connect with 3-pin JST-PH cable
 P4,1,100k Alpha RV09 9mm linear panel potentiometer,Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical,Drive gain; connect with 3-pin JST-PH cable
 P5,1,100k Alpha RV09 9mm audio/log panel potentiometer,Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical,Master headphone level; connect with 3-pin JST-PH cable
@@ -42,56 +42,56 @@ J11-J13-MAIN,3,E-tec BE1-002-S161-55,16.13mm elevated 1x2 female headers; 2.30mm
 J11-J13-KB,3,Harwin M20-9990245,1x2 vertical male headers; 0.64mm square; 6.1mm mating pin; 3mm THT tail; gold,Keyboard underside mechanical support headers
 PCB-KB,1,2-layer FR4 keyboard daughterboard,151x92mm,20 front copper pads and 40 rear-side precision resistors; routed and DRC-checked
 PCB-MAIN,1,2-layer FR4 main audio/power PCB,151x92mm,Generated routed layout; DRC-checked, final mechanical/bench validation still required
-R_CLK,1,100k 1% metal-film resistor,Axial DIN0207,Fixed V3102 timing resistance in series with delay control
-C_CLK,1,68pF C0G/NP0 capacitor,Through-hole disc,V3102 RC timing capacitor between RCext1 and RCext3
-C_BBD_COUPLE,1,10uF electrolytic,Radial,AC coupling from BBD output to VREF-biased wet path
-R_AP1_IN,1,47k 1% metal-film resistor,Axial DIN0207,All-pass input-to-inverting node
-R_AP1_FB,1,47k 1% metal-film resistor,Axial DIN0207,All-pass output feedback to inverting node
-R_AP1_RC,1,33k 1% metal-film resistor,Axial DIN0207,All-pass RC input resistor
-C_AP1,1,10nF film/C0G capacitor,Through-hole disc,All-pass RC phase network capacitor to VREF
-R_AP2_IN,1,47k 1% metal-film resistor,Axial DIN0207,All-pass input-to-inverting node
-R_AP2_FB,1,47k 1% metal-film resistor,Axial DIN0207,All-pass output feedback to inverting node
-R_AP2_RC,1,33k 1% metal-film resistor,Axial DIN0207,All-pass RC input resistor
-C_AP2,1,10nF film/C0G capacitor,Through-hole disc,All-pass RC phase network capacitor to VREF
-R_AP3_IN,1,47k 1% metal-film resistor,Axial DIN0207,All-pass input-to-inverting node
-R_AP3_FB,1,47k 1% metal-film resistor,Axial DIN0207,All-pass output feedback to inverting node
-R_AP3_RC,1,33k 1% metal-film resistor,Axial DIN0207,All-pass RC input resistor
-C_AP3,1,10nF film/C0G capacitor,Through-hole disc,All-pass RC phase network capacitor to VREF
-R_AP4_IN,1,47k 1% metal-film resistor,Axial DIN0207,All-pass input-to-inverting node
-R_AP4_FB,1,47k 1% metal-film resistor,Axial DIN0207,All-pass output feedback to inverting node
-R_AP4_RC,1,33k 1% metal-film resistor,Axial DIN0207,All-pass RC input resistor
-C_AP4,1,10nF film/C0G capacitor,Through-hole disc,All-pass RC phase network capacitor to VREF
-R_WET_BIAS,1,100k 1% metal-film resistor,Axial DIN0207,Provides VREF DC bias to the AC-coupled BBD wet/phaser input
+R_CLK1,1,100k 1% metal-film resistor,Axial DIN0207,Fixed V3102 timing resistance in series with delay control
+C_CLK1,1,68pF C0G/NP0 capacitor,Through-hole disc,V3102 RC timing capacitor between RCext1 and RCext3
+C_BBD_COUPLE1,1,10uF electrolytic,Radial,AC coupling from BBD output to VREF-biased wet path
+R_AP1_IN1,1,47k 1% metal-film resistor,Axial DIN0207,All-pass input-to-inverting node
+R_AP1_FB1,1,47k 1% metal-film resistor,Axial DIN0207,All-pass output feedback to inverting node
+R_AP1_RC1,1,33k 1% metal-film resistor,Axial DIN0207,All-pass RC input resistor
+C_AP11,1,10nF film/C0G capacitor,Through-hole disc,All-pass RC phase network capacitor to VREF
+R_AP2_IN1,1,47k 1% metal-film resistor,Axial DIN0207,All-pass input-to-inverting node
+R_AP2_FB1,1,47k 1% metal-film resistor,Axial DIN0207,All-pass output feedback to inverting node
+R_AP2_RC1,1,33k 1% metal-film resistor,Axial DIN0207,All-pass RC input resistor
+C_AP21,1,10nF film/C0G capacitor,Through-hole disc,All-pass RC phase network capacitor to VREF
+R_AP3_IN1,1,47k 1% metal-film resistor,Axial DIN0207,All-pass input-to-inverting node
+R_AP3_FB1,1,47k 1% metal-film resistor,Axial DIN0207,All-pass output feedback to inverting node
+R_AP3_RC1,1,33k 1% metal-film resistor,Axial DIN0207,All-pass RC input resistor
+C_AP31,1,10nF film/C0G capacitor,Through-hole disc,All-pass RC phase network capacitor to VREF
+R_AP4_IN1,1,47k 1% metal-film resistor,Axial DIN0207,All-pass input-to-inverting node
+R_AP4_FB1,1,47k 1% metal-film resistor,Axial DIN0207,All-pass output feedback to inverting node
+R_AP4_RC1,1,33k 1% metal-film resistor,Axial DIN0207,All-pass RC input resistor
+C_AP41,1,10nF film/C0G capacitor,Through-hole disc,All-pass RC phase network capacitor to VREF
+R_WET_BIAS1,1,100k 1% metal-film resistor,Axial DIN0207,Provides VREF DC bias to the AC-coupled BBD wet/phaser input
 U8,1,Texas Instruments TLC555CP,PDIP-8,Low-frequency modulation oscillator
 P1,1,250k Alpha RV09 9mm linear panel potentiometer,Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical,Delay-time adjustment; connect with 3-pin JST-PH cable
 P2,1,500k Alpha RV09 9mm linear panel potentiometer,Connector_JST:JST_PH_B3B-PH-K_1x03_P2.00mm_Vertical,Chorus/phaser modulation depth; connect with 3-pin JST-PH cable
 Q1,1,2N3904 NPN transistor,TO-92,LED driver for the LDR modulation cell
 D1,1,5mm red LED,5mm through-hole,Optically drives all five LDRs in a light-tight sleeve
-LDR_BBD-LDR_PH4,5,GL5528 photoresistors,Custom Synth:Photoresistor_5mm,Four parallel phaser timing controls plus BBD clock modulation; shield from ambient light
-R_LDR_LIMIT,1,100k 1% resistor,Axial DIN0207,Limits maximum BBD timing modulation resistance
-R_LFO_A,1,10k 1% resistor,Axial DIN0207,LFO astable timing
-R_LFO_B,1,47k 1% resistor,Axial DIN0207,LFO astable timing
-C_LFO,1,10uF electrolytic,Radial,LFO timing capacitor
-C_LFO_CTRL,1,10nF ceramic,Through-hole,TLC555 LFO control-pin bypass
-R_LFO_SMOOTH,1,1k 1% resistor,Axial DIN0207,Filters the LFO square wave for smooth LED/LDR modulation
-C_LFO_SMOOTH,1,100uF electrolytic,Radial,LED/LDR modulation smoothing capacitor
-R_BASE,1,10k 1% resistor,Axial DIN0207,2N3904 base current limit
-R_BASE_PULLDOWN,1,100k 1% resistor,Axial DIN0207,2N3904 base pulldown
-R_LED,1,470 ohm resistor,Axial DIN0207,LED current limiting
+LDR_BBD1-LDR_PH4,5,GL5528 photoresistors,Custom Synth:Photoresistor_5mm,Four parallel phaser timing controls plus BBD clock modulation; shield from ambient light
+R_LDR_LIMIT1,1,100k 1% resistor,Axial DIN0207,Limits maximum BBD timing modulation resistance
+R_LFO_A1,1,10k 1% resistor,Axial DIN0207,LFO astable timing
+R_LFO_B1,1,47k 1% resistor,Axial DIN0207,LFO astable timing
+C_LFO1,1,10uF electrolytic,Radial,LFO timing capacitor
+C_LFO_CTRL1,1,10nF ceramic,Through-hole,TLC555 LFO control-pin bypass
+R_LFO_SMOOTH1,1,1k 1% resistor,Axial DIN0207,Filters the LFO square wave for smooth LED/LDR modulation
+C_LFO_SMOOTH1,1,100uF electrolytic,Radial,LED/LDR modulation smoothing capacitor
+R_BASE1,1,10k 1% resistor,Axial DIN0207,2N3904 base current limit
+R_BASE_PULLDOWN1,1,100k 1% resistor,Axial DIN0207,2N3904 base pulldown
+R_LED1,1,470 ohm resistor,Axial DIN0207,LED current limiting
 P6,1,5k 10-turn Bourns 3296W trimmer,Potentiometer_THT:Potentiometer_Bourns_3296W_Vertical,Global VCO pitch calibration; midpoint gives nominal 10k total RA
-R_BBD_IN_FILTER,1,10k 1% resistor,Axial DIN0207,BBD input anti-alias filter series resistor
-C_BBD_IN_FILTER,1,4.7nF C0G capacitor,Disc through-hole,BBD input anti-alias filter shunt capacitor to VREF
-R_BBD_FB,1,470k 1% resistor,Axial DIN0207,Low-level BBD feedback for decaying delay repeats
+R_BBD_IN_FILTER1,1,10k 1% resistor,Axial DIN0207,BBD input anti-alias filter series resistor
+C_BBD_IN_FILTER1,1,4.7nF C0G capacitor,Disc through-hole,BBD input anti-alias filter shunt capacitor to VREF
+R_BBD_FB1,1,470k 1% resistor,Axial DIN0207,Low-level BBD feedback for decaying delay repeats
 L1,1,Coilcraft LPS4018-472MRC 4.7uH shielded 1.3A RMS 1.8A Isat,Inductor_SMD:L_Coilcraft_LPS4018,4.7uH recommended for MCP1640; keep directly adjacent to U7
-C_BOOST_IN,1,10uF 10V X7R,Capacitor_SMD:C_1206_3216Metric,Boost input bypass capacitor
+C_BOOST_IN1,1,10uF 10V X7R,Capacitor_SMD:C_1206_3216Metric,Boost input bypass capacitor
 C_BOOST_OUT1-C_BOOST_OUT2,2,22uF 10V X7R each,Capacitor_SMD:C_1206_3216Metric,MCP1640 output bulk capacitance; use 10V X7R parts
-R_BOOST_TOP,1,324k 1% 0603,Resistor_SMD:R_0603_1608Metric,Sets approximately 5.13V boost output with 100k lower resistor
-R_BOOST_BOTTOM,1,100k 1% 0603,Resistor_SMD:R_0603_1608Metric,Boost feedback divider lower resistor
-R_EN_PULLDOWN,1,100k 1% 0603,Resistor_SMD:R_0603_1608Metric,Pulls boost VIN/EN input low when power switch is off
+R_BOOST_TOP1,1,324k 1% 0603,Resistor_SMD:R_0603_1608Metric,Sets approximately 5.13V boost output with 100k lower resistor
+R_BOOST_BOTTOM1,1,100k 1% 0603,Resistor_SMD:R_0603_1608Metric,Boost feedback divider lower resistor
+R_EN_PULLDOWN1,1,100k 1% 0603,Resistor_SMD:R_0603_1608Metric,Pulls boost VIN/EN input low when power switch is off
 FB1,1,600 ohm at 100MHz ferrite bead 0805,Inductor_SMD:L_0805_2012Metric,Isolates switching ripple from the analog 5V rail
-C_ANALOG_HF,1,100nF 50V X7R,Capacitor_SMD:C_0603_1608Metric,Analog rail high-frequency decoupling after ferrite bead
+C_ANALOG_HF1,1,100nF 50V X7R,Capacitor_SMD:C_0603_1608Metric,Analog rail high-frequency decoupling after ferrite bead
 D3-D4,2,1N4148 switching diode,Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,Antiparallel feedback clipper pair for adjustable overdrive
 
-C_BBD_BIAS,1,10uF 16V SMD aluminum electrolytic,Capacitor_SMD:CP_Elec_4x5.4,Stabilizes the 47k/47k BBD_IN bias midpoint to AGND
-C_BBD_SUPPLY,1,22uF 10V X7R,Capacitor_SMD:C_1206_3216Metric,Local bulk decoupling for the V3102/V3207 +5V_A supply
+C_BBD_BIAS1,1,10uF 16V SMD aluminum electrolytic,Capacitor_SMD:CP_Elec_4x5.4,Stabilizes the 47k/47k BBD_IN bias midpoint to AGND
+C_BBD_SUPPLY1,1,22uF 10V X7R,Capacitor_SMD:C_1206_3216Metric,Local bulk decoupling for the V3102/V3207 +5V_A supply
 D2,1,SS14 1A 40V Schottky diode,Diode_SMD:D_SMA,Series reverse-polarity protection between the AA holder and power switch
