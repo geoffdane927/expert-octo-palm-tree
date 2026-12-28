@@ -1340,22 +1340,10 @@
 (property "Datasheet" "~" (id 3) (at 545 293 0) (effects (font (size 0.9 0.9)) hide))
 (pin "1" (uuid 55555555-5555-4555-8555-000000000020))
 )
-(global_label "KEY_DISCH" (shape bidirectional) (at 532.13 330.2 180) (fields_autoplaced) (effects (font (size 0.85 0.85)) (justify left)) (uuid f1f1f1f1-1111-4111-8111-000000000243) (property "Intersheet References" "${INTERSHEET_REFS}" (id 0) (at 524.3 330 0) (effects (font (size 0.8 0.8)) (justify left) hide)))
-(global_label "KEY_DISCH" (shape bidirectional) (at 532.13 350.52 180) (fields_autoplaced) (effects (font (size 0.85 0.85)) (justify left)) (uuid f1f1f1f1-1111-4111-8111-000000000244) (property "Intersheet References" "${INTERSHEET_REFS}" (id 0) (at 524.3 350 0) (effects (font (size 0.8 0.8)) (justify left) hide)))
-(symbol (lib_id "Synth:CONNECTOR1") (at 544.83 330.2 0) (unit 1) (in_bom no) (on_board yes) (fields_autoplaced) (uuid 77777777-7777-4777-8777-000000000001)
-(property "Reference" "J4" (id 0) (at 554 326 0) (effects (font (size 0.9 0.9))))
-(property "Value" "KEY_DISCH" (id 1) (at 554 334 0) (effects (font (size 0.9 0.9))))
-(property "Footprint" "Synth:KeyDisch" (id 2) (at 545 330 0) (effects (font (size 0.9 0.9)) hide))
-(property "Datasheet" "~" (id 3) (at 545 330 0) (effects (font (size 0.9 0.9)) hide))
-(pin "1" (uuid 88888888-8888-4888-8888-000000000001))
-)
-(symbol (lib_id "Synth:CONNECTOR1") (at 544.83 350.52 0) (unit 1) (in_bom no) (on_board yes) (fields_autoplaced) (uuid 77777777-7777-4777-8777-000000000002)
-(property "Reference" "J5" (id 0) (at 554 346 0) (effects (font (size 0.9 0.9))))
-(property "Value" "KEY_DISCH" (id 1) (at 554 354 0) (effects (font (size 0.9 0.9))))
-(property "Footprint" "Synth:KeyDisch" (id 2) (at 545 350 0) (effects (font (size 0.9 0.9)) hide))
-(property "Datasheet" "~" (id 3) (at 545 350 0) (effects (font (size 0.9 0.9)) hide))
-(pin "1" (uuid 88888888-8888-4888-8888-000000000002))
-)
+
+
+
+
 (symbol (lib_id "Synth:RESISTOR2") (at 400.050 379.730 0) (unit 1) (in_bom yes) (on_board yes) (fields_autoplaced) (uuid aaaaaaaa-aaaa-4aaa-8aaa-000000000201)
 (property "Reference" "R_CLK1" (id 0) (at 407.67 374.73 0) (effects (font (size 0.9 0.9))))
 (property "Value" "100k" (id 1) (at 407.67 384.73 0) (effects (font (size 0.9 0.9))))
