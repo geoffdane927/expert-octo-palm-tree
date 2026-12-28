@@ -6,7 +6,7 @@
 - KiCad ERC: 0 errors, 0 warnings.
 - Main PCB: 108 footprints, 837 routed track segments, 34 vias and one filled B.Cu AGND zone; DRC has 0 violations, 0 unconnected pads and 0 footprint errors.
 - Keyboard PCB: 64 footprints, 165 routed track segments and 20 vias; DRC has 0 violations, 0 unconnected pads and 0 footprint errors.
-- main-board J10–J13 mate pad-for-pad with keyboard-board J14–J17. CI also verifies the J10 pin nets on both boards: +5V_A, AGND, AMP_OUT and KEY_DISCH.
+- main-board J10–J13 mate pad-for-pad with keyboard-board J14–J17. CI verifies matching J10/J14 pin nets: +5V_A, AGND, AMP_OUT and KEY_DISCH.
 - CI exports Gerbers, PTH/NPTH drill files and the main-board assembly position CSV.
 - The 20-key A3–E5 E96 resistor network is regenerated and tested for monotonic note order; its worst nominal model error is 0.6817 cents.
 
