@@ -20,4 +20,4 @@ The board contains the current TLC555 VCO and LFO, MCP6004 stages, V3102/V3207 B
 
 ## Interpretation
 
-This is a routed, DRC-clean prototype layout. It is not yet production-approved: the board now has a filled bottom-layer AGND plane, the selected 13.59mm board-stack E-tec elevated sockets and 2.54mm Harwin male headers still need sample/3D clearance verification, and no 3D enclosure clearance or physical analog test has been completed. A zero-violation DRC report does not certify analog noise, audio quality, battery runtime or mechanical fit.
+This is a routed, DRC-clean prototype layout. It is not yet production-approved: the board now has a filled bottom-layer AGND plane, the selected E-tec S161 elevated sockets using the Harwin-listed 16.54mm mated stack and 2.54mm Harwin male headers still need cross-brand sample and 3D clearance verification, and no 3D enclosure clearance or physical analog test has been completed. A zero-violation DRC report does not certify analog noise, audio quality, battery runtime or mechanical fit.

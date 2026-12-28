@@ -2,22 +2,24 @@
 
 ## Generated board set
 
-Both boards are generated from the current KiCad schematic/netlist by CI and are two-layer, 1.6mm FR-4 boards sized 151×92mm.
+Both boards are generated from the current KiCad schematic/netlist by CI. They are two-layer, 1.6mm FR-4 boards sized 151×92mm.
 
-- Main board: 108 footprints, 783 routed track segments and 40 vias.
-- Keyboard board: 64 footprints, 165 routed track segments and 20 vias. It carries 20 front-side exposed touch pads, 40 rear-side 0805 SMD precision resistors and four underside male headers.
-- The battery input is a JST-PH 2-pin PCB header (BT1) for an Adafruit 4194 2×AA series holder (58.2×32×13.6mm). With the 16.54mm board gap and two 1.6mm PCBs, the nominal electronics-plus-holder stack is 33.34mm before holder standoffs, solder-tail clearance and enclosure walls; the 40mm case still needs a real fit check.\n- Main-board female sockets and keyboard-board underside headers are paired at J10–J13. J10 carries +5V_A, AGND, AMP_OUT and KEY_DISCH; J11–J13 are unconnected mechanical supports. E-tec BE1-004-S161-55 / BE1-002-S161-55 female sockets and Harwin M20-9990445 / M20-9990245 male headers provide a manufacturer-listed 16.54mm board gap.
-- An automated KiCad check compares every connector pad position by reference and pin number; all four pairs pass.
-- Both boards pass KiCad DRC with zero violations, zero unconnected pads and zero footprint errors. ERC reports zero schematic errors and zero warnings. The schematic includes a series SS14 reverse-polarity diode and a bounded 250kΩ BBD delay control.
+- Main board: 108 footprints; autorouted and DRC-checked.
+- Keyboard board: 64 footprints; 20 front-side exposed touch pads, 40 rear-side 0805 precision resistors and four underside male headers; autorouted and DRC-checked.
+- The main-board female sockets and keyboard-board underside headers are paired at J10–J13. J10 carries +5V_A, AGND, AMP_OUT and KEY_DISCH; J11–J13 are unconnected mechanical supports.
+- Female sockets: E-tec BE1-004-S161-55 (1×4) and BE1-002-S161-55 (1×2). The S161 style has a 16.13mm dimension A and 2.30mm dimension B; E-tec specifies compatibility with 0.64mm square pins. Male headers: Harwin M20-9990445 and M20-9990245, with 6.1mm mating pins and 2.54mm housing.
+- Harwin lists a 16.54mm mated stacking height for the M20 family. The E-tec and Harwin parts are cross-brand, so insertion depth, retention and the actual board gap still require a physical sample test. The previous 13.59mm stack calculation was not valid and has been replaced.
+- The battery input is a JST-PH 2-pin PCB header (BT1) for an Adafruit 4194 2×AA series holder (58.2×32×13.6mm). Using the 16.54mm mated stack, two 1.6mm PCBs and the holder gives a raw 33.34mm height budget. The enclosure target is now 155×96×40mm, leaving 6.66mm before holder standoffs, solder-tail clearance, insulation and enclosure walls.
+- An automated KiCad check compares every connector pad position by reference and pin number. It also checks the modeled component clearance and the nominal 40mm enclosure stack; these are still estimates until real supplier samples and the physical holder are tested.
 - CI exports Gerber copper/mask/silkscreen/Fab layers and separate PTH/NPTH drill files.
 
 ## Mechanical / production hold
 
-Do not order until:
-1. The selected E-tec elevated sockets (16.13mm body) and Harwin male headers (2.54mm housing, 6.1mm mating pins) give a nominal 16.54mm board gap. Verify insertion depth and retention with physical samples.
-2. A 3D assembly check must confirm that the rear keyboard resistors clear every main-board component with the 16.54mm stack and that the assembly fits the 155×96×40mm enclosure.
-3. Battery holder, switch, panel pots, stylus connector and headphone jack are checked against the enclosure openings.
-4. BOM quantities and all connector parts are checked against the selected suppliers.
+Do not order production quantities until:
+1. E-tec BE1 S161 sockets and Harwin M20 headers are physically mated and the measured stack height is confirmed.
+2. A 3D assembly check confirms rear keyboard resistor clearance and verifies the 155×96×40mm enclosure.
+3. The battery holder, switch, panel pots, stylus connector and headphone jack are checked against enclosure openings and internal obstructions.
+4. Battery-holder insulation and solder-tail clearance are verified so the holder cannot contact exposed joints.
 5. A physical prototype is measured for all 20 notes, battery sag/runtime, boost ripple, LFO/LDR modulation, BBD clock range, audio noise, headphone output and turn-on/off transients.
 
-DRC proves electrical connectivity and rule compliance for the modeled geometry. It does not validate analog performance, connector retention strength, 3D clearance or enclosure fit.
+DRC proves electrical connectivity and rule compliance for the modeled geometry. It does not validate analog performance, connector retention strength, actual mated stack height or enclosure fit.
