@@ -116,8 +116,8 @@ def main() -> None:
             raise AssertionError(f"{ref} male header is not on the keyboard-board underside")
         if not list(main_fps[ref].Models()):
             raise AssertionError(f"{ref} female socket has no 3D model")
-        if not any(abs(model.m_Scale.z - (16.13 / 8.5)) < 0.002 for model in main_fps[ref].Models()):
-            raise AssertionError(f"{ref} socket 3D model is not scaled for the 16.13mm S161 elevated part")
+        if not any(abs(model.m_Scale.z - 1.0) < 0.002 for model in main_fps[ref].Models()):
+            raise AssertionError(f"{ref} socket does not use the custom full-height S161 envelope model")
         main_pads = {p.GetNumber(): p for p in main_fps[ref].Pads()}
         keyboard_pads = {p.GetNumber(): p for p in keyboard_fps[ref].Pads()}
         for number in numbers:
