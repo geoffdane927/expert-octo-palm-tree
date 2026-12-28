@@ -67,7 +67,6 @@ def main():
 
     pcbnew.SaveBoard(str(board_path), board)
     print(f"Imported {ses_path} into {board_path}")
-    print("Filled a 0.30mm-clearance AGND ground plane on B.Cu.")
 
 
 if __name__ == "__main__":

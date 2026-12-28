@@ -13,7 +13,7 @@
 ## Remaining release blockers
 
 1. **Connector stack:** verify samples of E-tec BE1-004-S111-55 / BE1-002-S111-55 sockets and Harwin M20-9990445 / M20-9990245 headers for insertion depth and retention. The female 11.05mm body plus 2.54mm male housing gives a nominal 13.59mm board gap.
-2. **3D fit:** inspect the two-board assembly at the 13.59mm nominal gap with rear keyboard resistors, main-board components, battery holder, switch, five controls, stylus connector and headphone jack inside the 155×96×35mm enclosure.
+2. **Battery packaging:** the Adafruit 4194 holder is 58.2×32×13.6mm. The 13.59mm board gap plus both 1.6mm PCBs and the holder totals 30.39mm before solder-tail clearance, insulation/standoffs, wiring and case walls. Verify the 35mm enclosure budget and do not let the holder contact exposed THT solder joints.\n2. **3D fit:** inspect the two-board assembly at the 13.59mm nominal gap with rear keyboard resistors, main-board components, battery holder, switch, five controls, stylus connector and headphone jack inside the 155×96×35mm enclosure.
 3. **Analog prototype:** measure every note and calibrate P6; check VCO drift, stylus contact effects, boost ripple/current, alkaline/NiMH battery runtime, LFO/LDR response, BBD clock limits and delay sweep.
 4. **Audio safety/quality:** measure output DC, clipping, oscillation, transients and output level into 32Ω and 64Ω dummy loads. Confirm no excessive headphone level.
 5. **Grounding/noise:** the current routed main board has no copper zones; inspect return-current paths and test boost/BBD clock noise coupling into VREF and the VCO. Add a ground pour if measurements show it is needed.

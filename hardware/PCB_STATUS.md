@@ -6,7 +6,7 @@ Both boards are generated from the current KiCad schematic/netlist by CI and are
 
 - Main board: 108 footprints, 783 routed track segments and 40 vias.
 - Keyboard board: 64 footprints, 165 routed track segments and 20 vias. It carries 20 front-side exposed touch pads, 40 rear-side 0805 SMD precision resistors and four underside male headers.
-- Main-board female sockets and keyboard-board underside headers are paired at J10–J13. J10 carries +5V_A, AGND, AMP_OUT and KEY_DISCH; J11–J13 are unconnected mechanical supports. E-tec BE1-004-S111-55 / BE1-002-S111-55 female sockets and Harwin M20-9990445 / M20-9990245 male headers provide a nominal 13.59mm board gap.
+- The battery input is a JST-PH 2-pin PCB header (BT1) for an Adafruit 4194 2×AA series holder (58.2×32×13.6mm). With the 13.59mm board gap and two 1.6mm PCBs, the nominal electronics-plus-holder stack is 30.39mm before holder standoffs, solder-tail clearance and enclosure walls; the 35mm case still needs a real fit check.\n- Main-board female sockets and keyboard-board underside headers are paired at J10–J13. J10 carries +5V_A, AGND, AMP_OUT and KEY_DISCH; J11–J13 are unconnected mechanical supports. E-tec BE1-004-S111-55 / BE1-002-S111-55 female sockets and Harwin M20-9990445 / M20-9990245 male headers provide a nominal 13.59mm board gap.
 - An automated KiCad check compares every connector pad position by reference and pin number; all four pairs pass.
 - Both boards pass KiCad DRC with zero violations, zero unconnected pads and zero footprint errors. ERC reports zero schematic errors and zero warnings. The schematic includes a series SS14 reverse-polarity diode and a bounded 250kΩ BBD delay control.
 - CI exports Gerber copper/mask/silkscreen/Fab layers and separate PTH/NPTH drill files.
