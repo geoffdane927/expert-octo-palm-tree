@@ -63,7 +63,7 @@ def load_footprint(footprint_id: str):
 
 
 def is_keyboard_component(ref: str) -> bool:
-    return ref == "J4" or ref.startswith("TP") or ref.startswith("RKEY")
+    return ref in ("J4", "J5", "J14", "J15", "J16", "J17") or ref.startswith("TP") or ref.startswith("RKEY")
 
 
 def passive_group(ref: str) -> tuple[float, float]:
@@ -221,19 +221,18 @@ def main():
         "U1": (30, 30, 0), "U2": (60, 30, 0), "U3": (100, 30, 0),
         "U4": (30, 58, 0), "U5": (60, 58, 0), "U6": (110, 58, 0),
         "U8": (135, 30, 0),
-        "P1": (20, 8, 0), "P2": (45, 8, 0), "P3": (70, 8, 0),
+        "P1": (25, 8, 0), "P2": (45, 8, 0), "P3": (70, 8, 0),
         "P4": (95, 8, 0), "P5": (120, 8, 0),
         "J2": (8, 18, 0), "J3": (134, 55, 90),
-        "BT1": (12, 80.5, 0), "SW1": (30, 82, 0),
+        "BT1": (12, 80.5, 0), "D2": (21, 76.5, 180), "SW1": (30, 82, 0),
         "U7": (50, 82, 0), "L1": (56, 82, 0),
-        "C_BOOST_IN": (43, 82, 0), "C_BOOST_OUT1": (62, 82, 0),
-        "C_BOOST_OUT2": (68, 82, 0), "R_BOOST_TOP": (74, 88, 0),
-        "R_BOOST_BOTTOM": (80, 88, 0), "R_EN_PULLDOWN": (45, 88, 0),
-        "FB1": (74, 82, 0), "C_BOOST": (82, 82, 0),
-        "C_ANALOG_HF": (88, 82, 0), "P6": (15, 52, 0),
-        "J5": (138, 87, 0),
+        "C_BOOST_IN1": (45, 77, 0), "C_BOOST_OUT1": (54, 76, 0),
+        "C_BOOST_OUT2": (60, 76, 0), "R_BOOST_TOP1": (57, 88, 0),
+        "R_BOOST_BOTTOM1": (63, 88, 0), "R_EN_PULLDOWN1": (44, 88, 0),
+        "FB1": (72, 82, 0), "C_BOOST1": (78, 82, 0),
+        "C_ANALOG_HF1": (84, 82, 0), "P6": (15, 52, 0),
         "Q1": (96, 80, 0), "D1": (116, 78, 0),
-        "LDR_BBD": (106, 70, 0), "LDR_PH1": (116, 70, 0),
+        "LDR_BBD1": (106, 70, 0), "LDR_PH1": (116, 70, 0),
         "LDR_PH2": (126, 70, 0), "LDR_PH3": (106, 84, 0),
         "LDR_PH4": (126, 84, 0),
         "C_DEC1": (20, 42, 0), "C_DEC2": (50, 42, 0),
@@ -246,17 +245,45 @@ def main():
     if missing_fixed:
         raise RuntimeError(f"Missing required fixed components: {sorted(missing_fixed)}")
 
-    # Four aligned M2 holes mount the keyboard daughterboard above the
-    # main board on 12mm standoffs.
-    for ref, x, y in (("H1", 5, 5), ("H2", 146, 5), ("H3", 5, 87), ("H4", 146, 87)):
-        hole = load_footprint("MountingHole:MountingHole_2.2mm_M2")
-        hole.SetReference(ref)
-        hole.SetValue("M2 MOUNT")
-        place_component(hole, ref, "MountingHole:MountingHole_2.2mm_M2", x, y, 0, occupied, bounds_cache)
-        board.Add(hole)
-
     for ref, (x, y, rotation) in fixed.items():
         add_fp(ref, x, y, rotation)
+
+    # Main-board female connectors are sourced from the schematic netlist.
+    # The matching keyboard-side male headers are J14-J17.
+    for ref, x, y, header_rotation in (
+        ("J10", 12.0, 8.0, 90),
+        ("J11", 144.5, 8.0, 0),
+        ("J12", 12.0, 86.5, 90),
+        ("J13", 144.5, 84.0, 0),
+    ):
+        fp_id = components[ref]["footprint"]
+        fp = load_footprint(fp_id)
+        fp.SetReference(ref)
+        fp.SetValue(components[ref]["value"])
+        fp.Reference().SetLayer(pcbnew.F_Fab)
+        fp.Value().SetLayer(pcbnew.F_Fab)
+        # The keyboard header is mounted on the underside and mirrored.
+        # Rotate the main-board socket so numbered pads mate after assembly.
+        socket_rotation = (-header_rotation) % 360
+        fp.SetOrientationDegrees(socket_rotation)
+        fp.SetPosition(vec(x, y))
+        bbox = fp.GetBoundingBox(False, False)
+        box = (
+            to_mm(bbox.GetLeft()), to_mm(bbox.GetTop()),
+            to_mm(bbox.GetRight()), to_mm(bbox.GetBottom()),
+        )
+        if not inside_board(box):
+            raise RuntimeError(f"{ref} socket placement outside board: {box}")
+        for other_ref, other_box in occupied:
+            if overlaps(box, other_box):
+                raise RuntimeError(f"Footprint overlap: {ref} with {other_ref} at {(x, y)}")
+        occupied.append((ref, box))
+        board.Add(fp)
+        footprints[ref] = fp
+        for pad in fp.Pads():
+            net_name = pin_nets.get((ref, pad.GetNumber()))
+            if net_name:
+                pad.SetNetCode(add_net(net_name).GetNetCode())
 
     # Use the actual package geometry for every candidate; the 2.54mm grid
     # provides enough placement choices for through-hole pads without guessing
@@ -266,7 +293,7 @@ def main():
         for y in [7.62 + 2.54 * i for i in range(31)]
         for x in [7.62 + 2.54 * j for j in range(55)]
     ]
-    remaining = [r for r in components if r not in footprints]
+    remaining = [r for r in components if r not in footprints and r not in {"J10", "J11", "J12", "J13"}]
     remaining.sort(key=lambda r: (
         0 if components[r]["footprint"].startswith("Capacitor_THT:CP_Radial") else 1,
         r,
@@ -306,8 +333,9 @@ def main():
 
     print(f"Generated {OUT}")
     print(f"Exported {DSN_OUT}")
-    print(f"Main-board footprints: {len(footprints)}; nets: {len(nets)}")
-    print("Keyboard daughterboard-only components (TPxx, RKEYxx, J4) excluded.")
+    print(f"Main-board footprints: {len(list(board.GetFootprints()))}; nets: {len(nets)}")
+    print("Keyboard daughterboard-only components (TPxx, RKEYxx, J4/J5) excluded.")
+    print("Four corner sockets installed; J10 carries +5V_A, AGND, AMP_OUT and KEY_DISCH.")
 
 
 if __name__ == "__main__":

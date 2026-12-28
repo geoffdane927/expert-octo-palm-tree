@@ -20,8 +20,9 @@ DSN_OUT = Path("/tmp/keyboard_frontend.dsn")
 FP_ROOT = Path("/usr/share/kicad/footprints")
 TOUCH_LIB = HW / "Synth.pretty"
 KEY_LIB = HW / "Synth.pretty"
-RES_LIB = FP_ROOT / "Resistor_THT.pretty"
-RES_FP = "R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal"
+HEADER_LIB = FP_ROOT / "Connector_PinHeader_2.54mm.pretty"
+RES_LIB = FP_ROOT / "Resistor_SMD.pretty"
+RES_FP = "R_0805_2012Metric"
 
 
 def mm(value: float) -> int:
@@ -70,6 +71,8 @@ def main():
     netlist_path = Path(sys.argv[1])
     root = ET.parse(netlist_path).getroot()
 
+    components = {comp.attrib["ref"]: {"value": (comp.findtext("value") or "").strip(), "footprint": (comp.findtext("footprint") or "").strip()} for comp in root.findall("./components/comp")}
+
     pin_nets = {}
     for net in root.findall("./nets/net"):
         name = net.attrib["name"]
@@ -92,21 +95,16 @@ def main():
     for a, b in zip(corners, corners[1:]):
         add_edge(board, a, b)
 
-    # Four M2 mounting holes align this board with the main PCB on 12mm standoffs.
-    for ref, x, y in (("H1", 5, 5), ("H2", 146, 5), ("H3", 5, 87), ("H4", 146, 87)):
-        hole = load_fp(FP_ROOT / "MountingHole.pretty", "MountingHole_2.2mm_M2")
-        hole.SetFPIDAsString("MountingHole:MountingHole_2.2mm_M2")
-        hole.SetReference(ref)
-        hole.SetValue("M2 MOUNT")
-        hole.SetPosition(vec(x, y))
-        board.Add(hole)
-
+    # The four corner pin headers mate directly with the main-board sockets.
+    # J14 carries +5V_A, AGND, audio out and KEY_DISCH; J15-J17 are
+    # intentionally unconnected mechanical supports. Headers are fitted on
+    # the rear face so the 20 exposed touch pads remain unobstructed.
     # Two rows of ten large, exposed stylus pads. Precision resistors sit on
     # the rear face so the front remains a clean, playable touch surface.
     for i, row in enumerate(values, start=1):
         col = (i - 1) % 10
         group = (i - 1) // 10
-        x = 14 + 13.5 * col
+        x = 20 + 12.5 * col
         pad_y = 10 if group == 0 else 25
         r1_y, r2_y = ((44, 56) if group == 0 else (68, 77))
 
@@ -120,28 +118,40 @@ def main():
         assign_pad_nets(board, tp, tp_ref, pin_nets, nets)
 
         for suffix, cy in (("A", r1_y), ("B", r2_y)):
-            ref = f"RKEY{i:02d}{suffix}"
+            ref = f"RKEY{i:02d}{suffix}1"
             resistor = load_fp(RES_LIB, RES_FP)
-            resistor.SetFPIDAsString(f"Resistor_THT:{RES_FP}")
+            resistor.SetFPIDAsString(f"Resistor_SMD:{RES_FP}")
             resistor.SetReference(ref)
             resistor.SetValue(row["r1_ohms"] if suffix == "A" else row["r2_ohms"])
-            # The DIN0204 footprint origin is pad 1. Place it with a
-            # 7.62mm offset, then mirror around that origin so the two
-            # through-hole pads occupy [x, x+7.62] on the rear face.
-            resistor.SetPosition(vec(x + 7.62, cy))
+            # 0805 origin is centered between pads. Keep the resistor body
+            # centered at the former DIN0204 body position and mount it on
+            # the underside to reduce the inter-board clearance requirement.
+            resistor.SetPosition(vec(x + 3.81, cy))
             resistor.SetOrientationDegrees(0)
             board.Add(resistor)
             resistor.Flip(resistor.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
             assign_pad_nets(board, resistor, ref, pin_nets, nets)
 
-    # One-wire KEY_DISCH connection to the main analog board.
-    j4 = load_fp(KEY_LIB, "KeyDisch")
-    j4.SetFPIDAsString("Synth:KeyDisch")
-    j4.SetReference("J4")
-    j4.SetValue("KEY_DISCH")
-    j4.SetPosition(vec(138, 87))
-    board.Add(j4)
-    assign_pad_nets(board, j4, "J4", pin_nets, nets)
+    # Keyboard-side male headers are explicit schematic components J14-J17.
+    # Their pin nets and footprints come from the same netlist as the main PCB.
+    for ref, x, y, rotation in (
+        ("J14", 12.0, 8.0, 90),
+        ("J15", 144.5, 8.0, 0),
+        ("J16", 12.0, 86.5, 90),
+        ("J17", 144.5, 84.0, 0),
+    ):
+        data = components[ref]
+        lib_name, fp_name = data["footprint"].split(":", 1)
+        header_lib = FP_ROOT / f"{lib_name}.pretty"
+        header = load_fp(header_lib, fp_name)
+        header.SetFPIDAsString(data["footprint"])
+        header.SetReference(ref)
+        header.SetValue(data["value"])
+        header.SetPosition(vec(x, y))
+        header.SetOrientationDegrees(rotation)
+        board.Add(header)
+        header.Flip(header.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+        assign_pad_nets(board, header, ref, pin_nets, nets)
 
     pcbnew.SaveBoard(str(OUT), board)
     if not hasattr(pcbnew, "ExportSpecctraDSN"):
@@ -152,8 +162,9 @@ def main():
 
     print(f"Generated {OUT}")
     print(f"Exported {DSN_OUT}")
-    print(f"Footprints: {20 + 40 + 1}; nets: {len(nets)}")
-    print("20 exposed stylus pads, 40 precision resistors, one KEY_DISCH output.")
+    print(f"Footprints: {len(list(board.GetFootprints()))}; nets: {len(nets)}")
+    print("20 exposed stylus pads, 40 precision resistors and four rear-side corner pin headers.")
+    print("J14 carries +5V_A, AGND, AMP_OUT and KEY_DISCH; J15-J17 are mechanical.")
 
 
 if __name__ == "__main__":

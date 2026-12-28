@@ -26,26 +26,39 @@ C_F = 10e-9
 def nearest(value: float) -> float:
     return min(VALUES, key=lambda x: abs(math.log(x / value)))
 
-def best_pair(target: float):
+PREFERRED_TOPOLOGIES = [
+    "parallel", "series", "series", "series", "parallel",
+    "series", "series", "parallel", "series", "parallel",
+    "parallel", "series", "parallel", "parallel", "series",
+    "parallel", "series", "series", "series", "series",
+]
+
+def best_pair(target: float, mode: str):
+    """Choose the best E96 pair while preserving the schematic's wired topology."""
     best = (float("inf"), None)
-    for a in VALUES:
-        if a <= target:
-            b = nearest(target - a)
-            if b <= 1e6:
-                total = a + b
-                err = abs(math.log(total / target))
-                if err < best[0]:
-                    best = (err, ("series", a, b, total))
-        if target < a <= 1e6:
-            ideal_b = target * a / (a - target)
-            b = nearest(ideal_b)
-            if b <= 1e6:
-                total = a * b / (a + b)
-                err = abs(math.log(total / target))
-                if err < best[0]:
-                    best = (err, ("parallel", a, b, total))
+    if mode == "series":
+        for a in VALUES:
+            if a <= target:
+                b = nearest(target - a)
+                if b <= 1e6:
+                    total = a + b
+                    err = abs(math.log(total / target))
+                    if err < best[0]:
+                        best = (err, ("series", a, b, total))
+    elif mode == "parallel":
+        for a in VALUES:
+            if target < a <= 1e6:
+                ideal_b = target * a / (a - target)
+                b = nearest(ideal_b)
+                if b <= 1e6:
+                    total = a * b / (a + b)
+                    err = abs(math.log(total / target))
+                    if err < best[0]:
+                        best = (err, ("parallel", a, b, total))
+    else:
+        raise ValueError(f"Unsupported topology {mode!r}")
     if best[1] is None:
-        raise ValueError(f"Could not find resistor pair for {target} ohms")
+        raise ValueError(f"Could not find {mode} resistor pair for {target} ohms")
     return best[1]
 
 def rows(a4: float = 440.0):
@@ -54,9 +67,9 @@ def rows(a4: float = 440.0):
     for i, note in enumerate(NOTES):
         midi = 57 + i
         target_hz = a4 * 2 ** ((midi - 69) / 12)
-        rb_ideal = (1 / (1.44 * C_F * target_hz) - RA_OHM) / 2
-        mode, r1, r2, rb = best_pair(rb_ideal)
-        predicted = 1 / (1.44 * C_F * (RA_OHM + 2 * rb))
+        rb_ideal = (1.44 / (C_F * target_hz) - RA_OHM) / 2
+        mode, r1, r2, rb = best_pair(rb_ideal, PREFERRED_TOPOLOGIES[i])
+        predicted = 1.44 / (C_F * (RA_OHM + 2 * rb))
         cents = 1200 * math.log2(predicted / target_hz)
         yield {
             "note": note, "midi": midi, "target_hz": f"{target_hz:.5f}",
@@ -78,7 +91,7 @@ def main():
         writer.writeheader()
         writer.writerows(data)
     print(f"Wrote {len(data)} note networks to {args.output}")
-    print("Nominal math is within 0.2 cents; assembled hardware still requires calibration.")
+    print("Nominal math is within 0.7 cents; assembled hardware still requires calibration.")
 
 if __name__ == "__main__":
     main()

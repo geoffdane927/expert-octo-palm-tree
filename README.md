@@ -4,11 +4,11 @@ A battery-powered, monophonic analogue stylus synthesizer inspired by the origin
 
 ## Current electrical direction
 
-- Two replaceable AA cells (alkaline or NiMH) and an Adafruit TPS61023 MiniBoost module (5.2V nominal).
+- Two replaceable AA cells (alkaline or NiMH), an SS14 series reverse-polarity diode and a discrete MCP1640BT-I/CHY synchronous boost converter (5.13V nominal).
 - TLC555CP CMOS timer as the pitch oscillator. Each key selects a precision resistor pair; the probe is wired to the timing capacitor node.
 - 3.5mm stereo headphone jack, mono duplicated to left/right.
 - MCP6004 audio stages, Coolaudio V3102D/V3207D BBD delay core and LM386N-1 headphone amplifier.
-- Five controls: DELAY, CHORUS, PHASER, DRIVE and MASTER.
+- Five controls: DELAY (250kΩ), CHORUS, PHASER, DRIVE and MASTER.
 - Through-hole parts wherever practical.
 
 ## Engineering files
@@ -31,12 +31,12 @@ A battery-powered, monophonic analogue stylus synthesizer inspired by the origin
 - [Keyboard daughterboard generator](tools/build_keyboard_pcb.py)
 - [Keyboard daughterboard KiCad project](hardware/keyboard_frontend.kicad_pro)
 - [Local exposed touch-pad and KEY_DISCH footprints](hardware/Synth.pretty/)
-- [Existing KiCad placement concept — obsolete, do not order](hardware/pocket_analog_synth.kicad_pcb)
+- [Generated main-board KiCad PCB](hardware/pocket_analog_synth.kicad_pcb)
 
 ## Status: NOT RELEASED FOR FABRICATION
 
-A native KiCad schematic draft now maps the main IC pins to named nets and draws all 40 resistors for the 20-note keyboard. It is a real starting point for netlist generation, but it is **not** the complete component-level effects schematic. The old PCB remains a superseded placement concept with no routed copper. The remaining passive audio circuits, PCB redesign/routing, ERC/DRC and Gerbers still need to be completed and checked in KiCad.
+The KiCad schematic now captures the component-level VCO, LFO, four-stage LDR phaser, V3102/V3207 delay path (including BBD bias and local bulk decoupling), drive/mix, LM386 output and discrete boost circuits. ERC reports zero errors or warnings. Both generated PCBs route and pass KiCad DRC with zero violations and zero unconnected pads; an automated check also confirms that main-board J10–J13 and keyboard-board J14–J17 mating pad coordinates match by pin number. The selected E-tec BE1 S161 / Harwin M20 connector pair is modeled against the Harwin-listed 16.54mm mated stacking height; cross-brand mating, 3D enclosure clearance and physical prototype testing remain release gates. The enclosure height target is now 42mm, including a 3mm nominal battery-holder standoff.
 
-The resistor table is ideal math. Actual note accuracy depends on the TLC555, timing capacitor, parasitics, resistor tolerances, stylus contact and temperature. Measure and tune the physical prototype. The BBD and headphone stages also require bench validation.
+The resistor table is ideal math. Actual note accuracy depends on the TLC555, timing capacitor, parasitics, resistor tolerances, stylus contact and temperature. Measure and tune the physical prototype. The BBD clock range, LDR modulation depth, audio noise, headphone output and battery runtime also require bench validation.
 
 **Do not order the current PCB.** This repository is an engineering prototype package, not a production release.

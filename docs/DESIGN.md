@@ -11,12 +11,12 @@
 
 ## Architecture correction
 
-The original CD40106/2.2RC keyboard calculations were only a concept and have been superseded. The new oscillator direction is a **TLC555CP CMOS timer** in astable mode. A 10nF C0G timing capacitor and 10.0k fixed R_A are used. The stylus lead connects to the joined TRIG/THRES timing node; each exposed key pad connects to DISCH through its own calculated R_B network. Touching a key inserts that resistance into the oscillator timing path.
+The original CD40106/2.2RC keyboard calculations were only a concept and have been superseded. The new oscillator direction is a **TLC555CP CMOS timer** in astable mode. A 10nF C0G timing capacitor and 10.0k fixed R_A1 are used. The stylus lead connects to the joined TRIG/THRES timing node; each exposed key pad connects to DISCH through its own calculated R_B network. Touching a key inserts that resistance into the oscillator timing path.
 
 The hardware/keyboard_values.csv file gives two-resistor E96 series/parallel combinations for each note. The ideal 555 model is:
 
 \[
-f \approx \frac{1.44}{(R_A+2R_B)C}
+f \approx \frac{1.44}{(R_A1+2R_B)C}
 \]
 
 The nominal resistor combinations are within 0.2 cents of equal-tempered targets in this simplified equation. That is a mathematical selection result, **not** a measured tuning guarantee. Use 0.1% metal-film resistors and a stable C0G timing capacitor; tune the assembled circuit using a frequency counter/audio analyser. The TLC555 threshold ratio, timing-capacitor tolerance, parasitics, stylus contact and temperature all affect the actual result.

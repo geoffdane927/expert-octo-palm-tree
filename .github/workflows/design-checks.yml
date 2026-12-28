@@ -87,15 +87,29 @@ jobs:
         working-directory: hardware
         run: |
           kicad-cli version
-          kicad-cli sch export netlist --format kicadxml --output /tmp/pocket_synth.net pocket_analog_synth.kicad_sch
+          set -o pipefail
+          kicad-cli sch export netlist --format kicadxml --output /tmp/pocket_synth.net pocket_analog_synth.kicad_sch 2>&1 | tee /tmp/pocket_synth_netlist.log
+          if grep -q 'annotation errors' /tmp/pocket_synth_netlist.log; then echo 'Schematic annotation warning must be fixed'; exit 1; fi
           test -s /tmp/pocket_synth.net
           grep -q 'KEY_TIMING' /tmp/pocket_synth.net
           grep -q 'KEY_DISCH' /tmp/pocket_synth.net
           grep -q 'BBD_CP1' /tmp/pocket_synth.net
           grep -q 'AMP_OUT' /tmp/pocket_synth.net
           python ../tools/verify_schematic_netlist.py /tmp/pocket_synth.net
+          python ../tools/verify_bom_coverage.py /tmp/pocket_synth.net ../hardware/BOM.csv
           kicad-cli sch export pdf --output /tmp/pocket_synth.pdf pocket_analog_synth.kicad_sch
           kicad-cli sch erc --output /tmp/pocket_synth_erc.rpt pocket_analog_synth.kicad_sch
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          report = Path("/tmp/pocket_synth_erc.rpt").read_text(encoding="utf-8")
+          match = re.search(r"\*\* ERC messages:\s*\d+\s+Errors\s+(\d+)\s+Warnings\s+(\d+)", report)
+          if not match:
+              raise SystemExit("Could not parse KiCad ERC summary")
+          errors, warnings = map(int, match.groups())
+          if errors or warnings:
+              raise SystemExit(f"KiCad ERC must be clean; found {errors} errors and {warnings} warnings")
+          PY
 
       - name: Upload schematic review files
         if: always()
@@ -136,7 +150,10 @@ jobs:
         run: |
           /usr/bin/python3 -c 'import pcbnew; print(pcbnew.GetBuildVersion())'
           /usr/bin/python3 tools/build_keyboard_pcb.py /tmp/pocket_synth.net
+          test -s hardware/Synth.3dshapes/PinSocket_1x04_P2.54mm_Elevated_16.13mm.wrl
+          test -s hardware/Synth.3dshapes/PinSocket_1x02_P2.54mm_Elevated_16.13mm.wrl
           test -s /tmp/keyboard_frontend.dsn
+          /usr/bin/python3 tools/verify_board_stack.py
           "$FREEROUTING_BIN" -de "/tmp/keyboard_frontend.dsn+hardware/pocket_analog_synth.kicad_pro+hardware/keyboard_frontend.kicad_pcb" -do /tmp/keyboard_frontend.ses --router.autorouter.max_passes=30 --router.max_threads=4
           test -s /tmp/keyboard_frontend.ses
           /usr/bin/python3 tools/import_freerouting.py hardware/keyboard_frontend.kicad_pcb /tmp/keyboard_frontend.ses
@@ -186,7 +203,7 @@ jobs:
           assert len(rows) == 20
           assert rows[0]['note'] == 'A3' and rows[-1]['note'] == 'E5'
           worst = max(abs(float(r['model_error_cents'])) for r in rows)
-          assert worst < 0.2, worst
+          assert worst < 0.7, worst
           print(f'20-note keyboard math verified; worst nominal error {worst:.4f} cents')
           PY
 
