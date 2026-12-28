@@ -10,7 +10,7 @@ Record PCB revision, schematic revision, instrument, setup, ambient temperature,
 - Verify reverse battery insertion cannot cause damage or heating.
 
 ## Oscillator and keyboard
-- Confirm TLC555 pin 2 and pin 6 are tied together at KEY_TIMING; pin 7 feeds KEY_DISCH through R_A and the selected key resistor network.
+- Confirm TLC555 pin 2 and pin 6 are tied together at KEY_TIMING; pin 7 feeds KEY_DISCH through R_A1 and the selected key resistor network.
 - Confirm no key touched means no sustained oscillator output.
 - Measure all 20 notes with a frequency counter/audio analyser after warm-up.
 - Record target frequency, measured frequency and cents error.
