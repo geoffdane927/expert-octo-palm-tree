@@ -1,5 +1,6 @@
 Ref,Qty,Value / Part,Package,Notes
-BT1,1,2xAA series holder with 2-pin JST-PH pigtail,Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,External holder behind the PCB; use two AA alkaline or NiMH cells in series
+BT1,1,JST-PH 2-pin PCB battery connector,Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,Board-mounted male header; pin 1 BAT_IN and pin 2 AGND; mates with external 2xAA holder pigtail
+BAT-HOLDER,1,Adafruit 2xAA Open Battery Holder with JST-PH Connector (PID 4194),58.2x32x13.6mm,External series holder for two AA cells; 6in genuine JST-PH 2-pin pigtail; mount below main PCB with insulation and clearance from THT solder joints
 SW1,1,SPST mini slide switch,Button_Switch_THT:SW_DIP_SPSTx01_Slide_6.7x4.1mm_W7.62mm_P2.54mm_LowProfile,PCB-mounted top-actuated power switch; cut a small enclosure slot for the actuator
 U7,1,Microchip MCP1640BT-I/CHY PWM-only synchronous boost regulator,Package_TO_SOT_SMD:SOT-23-6,0.65V-start 2xAA to 5.13V synchronous boost; Microchip DS20002234D
 U1,1,Texas Instruments TLC555CP,PDIP-8,CMOS low-power 555 pitch oscillator
