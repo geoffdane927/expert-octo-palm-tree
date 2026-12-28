@@ -63,7 +63,7 @@ def load_footprint(footprint_id: str):
 
 
 def is_keyboard_component(ref: str) -> bool:
-    return ref in ("J4", "J5") or ref.startswith("TP") or ref.startswith("RKEY")
+    return ref in ("J4", "J5", "J14", "J15", "J16", "J17") or ref.startswith("TP") or ref.startswith("RKEY")
 
 
 def passive_group(ref: str) -> tuple[float, float]:
@@ -248,30 +248,22 @@ def main():
     for ref, (x, y, rotation) in fixed.items():
         add_fp(ref, x, y, rotation)
 
-    # Four mating board-to-board connectors replace screw/standoff hardware.
-    # J10 carries analog power, ground, audio and the keyboard discharge bus.
-    # J11-J13 are deliberately unconnected 2-pin mechanical supports.
-    socket4 = "Synth:PinSocket_1x04_P2.54mm_Elevated_16.13mm"
-    socket2 = "Synth:PinSocket_1x02_P2.54mm_Elevated_16.13mm"
-    interboard_nets = {
-        "1": "+5V_A", "2": "AGND", "3": "AMP_OUT", "4": "KEY_DISCH",
-    }
-    for ref, fp_id, x, y, header_rotation in (
-        ("J10", socket4, 12.0, 8.0, 90),
-        ("J11", socket2, 144.5, 8.0, 0),
-        ("J12", socket2, 12.0, 86.5, 90),
-        ("J13", socket2, 144.5, 84.0, 0),
+    # Main-board female connectors are sourced from the schematic netlist.
+    # The matching keyboard-side male headers are J14-J17.
+    for ref, x, y, header_rotation in (
+        ("J10", 12.0, 8.0, 90),
+        ("J11", 144.5, 8.0, 0),
+        ("J12", 12.0, 86.5, 90),
+        ("J13", 144.5, 84.0, 0),
     ):
+        fp_id = components[ref]["footprint"]
         fp = load_footprint(fp_id)
         fp.SetReference(ref)
-        fp.SetValue("BOARD LINK SOCKET" if ref == "J10" else "MECHANICAL SOCKET")
+        fp.SetValue(components[ref]["value"])
         fp.Reference().SetLayer(pcbnew.F_Fab)
         fp.Value().SetLayer(pcbnew.F_Fab)
-
         # The keyboard header is mounted on the underside and mirrored.
-        # Rotate the top-side socket 180 degrees relative to that header so
-        # numbered pads occupy the same XY coordinates after the stack is
-        # assembled. x/y are the actual pad-1 coordinates, not body centers.
+        # Rotate the main-board socket so numbered pads mate after assembly.
         socket_rotation = (-header_rotation) % 360
         fp.SetOrientationDegrees(socket_rotation)
         fp.SetPosition(vec(x, y))
@@ -287,8 +279,9 @@ def main():
                 raise RuntimeError(f"Footprint overlap: {ref} with {other_ref} at {(x, y)}")
         occupied.append((ref, box))
         board.Add(fp)
+        footprints[ref] = fp
         for pad in fp.Pads():
-            net_name = interboard_nets.get(pad.GetNumber()) if ref == "J10" else None
+            net_name = pin_nets.get((ref, pad.GetNumber()))
             if net_name:
                 pad.SetNetCode(add_net(net_name).GetNetCode())
 
@@ -300,7 +293,7 @@ def main():
         for y in [7.62 + 2.54 * i for i in range(31)]
         for x in [7.62 + 2.54 * j for j in range(55)]
     ]
-    remaining = [r for r in components if r not in footprints]
+    remaining = [r for r in components if r not in footprints and r not in {"J10", "J11", "J12", "J13"}]
     remaining.sort(key=lambda r: (
         0 if components[r]["footprint"].startswith("Capacitor_THT:CP_Radial") else 1,
         r,

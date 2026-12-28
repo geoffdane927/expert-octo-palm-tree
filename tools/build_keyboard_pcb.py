@@ -71,6 +71,8 @@ def main():
     netlist_path = Path(sys.argv[1])
     root = ET.parse(netlist_path).getroot()
 
+    components = {comp.attrib["ref"]: {"value": (comp.findtext("value") or "").strip(), "footprint": (comp.findtext("footprint") or "").strip()} for comp in root.findall("./components/comp")}
+
     pin_nets = {}
     for net in root.findall("./nets/net"):
         name = net.attrib["name"]
@@ -130,31 +132,26 @@ def main():
             resistor.Flip(resistor.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
             assign_pad_nets(board, resistor, ref, pin_nets, nets)
 
-    # Matching male headers. Flip them to the underside to mate with the
-    # female sockets on the main board while leaving the touch surface clear.
-    interboard_nets = {
-        "1": "+5V_A", "2": "AGND", "3": "AMP_OUT", "4": "KEY_DISCH",
-    }
-    for ref, fp_name, x, y, rotation in (
-        ("J10", "PinHeader_1x04_P2.54mm_Vertical", 12.0, 8.0, 90),
-        ("J11", "PinHeader_1x02_P2.54mm_Vertical", 144.5, 8.0, 0),
-        ("J12", "PinHeader_1x02_P2.54mm_Vertical", 12.0, 86.5, 90),
-        ("J13", "PinHeader_1x02_P2.54mm_Vertical", 144.5, 84.0, 0),
+    # Keyboard-side male headers are explicit schematic components J14-J17.
+    # Their pin nets and footprints come from the same netlist as the main PCB.
+    for ref, x, y, rotation in (
+        ("J14", 12.0, 8.0, 90),
+        ("J15", 144.5, 8.0, 0),
+        ("J16", 12.0, 86.5, 90),
+        ("J17", 144.5, 84.0, 0),
     ):
-        header = load_fp(HEADER_LIB, fp_name)
-        header.SetFPIDAsString(f"Connector_PinHeader_2.54mm:{fp_name}")
+        data = components[ref]
+        lib_name, fp_name = data["footprint"].split(":", 1)
+        header_lib = FP_ROOT / f"{lib_name}.pretty"
+        header = load_fp(header_lib, fp_name)
+        header.SetFPIDAsString(data["footprint"])
         header.SetReference(ref)
-        header.SetValue("BOARD LINK HEADER" if ref == "J10" else "MECHANICAL HEADER")
+        header.SetValue(data["value"])
         header.SetPosition(vec(x, y))
         header.SetOrientationDegrees(rotation)
-        # Add the footprint to the board before flipping it. pcbnew's Flip()
-        # can segfault on a detached footprint in KiCad 9's SWIG bindings.
         board.Add(header)
         header.Flip(header.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
-        for pad in header.Pads():
-            net_name = interboard_nets.get(pad.GetNumber()) if ref == "J10" else None
-            if net_name:
-                pad.SetNetCode(net_for(board, nets, net_name).GetNetCode())
+        assign_pad_nets(board, header, ref, pin_nets, nets)
 
     pcbnew.SaveBoard(str(OUT), board)
     if not hasattr(pcbnew, "ExportSpecctraDSN"):
@@ -167,7 +164,7 @@ def main():
     print(f"Exported {DSN_OUT}")
     print(f"Footprints: {len(list(board.GetFootprints()))}; nets: {len(nets)}")
     print("20 exposed stylus pads, 40 precision resistors and four rear-side corner pin headers.")
-    print("J10 carries +5V_A, AGND, AMP_OUT and KEY_DISCH; J11-J13 are mechanical.")
+    print("J14 carries +5V_A, AGND, AMP_OUT and KEY_DISCH; J15-J17 are mechanical.")
 
 
 if __name__ == "__main__":
