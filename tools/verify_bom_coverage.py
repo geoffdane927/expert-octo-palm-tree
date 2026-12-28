@@ -15,6 +15,7 @@ SPECIAL_RANGES = {
     ],
     "LDR_BBD1-LDR_PH4": ["LDR_BBD1", *(f"LDR_PH{i}" for i in range(1, 5))],
     "C_AP11-C_AP41": [f"C_AP{i}1" for i in range(1, 5)],
+    "R_HP_TIP1-R_HP_RING1": ["R_HP_TIP1", "R_HP_RING1"],
 }
 
 
