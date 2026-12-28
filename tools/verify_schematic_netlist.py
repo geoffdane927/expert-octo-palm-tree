@@ -245,7 +245,7 @@ def main() -> None:
             raise AssertionError(f"Missing touch pad {tp}")
         expect(tp, 1, f"KEY_PAD_{i}")
         row = keyboard_rows[i - 1]
-        ref_a, ref_b = f"RKEY{i:02d}A", f"RKEY{i:02d}B"
+        ref_a, ref_b = f"RKEY{i:02d}A1", f"RKEY{i:02d}B1"
         for ref, column in ((ref_a, "r1_ohms"), (ref_b, "r2_ohms")):
             if ref not in values:
                 raise AssertionError(f"Missing keyboard resistor {ref}")

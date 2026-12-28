@@ -116,7 +116,7 @@ def main():
         assign_pad_nets(board, tp, tp_ref, pin_nets, nets)
 
         for suffix, cy in (("A", r1_y), ("B", r2_y)):
-            ref = f"RKEY{i:02d}{suffix}"
+            ref = f"RKEY{i:02d}{suffix}1"
             resistor = load_fp(RES_LIB, RES_FP)
             resistor.SetFPIDAsString(f"Resistor_SMD:{RES_FP}")
             resistor.SetReference(ref)
