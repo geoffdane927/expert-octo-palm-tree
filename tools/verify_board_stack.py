@@ -81,7 +81,7 @@ def main() -> None:
             raise AssertionError(f"{ref} is too far from the BBD ICs ({nearest:.1f}mm)")
 
     stack_gap_mm = 16.54
-    tallest_main_component_mm = 11.20
+    tallest_main_component_mm = 11.50
     tallest_keyboard_underside_component_mm = 0.55
     vertical_clearance_mm = (
         stack_gap_mm - tallest_main_component_mm - tallest_keyboard_underside_component_mm
