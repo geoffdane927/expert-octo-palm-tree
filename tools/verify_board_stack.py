@@ -87,7 +87,7 @@ def main() -> None:
             f"Insufficient board-stack clearance ({vertical_clearance_mm:.2f}mm)"
         )
 
-    # Check the raw 35mm enclosure height budget with the specified 2xAA holder.
+    # Check the raw 40mm enclosure height budget with the specified 2xAA holder.
     main_pcb_mm = 1.60
     keyboard_pcb_mm = 1.60
     battery_holder_mm = 13.60
@@ -98,7 +98,7 @@ def main() -> None:
     remaining_case_budget_mm = case_height_mm - occupied_height_mm
     if remaining_case_budget_mm < 4.00:
         raise AssertionError(
-            f"Insufficient 35mm case budget ({remaining_case_budget_mm:.2f}mm "
+            f"Insufficient 40mm case budget ({remaining_case_budget_mm:.2f}mm "
             "remains for holder insulation/standoffs and enclosure walls)"
         )
 
@@ -112,7 +112,7 @@ def main() -> None:
         if not list(main_fps[ref].Models()):
             raise AssertionError(f"{ref} female socket has no 3D model")
         if not any(abs(model.m_Scale.z - (16.13 / 8.5)) < 0.002 for model in main_fps[ref].Models()):
-            raise AssertionError(f"{ref} socket 3D model is not scaled for the 16.13mm elevated part")
+            raise AssertionError(f"{ref} socket 3D model is not scaled for the 16.13mm S161 elevated part")
         main_pads = {p.GetNumber(): p for p in main_fps[ref].Pads()}
         keyboard_pads = {p.GetNumber(): p for p in keyboard_fps[ref].Pads()}
         for number in numbers:
