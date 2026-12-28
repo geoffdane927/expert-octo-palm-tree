@@ -1,6 +1,6 @@
 # Electrical connection reference — current KiCad schematic
 
-The native schematic is `hardware/pocket_analog_synth.kicad_sch`. The exported design contains 166 schematic components and 96 named nets. KiCad ERC currently reports zero errors and zero warnings. The pin mappings below reflect the exported netlist.
+The native schematic is `hardware/pocket_analog_synth.kicad_sch`. The exported design contains 172 schematic components and 96 named nets. KiCad ERC currently reports zero errors and zero warnings. The pin mappings below reflect the exported netlist.
 
 ## U1 — TLC555CP pitch oscillator
 
@@ -17,7 +17,7 @@ The native schematic is `hardware/pocket_analog_synth.kicad_sch`. The exported d
 
 C_TIMING1 = 10nF from KEY_TIMING to AGND; C_CTRL1 = 10nF from CTRL_CAP to AGND. R_A1 = 7.5kΩ from +5V_A to RA_TRIM. P6 is a 5kΩ trimmer: pin 1 = RA_TRIM and pins 2/3 = KEY_DISCH. Its midpoint gives about 10kΩ total R_A1. J2 pin 1 is KEY_TIMING and pin 2 is AGND. Each touch pad TP01–TP20 has its own KEY_PAD_n net and reaches KEY_DISCH through its individual two-resistor series/parallel network. All 40 RKEY resistors use 0805 0.1% thin-film SMD footprints on the keyboard PCB underside.
 
-J4/J5 remain schematic-only legacy KEY_DISCH markers and are excluded from both generated PCBs. The physical inter-board connection is J10 pin 4.
+The inter-board interface is fully represented in the schematic: main-board socket J10 pin 4 and keyboard-board header J14 pin 4 both carry KEY_DISCH. The +5V_A, AGND and AMP_OUT pins are likewise paired on J10/J14.
 
 ## U2 — MCP6004 VREF / drive / mix
 
@@ -98,9 +98,9 @@ U8 generates the low-frequency modulation waveform. R_LFO_A1=10kΩ, R_LFO_B1=47k
 
 ## Physical board link
 
-- J10 is a 1×4 link: pin 1 +5V_A, pin 2 AGND, pin 3 AMP_OUT, pin 4 KEY_DISCH.
-- J11, J12 and J13 are unconnected 1×2 mechanical supports.
-- Female sockets are on the main PCB; male headers are on the keyboard PCB underside.
-- The selected E-tec S131 female sockets (11.05mm body) and Harwin M20 male headers (2.54mm housing) give a nominal 16.13mm board gap. CI compares every mating pad coordinate by connector reference and pin number.
+- Main-board female sockets: J10 (1×4 active), J11/J12/J13 (1×2 mechanical supports).
+- Keyboard-board underside male headers: J14 (1×4 active), J15/J16/J17 (1×2 mechanical supports).
+- J10 and J14 share pin nets 1=+5V_A, 2=AGND, 3=AMP_OUT, 4=KEY_DISCH. The six mechanical-support connectors have explicit no-connect markers.
+- The selected E-tec BE1 S161 sockets have DIM A=16.13mm and DIM B=2.30mm; Harwin M20 male headers list a 16.54mm mated stacking height. CI compares all mating pad coordinates by paired reference and pin number. Cross-brand fit still requires sample testing.
 
-The KiCad-generated main and keyboard boards both pass DRC with zero violations and zero unconnected pads. This verifies PCB connectivity and geometry, not analog performance, connector stack height or enclosure fit.
+The KiCad-generated main and keyboard boards both pass DRC with zero violations and zero unconnected pads. The nominal assembly envelope is 42mm high including the 2×AA holder and a 3mm holder standoff. This verifies PCB connectivity and modeled geometry, not analog performance, cross-brand connector retention or physical enclosure fit.
