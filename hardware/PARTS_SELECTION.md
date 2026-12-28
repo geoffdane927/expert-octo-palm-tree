@@ -2,7 +2,7 @@
 
 | Function | Selected part | Package | Notes |
 |---|---|---|---|
-| Battery | 2×AA holder, series | External pigtail | Alkaline or NiMH pair; do not mix cells |
+| Battery | Adafruit 4194 2×AA open holder, series | External JST-PH pigtail; 58.2×32×13.6mm | Two AA cells; 6in cable. Board/holder raw stack is 30.39mm, leaving 4.61mm in the 35mm case for insulation, solder-tail clearance and walls; verify in 3D. |
 | Reverse polarity | SS14 Schottky diode | SMA | 1A series protection between battery positive and SW1 |
 | Boost | Microchip MCP1640BT-I/CHY | SOT-23-6 | Discrete synchronous boost; 4.7µH inductor, 10µF input, 2×22µF output, 324kΩ/100kΩ feedback divider; 5.13V nominal |
 | Pitch oscillator | TI TLC555CP | PDIP-8 | CMOS 555, key-selectable astable VCO |
