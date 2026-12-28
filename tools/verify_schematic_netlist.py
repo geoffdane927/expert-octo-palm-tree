@@ -91,9 +91,9 @@ def main() -> None:
     expect_value("C_BBD_BIAS1", "10uF/16V")
     expect_value("C_BBD_SUPPLY1", "22uF/10V X7R")
     if footprints.get("C_BBD_BIAS1") != "Capacitor_SMD:CP_Elec_4x5.4":
-        raise AssertionError("C_BBD_BIAS must use a low-profile SMD electrolytic footprint")
+        raise AssertionError("C_BBD_BIAS1 must use a low-profile SMD electrolytic footprint")
     if footprints.get("C_BBD_SUPPLY1") != "Capacitor_SMD:C_1206_3216Metric":
-        raise AssertionError("C_BBD_SUPPLY must use a 1206 SMD footprint")
+        raise AssertionError("C_BBD_SUPPLY1 must use a 1206 SMD footprint")
     expect("R_BBD_FB1", 1, "WET_MIX")
     expect("R_BBD_FB1", 2, "BBD_IN")
     expect("C_BBD_WET1", 1, "AGND")
