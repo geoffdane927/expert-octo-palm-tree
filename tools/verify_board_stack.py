@@ -87,6 +87,21 @@ def main() -> None:
             f"Insufficient board-stack clearance ({vertical_clearance_mm:.2f}mm)"
         )
 
+    # Check the raw 35mm enclosure height budget with the specified 2xAA holder.
+    main_pcb_mm = 1.60
+    keyboard_pcb_mm = 1.60
+    battery_holder_mm = 13.60
+    case_height_mm = 35.00
+    occupied_height_mm = (
+        stack_gap_mm + main_pcb_mm + keyboard_pcb_mm + battery_holder_mm
+    )
+    remaining_case_budget_mm = case_height_mm - occupied_height_mm
+    if remaining_case_budget_mm < 4.00:
+        raise AssertionError(
+            f"Insufficient 35mm case budget ({remaining_case_budget_mm:.2f}mm "
+            "remains for holder insulation/standoffs and enclosure walls)"
+        )
+
     for ref, numbers in CONNECTORS.items():
         if ref not in main_fps or ref not in keyboard_fps:
             raise AssertionError(f"{ref} is missing from one of the boards")
@@ -113,7 +128,7 @@ def main() -> None:
                     f"{pcbnew.ToMM(a.y):.3f}) keyboard=({pcbnew.ToMM(b.x):.3f},"
                     f"{pcbnew.ToMM(b.y):.3f})"
                 )
-    print(f"Board stack verified: J10-J13 mate pad-for-pad; J10 nets match; one filled B.Cu AGND plane; nominal gap 13.59mm; estimated component clearance {vertical_clearance_mm:.2f}mm.")
+    print(f"Board stack verified: J10-J13 mate pad-for-pad; J10 nets match; one filled B.Cu AGND plane; nominal gap 13.59mm; component clearance {vertical_clearance_mm:.2f}mm; 35mm enclosure budget {remaining_case_budget_mm:.2f}mm.")
 
 
 if __name__ == "__main__":
