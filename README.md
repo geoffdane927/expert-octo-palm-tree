@@ -35,7 +35,7 @@ A battery-powered, monophonic analogue stylus synthesizer inspired by the origin
 
 ## Status: NOT RELEASED FOR FABRICATION
 
-The KiCad schematic now captures the component-level VCO, LFO, four-stage LDR phaser, V3102/V3207 delay path (including BBD bias and local bulk decoupling), drive/mix, LM386 output and discrete boost circuits. ERC reports zero errors or warnings. Both generated PCBs route and pass KiCad DRC with zero violations and zero unconnected pads; an automated check also confirms that all J10–J13 mating pad coordinates match by pin number. The selected connector pair provides a nominal 16.13mm board gap; sample fit, 3D enclosure clearance and physical prototype testing remain release gates.
+The KiCad schematic now captures the component-level VCO, LFO, four-stage LDR phaser, V3102/V3207 delay path (including BBD bias and local bulk decoupling), drive/mix, LM386 output and discrete boost circuits. ERC reports zero errors or warnings. Both generated PCBs route and pass KiCad DRC with zero violations and zero unconnected pads; an automated check also confirms that all J10–J13 mating pad coordinates match by pin number. The selected connector pair provides a nominal 13.59mm board gap; sample fit, 3D enclosure clearance and physical prototype testing remain release gates.
 
 The resistor table is ideal math. Actual note accuracy depends on the TLC555, timing capacitor, parasitics, resistor tolerances, stylus contact and temperature. Measure and tune the physical prototype. The BBD clock range, LDR modulation depth, audio noise, headphone output and battery runtime also require bench validation.
 
