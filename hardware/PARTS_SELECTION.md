@@ -16,7 +16,7 @@
 | Drive clipper | 1N4148 ×2 | DO-35 | Antiparallel feedback clipping pair |
 | Phaser / clock modulation | GL5528 LDR ×5 and red LED | 5mm through-hole | Four LDRs in the all-pass stages and one in the BBD clock network; all optically driven by one LED |
 | Controls | P1 250k linear; P2 500k linear; P3/P4 100k linear; P5 100k audio; P6 5k 10-turn trim | Panel pots / PCB trim | Delay, LFO modulation depth, phaser mix, drive, master and VCO calibration |
-| Board link | E-tec BE1-004-S112-55 and BE1-002-S112-55 elevated female headers; Harwin M20-9990445 and M20-9990245 male headers | 2.54mm THT | 11.05mm female body + 2.54mm male housing gives 13.59mm board gap; 6.1mm mating pins; J10 electrical, J11–J13 mechanical supports. |
+| Board link | E-tec BE1-004-S131-55 and BE1-002-S131-55 elevated female headers; Harwin M20-9990445 and M20-9990245 male headers | 2.54mm THT | 13.59mm female body + 2.54mm male housing gives 16.13mm board gap; 6.1mm mating pins; J10 electrical, J11–J13 mechanical supports. |
 
 ## Keyboard oscillator
 
