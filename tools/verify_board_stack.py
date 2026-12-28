@@ -91,7 +91,7 @@ def main() -> None:
             f"Insufficient board-stack clearance ({vertical_clearance_mm:.2f}mm)"
         )
 
-    # Check the raw 40mm enclosure height budget with the specified 2xAA holder.
+    # Check the raw 42mm enclosure height budget with the specified 2xAA holder.
     main_pcb_mm = 1.60
     keyboard_pcb_mm = 1.60
     battery_holder_mm = 13.60

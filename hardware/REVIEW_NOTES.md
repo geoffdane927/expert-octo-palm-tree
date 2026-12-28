@@ -13,7 +13,7 @@
 ## Remaining release blockers
 
 1. **Connector stack:** verify samples of E-tec BE1-004-S161-55 / BE1-002-S161-55 sockets and Harwin M20-9990445 / M20-9990245 headers for insertion depth and retention. Harwin lists a 16.54mm mated stacking height for the M20 series; E-tec S161 accepts 0.64mm square pins. Cross-brand insertion depth and retention still require a physical sample check.
-2. **Battery packaging:** the Adafruit 4194 holder is 58.2×32×13.6mm. The 16.54mm board gap plus both 1.6mm PCBs and the holder totals 33.34mm before solder-tail clearance, insulation/standoffs, wiring and case walls. Verify the 42mm enclosure budget and keep the holder clear of exposed THT solder joints.
+2. **Battery packaging:** the Adafruit 4194 holder is 58.2×32×13.6mm. The 16.54mm board gap plus both 1.6mm PCBs and the 13.6mm holder totals 33.34mm; adding a 3mm holder standoff gives 36.34mm and leaves 5.66mm in the 42mm case for insulation and walls. Verify the holder clears exposed THT solder joints.
 3. **3D fit:** inspect the two-board assembly at the 16.54mm nominal gap with rear keyboard resistors, main-board components, battery holder, switch, five controls, stylus connector and headphone jack inside the 155×96×42mm enclosure.
 4. **Analog prototype:** measure every note and calibrate P6; check VCO drift, stylus contact effects, boost ripple/current, alkaline/NiMH battery runtime, LFO/LDR response, BBD clock limits and delay sweep.
 5. **Audio safety/quality:** measure output DC, clipping, oscillation, transients and output level into 32Ω and 64Ω dummy loads. Confirm no excessive headphone level.
