@@ -51,7 +51,7 @@ def main() -> None:
         if nearest > 15.0:
             raise AssertionError(f"{ref} is too far from the BBD ICs ({nearest:.1f}mm)")
 
-    stack_gap_mm = 13.59
+    stack_gap_mm = 16.13
     tallest_main_component_mm = 11.20
     tallest_keyboard_underside_component_mm = 0.55
     vertical_clearance_mm = (
@@ -71,7 +71,7 @@ def main() -> None:
             raise AssertionError(f"{ref} male header is not on the keyboard-board underside")
         if not list(main_fps[ref].Models()):
             raise AssertionError(f"{ref} female socket has no 3D model")
-        if not any(abs(model.m_Scale.z - (11.05 / 8.5)) < 0.002 for model in main_fps[ref].Models()):
+        if not any(abs(model.m_Scale.z - (13.59 / 8.5)) < 0.002 for model in main_fps[ref].Models()):
             raise AssertionError(f"{ref} socket 3D model is not scaled for the 11.05mm elevated part")
         main_pads = {p.GetNumber(): p for p in main_fps[ref].Pads()}
         keyboard_pads = {p.GetNumber(): p for p in keyboard_fps[ref].Pads()}
@@ -88,7 +88,7 @@ def main() -> None:
                     f"{pcbnew.ToMM(a.y):.3f}) keyboard=({pcbnew.ToMM(b.x):.3f},"
                     f"{pcbnew.ToMM(b.y):.3f})"
                 )
-    print(f"Board stack verified: J10-J13 mate pad-for-pad; nominal gap 13.59mm; estimated component clearance {vertical_clearance_mm:.2f}mm.")
+    print(f"Board stack verified: J10-J13 mate pad-for-pad; nominal gap 16.13mm; estimated component clearance {vertical_clearance_mm:.2f}mm.")
 
 
 if __name__ == "__main__":
