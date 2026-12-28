@@ -2,7 +2,7 @@
 
 | Function | Selected part | Package | Notes |
 |---|---|---|---|
-| Battery | Adafruit 4194 2×AA open holder, series | External JST-PH pigtail; 58.2×32×13.6mm | Two AA cells; 6in cable. Board/holder raw stack is 30.39mm, leaving 4.61mm in the 35mm case for insulation, solder-tail clearance and walls; verify in 3D. |
+| Battery | Adafruit 4194 2×AA open holder, series | External JST-PH pigtail; 58.2×32×13.6mm | Two AA cells; 6in cable. Board/holder raw stack is 33.34mm, leaving 6.66mm in the 40mm case for insulation, solder-tail clearance and walls; verify in 3D. |
 | Reverse polarity | SS14 Schottky diode | SMA | 1A series protection between battery positive and SW1 |
 | Boost | Microchip MCP1640BT-I/CHY | SOT-23-6 | Discrete synchronous boost; 4.7µH inductor, 10µF input, 2×22µF output, 324kΩ/100kΩ feedback divider; 5.13V nominal |
 | Pitch oscillator | TI TLC555CP | PDIP-8 | CMOS 555, key-selectable astable VCO |
@@ -16,7 +16,7 @@
 | Drive clipper | 1N4148 ×2 | DO-35 | Antiparallel feedback clipping pair |
 | Phaser / clock modulation | GL5528 LDR ×5 and red LED | 5mm through-hole | Four LDRs in the all-pass stages and one in the BBD clock network; all optically driven by one LED |
 | Controls | P1 250k linear; P2 500k linear; P3/P4 100k linear; P5 100k audio; P6 5k 10-turn trim | Panel pots / PCB trim | Delay, LFO modulation depth, phaser mix, drive, master and VCO calibration |
-| Board link | E-tec BE1-004-S111-55 and BE1-002-S111-55 elevated female headers; Harwin M20-9990445 and M20-9990245 male headers | 2.54mm THT | 11.05mm female body + 2.54mm male housing gives 13.59mm board gap; 6.1mm mating pins; J10 electrical, J11–J13 mechanical supports. |
+| Board link | E-tec BE1-004-S161-55 and BE1-002-S161-55 elevated female headers; Harwin M20-9990445 and M20-9990245 male headers | 2.54mm THT | E-tec S161 + Harwin M20-999 series has a manufacturer-listed 16.54mm mated stacking height; 6.1mm mating pins; J10 electrical, J11–J13 mechanical supports. |
 
 ## Keyboard oscillator
 
