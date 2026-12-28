@@ -134,8 +134,8 @@ def main() -> None:
     expect("D1", 1, "LED_A")
     expect("D1", 2, "LED_K")
     for stage in range(1, 5):
-        for ref in (f"LDR_PH{stage}", f"R_AP{stage}_IN", f"R_AP{stage}_FB",
-                    f"R_AP{stage}_RC", f"C_AP{stage}"):
+        for ref in (f"LDR_PH{stage}", f"R_AP{stage}_IN1", f"R_AP{stage}_FB1",
+                    f"R_AP{stage}_RC1", f"C_AP{stage}1"):
             if ref not in values:
                 raise AssertionError(f"Missing phaser component {ref}")
 
