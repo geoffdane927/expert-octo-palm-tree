@@ -18,7 +18,7 @@ def main() -> None:
     values: dict[str, str] = {}
     footprints: dict[str, str] = {}
     component_refs = [comp.attrib["ref"] for comp in root.findall("./components/comp")]
-    invalid_refs = [ref for ref in component_refs if not re.search(r"\\d$", ref)]
+    invalid_refs = [ref for ref in component_refs if not re.search(r"\d$", ref)]
     if invalid_refs:
         raise AssertionError(f"Component references must end in a digit: {invalid_refs}")
     if len(component_refs) != len(set(component_refs)):
