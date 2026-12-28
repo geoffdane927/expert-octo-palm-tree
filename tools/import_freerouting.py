@@ -28,8 +28,34 @@ def main():
     if result is False:
         raise RuntimeError(f"KiCad failed to import FreeRouting session: {ses_path}")
 
+    # Add a continuous bottom-layer analog-ground pour after routing. Filling
+    # after FreeRouting prevents the autorouter from treating the pour as an
+    # obstacle; KiCad then clears it around other nets and connects AGND pads.
+    agnd_code = board.GetNetcodeFromNetname("AGND")
+    if agnd_code <= 0:
+        raise RuntimeError("AGND net is missing; cannot create the ground plane")
+    zone = pcbnew.ZONE(board)
+    zone.SetLayer(pcbnew.B_Cu)
+    zone.SetNetCode(agnd_code)
+    zone.SetLocalClearance(pcbnew.FromMM(0.30))
+    zone.SetThermalReliefGap(pcbnew.FromMM(0.30))
+    zone.SetThermalReliefSpokeWidth(pcbnew.FromMM(0.30))
+    zone.SetMinThickness(pcbnew.FromMM(0.25))
+    points = pcbnew.VECTOR_VECTOR2I([
+        pcbnew.VECTOR2I(pcbnew.FromMM(1.0), pcbnew.FromMM(1.0)),
+        pcbnew.VECTOR2I(pcbnew.FromMM(150.0), pcbnew.FromMM(1.0)),
+        pcbnew.VECTOR2I(pcbnew.FromMM(150.0), pcbnew.FromMM(91.0)),
+        pcbnew.VECTOR2I(pcbnew.FromMM(1.0), pcbnew.FromMM(91.0)),
+    ])
+    zone.AddPolygon(points)
+    board.Add(zone)
+    filler = pcbnew.ZONE_FILLER(board)
+    if not filler.Fill(board.Zones()) or not zone.IsFilled():
+        raise RuntimeError("Failed to fill the main-board AGND copper zone")
+
     pcbnew.SaveBoard(str(board_path), board)
     print(f"Imported {ses_path} into {board_path}")
+    print("Filled a 0.30mm-clearance AGND ground plane on B.Cu.")
 
 
 if __name__ == "__main__":
