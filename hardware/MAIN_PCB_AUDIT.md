@@ -9,9 +9,9 @@ The current CI-generated `hardware/pocket_analog_synth.kicad_pcb` is a new netli
 | Board size | 151 × 92 mm |
 | Copper layers | 2 |
 | Footprints | 108 |
-| Routed track segments | 783 |
-| Vias | 40 |
-| Copper zones | 0 |
+| Routed track segments | 837 |
+| Vias | 34 |
+| Copper zones | 1 (B.Cu AGND plane) |
 | KiCad DRC violations | 0 |
 | Unconnected pads | 0 |
 | Footprint errors | 0 |
@@ -20,4 +20,4 @@ The board contains the current TLC555 VCO and LFO, MCP6004 stages, V3102/V3207 B
 
 ## Interpretation
 
-This is a routed, DRC-clean prototype layout. It is not yet production-approved: the board has no copper ground zone, the selected 16.13mm board-stack E-tec elevated sockets and 2.54mm Harwin male headers still need sample/3D clearance verification, and no 3D enclosure clearance or physical analog test has been completed. A zero-violation DRC report does not certify analog noise, audio quality, battery runtime or mechanical fit.
+This is a routed, DRC-clean prototype layout. It is not yet production-approved: the board now has a filled bottom-layer AGND plane, the selected 16.13mm board-stack E-tec elevated sockets and 2.54mm Harwin male headers still need sample/3D clearance verification, and no 3D enclosure clearance or physical analog test has been completed. A zero-violation DRC report does not certify analog noise, audio quality, battery runtime or mechanical fit.

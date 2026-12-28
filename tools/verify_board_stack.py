@@ -35,6 +35,31 @@ def main() -> None:
         if len(pads) != 2 or any(pad.GetAttribute() != pcbnew.PAD_ATTRIB_SMD for pad in pads):
             raise AssertionError(f"{fp.GetReference()} is not a two-pad SMD resistor")
 
+    agnd_zones = [
+        zone for zone in main_board.Zones()
+        if zone.GetLayer() == pcbnew.B_Cu and zone.GetNetname() == "AGND"
+    ]
+    if len(agnd_zones) != 1 or not agnd_zones[0].IsFilled():
+        raise AssertionError("Main board must have one filled AGND zone on B.Cu")
+
+    expected_link_nets = {
+        "1": "+5V_A",
+        "2": "AGND",
+        "3": "AMP_OUT",
+        "4": "KEY_DISCH",
+    }
+    for board_name, board_fps in (("main", main_fps), ("keyboard", keyboard_fps)):
+        for number, net_name in expected_link_nets.items():
+            pad = next(
+                (pad for pad in board_fps["J10"].Pads() if pad.GetNumber() == number),
+                None,
+            )
+            if pad is None or pad.GetNetname() != net_name:
+                actual = None if pad is None else pad.GetNetname()
+                raise AssertionError(
+                    f"{board_name} J10.{number}: expected {net_name}, got {actual}"
+                )
+
     if "D2" not in main_fps:
         raise AssertionError("D2 reverse-polarity diode is missing from the main board")
     if round(main_fps["D2"].GetOrientationDegrees()) % 360 != 180:
@@ -88,7 +113,7 @@ def main() -> None:
                     f"{pcbnew.ToMM(a.y):.3f}) keyboard=({pcbnew.ToMM(b.x):.3f},"
                     f"{pcbnew.ToMM(b.y):.3f})"
                 )
-    print(f"Board stack verified: J10-J13 mate pad-for-pad; nominal gap 16.13mm; estimated component clearance {vertical_clearance_mm:.2f}mm.")
+    print(f"Board stack verified: J10-J13 mate pad-for-pad; J10 nets match; one filled B.Cu AGND plane; nominal gap 16.13mm; estimated component clearance {vertical_clearance_mm:.2f}mm.")
 
 
 if __name__ == "__main__":
