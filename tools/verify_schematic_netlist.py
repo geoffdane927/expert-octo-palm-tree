@@ -43,6 +43,19 @@ def main() -> None:
         if actual != value:
             raise AssertionError(f"{ref}: expected value {value!r}, got {actual!r}")
 
+    # Explicit board-to-board connector pair: main sockets J10-J13,
+    # keyboard-side male headers J14-J17.
+    for ref in ("J10", "J11", "J12", "J13", "J14", "J15", "J16", "J17"):
+        if ref not in values:
+            raise AssertionError(f"Missing board-link connector {ref}")
+    for ref in ("J10", "J14"):
+        for pin, net in {1: "+5V_A", 2: "AGND", 3: "AMP_OUT", 4: "KEY_DISCH"}.items():
+            expect(ref, pin, net)
+    if footprints.get("J10") != "Synth:PinSocket_1x04_P2.54mm_Elevated_16.13mm":
+        raise AssertionError("J10 must be the main-board S161 1x4 female socket")
+    if footprints.get("J14") != "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical":
+        raise AssertionError("J14 must be the keyboard-side 1x4 male header")
+
     # VCO, 20-note key-discharge network and physical calibration trim.
     for pin, net in {
         1: "AGND", 2: "KEY_TIMING", 3: "VCO_SQUARE", 4: "+5V_A",
