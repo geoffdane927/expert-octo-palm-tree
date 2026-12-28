@@ -22,7 +22,7 @@
 
 U1 is a TLC555CP. Pins 2 and 6 are tied to KEY_TIMING; pin 7 is KEY_DISCH; C_TIMING is 10nF from KEY_TIMING to AGND. R_A is 7.5kΩ in series with P6, a 5kΩ calibration trimmer. P6 midpoint gives approximately 10kΩ total. The stylus is wired to KEY_TIMING. Each of the 20 copper pads connects to KEY_DISCH through its own two-resistor E96 network in `hardware/keyboard_values.csv`.
 
-The resistor table uses the ideal TLC555 astable equation with a nominal 10kΩ R_A and 10nF timing capacitor. It gives less than 0.2 cents of mathematical note error, but this does not include timer threshold variation, capacitor tolerance, stylus capacitance, contact resistance or temperature. Calibrate the assembled instrument.
+The resistor table uses the ideal TLC555 astable equation with a nominal 10kΩ R_A and 10nF timing capacitor. The corrected E96 resistor combinations have a nominal mathematical error below 0.7 cents, but this does not include timer threshold variation, capacitor tolerance, stylus capacitance, contact resistance or temperature. Calibrate the assembled instrument.
 
 ## Boost converter
 
