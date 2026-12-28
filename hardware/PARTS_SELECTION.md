@@ -26,7 +26,7 @@ The resistor table uses the ideal TLC555 astable equation with a nominal 10kΩ R
 
 ## Boost converter
 
-The current schematic uses the MCP1640B-I/CHY directly, not an Adafruit module. SOT-23-6 pins are SW, VFB, GND, EN, VOUT and VIN on pins 1–6 respectively. The feedback divider sets about 5.13V. Keep the inductor and input/output capacitor loops short, and measure input current, battery sag, ripple and runtime with alkaline and NiMH cells.
+The current schematic uses the MCP1640B-I/CHY directly, not an Adafruit module. SOT-23-6 pins are SW, GND, EN, FB, VOUT and VIN on pins 1–6 respectively. The feedback divider sets about 5.13V. Keep the inductor and input/output capacitor loops short, and measure input current, battery sag, ripple and runtime with alkaline and NiMH cells.
 
 ## Validation still required
 
