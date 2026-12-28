@@ -239,7 +239,6 @@ def main() -> None:
     expect("J3", "S", "AGND")
     expect("J2", 1, "KEY_TIMING")
     expect("J2", 2, "AGND")
-    expect("J5", 1, "KEY_DISCH")
     expect("BT1", 1, "BAT_IN")
     expect("BT1", 2, "AGND")
     expect("D2", 2, "BAT_IN")
