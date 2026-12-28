@@ -68,7 +68,7 @@ Pin 1 NC, pin 2 AGND, pin 3 MASTER_IN, pin 4 AGND, pin 5 AMP_OUT, pin 6 +5V_A, p
 - D2 SS14 pin 2 (anode) = BAT_IN; pin 1 (cathode) = BAT_RAW.
 - SW1 pin 1 = BAT_RAW; pin 2 = BAT_SW.
 
-## U7 — MCP1640B-I/CHY boost converter
+## U7 — MCP1640BT-I/CHY boost converter
 
 | Pin | Function | Net |
 |---:|---|---|

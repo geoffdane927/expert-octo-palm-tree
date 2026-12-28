@@ -7,7 +7,7 @@ This document describes the circuit presently captured in `hardware/pocket_analo
 - BT1: two AA cells in series (alkaline or NiMH). Do not mix cell chemistries, brands, ages or charge states.
 - D2 is an SS14 Schottky diode in series with BT1 positive: BT1 pin 1 BAT_IN -> D2 pin 2 anode; D2 pin 1 cathode -> BAT_RAW -> SW1 pin 1. This blocks reverse-polarity battery insertion.
 - SW1 disconnects protected battery positive; SW1 pin 2 BAT_SW feeds both MCP1640 VIN and EN.
-- U7: MCP1640B-I/CHY, SOT-23-6. Pin 1 SW = BOOST_SW; pin 2 GND = AGND; pin 3 EN = BAT_SW; pin 4 FB = BOOST_FB; pin 5 VOUT = +5V_RAW; pin 6 VIN = BAT_SW.
+- U7: MCP1640BT-I/CHY, SOT-23-6. Pin 1 SW = BOOST_SW; pin 2 GND = AGND; pin 3 EN = BAT_SW; pin 4 FB = BOOST_FB; pin 5 VOUT = +5V_RAW; pin 6 VIN = BAT_SW.
 - L1 = 4.7µH from BAT_SW to BOOST_SW. C_BOOST_IN = 10µF from BAT_SW to AGND. C_BOOST_OUT1 and C_BOOST_OUT2 = 22µF each from +5V_RAW to AGND.
 - R_BOOST_TOP = 324kΩ from +5V_RAW to BOOST_FB; R_BOOST_BOTTOM = 100kΩ from BOOST_FB to AGND. With the MCP1640's 1.21V feedback reference this sets approximately 5.13V.
 - R_EN_PULLDOWN = 100kΩ from BAT_SW to AGND. FB1 isolates +5V_RAW from +5V_A; C_BOOST=10µF and C_ANALOG_HF=100nF decouple the analog rail.

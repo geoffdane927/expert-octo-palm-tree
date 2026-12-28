@@ -4,7 +4,7 @@
 |---|---|---|---|
 | Battery | 2×AA holder, series | External pigtail | Alkaline or NiMH pair; do not mix cells |
 | Reverse polarity | SS14 Schottky diode | SMA | 1A series protection between battery positive and SW1 |
-| Boost | Microchip MCP1640B-I/CHY | SOT-23-6 | Discrete synchronous boost; 4.7µH inductor, 10µF input, 2×22µF output, 324kΩ/100kΩ feedback divider; 5.13V nominal |
+| Boost | Microchip MCP1640BT-I/CHY | SOT-23-6 | Discrete synchronous boost; 4.7µH inductor, 10µF input, 2×22µF output, 324kΩ/100kΩ feedback divider; 5.13V nominal |
 | Pitch oscillator | TI TLC555CP | PDIP-8 | CMOS 555, key-selectable astable VCO |
 | LFO | TI TLC555CP | PDIP-8 | Low-frequency oscillator for shared LED/LDR modulation |
 | Audio op amps | Microchip MCP6004-I/P ×2 | DIP-14 | VREF buffer, drive/mix and four all-pass stages |
@@ -26,7 +26,7 @@ The resistor table uses the ideal TLC555 astable equation with a nominal 10kΩ R
 
 ## Boost converter
 
-The current schematic uses the MCP1640B-I/CHY directly, not an Adafruit module. SOT-23-6 pins are SW, GND, EN, FB, VOUT and VIN on pins 1–6 respectively. The feedback divider sets about 5.13V. Keep the inductor and input/output capacitor loops short, and measure input current, battery sag, ripple and runtime with alkaline and NiMH cells.
+The current schematic uses the MCP1640BT-I/CHY directly, not an Adafruit module. SOT-23-6 pins are SW, GND, EN, FB, VOUT and VIN on pins 1–6 respectively. The feedback divider sets about 5.13V. Keep the inductor and input/output capacitor loops short, and measure input current, battery sag, ripple and runtime with alkaline and NiMH cells.
 
 ## Validation still required
 
