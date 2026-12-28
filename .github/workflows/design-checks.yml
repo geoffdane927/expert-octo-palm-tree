@@ -98,6 +98,17 @@ jobs:
           python ../tools/verify_schematic_netlist.py /tmp/pocket_synth.net
           kicad-cli sch export pdf --output /tmp/pocket_synth.pdf pocket_analog_synth.kicad_sch
           kicad-cli sch erc --output /tmp/pocket_synth_erc.rpt pocket_analog_synth.kicad_sch
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          report = Path("/tmp/pocket_synth_erc.rpt").read_text(encoding="utf-8")
+          match = re.search(r"\\*\\* ERC messages:\\s*\\d+\\s+Errors\\s+(\\d+)\\s+Warnings\\s+(\\d+)", report)
+          if not match:
+              raise SystemExit("Could not parse KiCad ERC summary")
+          errors, warnings = map(int, match.groups())
+          if errors or warnings:
+              raise SystemExit(f"KiCad ERC must be clean; found {errors} errors and {warnings} warnings")
+          PY
 
       - name: Upload schematic review files
         if: always()
