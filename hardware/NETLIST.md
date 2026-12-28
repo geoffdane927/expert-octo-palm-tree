@@ -101,6 +101,6 @@ U8 generates the low-frequency modulation waveform. R_LFO_A=10kΩ, R_LFO_B=47kΩ
 - J10 is a 1×4 link: pin 1 +5V_A, pin 2 AGND, pin 3 AMP_OUT, pin 4 KEY_DISCH.
 - J11, J12 and J13 are unconnected 1×2 mechanical supports.
 - Female sockets are on the main PCB; male headers are on the keyboard PCB underside.
-- The selected E-tec S112 female sockets (11.05mm body) and Harwin M20 male headers (2.54mm housing) give a nominal 13.59mm board gap. CI compares every mating pad coordinate by connector reference and pin number.
+- The selected E-tec S131 female sockets (11.05mm body) and Harwin M20 male headers (2.54mm housing) give a nominal 16.13mm board gap. CI compares every mating pad coordinate by connector reference and pin number.
 
 The KiCad-generated main and keyboard boards both pass DRC with zero violations and zero unconnected pads. This verifies PCB connectivity and geometry, not analog performance, connector stack height or enclosure fit.

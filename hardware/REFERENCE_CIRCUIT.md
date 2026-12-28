@@ -63,8 +63,8 @@ U6 is an LM386N-1 at gain 20 (pins 1 and 8 open). Pin 6 = +5V_A; pin 4 = AGND; p
 - P5 MASTER: 100kΩ audio/log.
 - P6 VCO CAL: 5kΩ 10-turn trimmer.
 - J10 board link: +5V_A, AGND, AMP_OUT and KEY_DISCH on pins 1–4.
-- J11–J13 are 1×2 mechanical support connector pairs. Female sockets are on the main board; male headers are on the underside of the keyboard board. E-tec BE1-004-S112-55 / BE1-002-S112-55 sockets plus Harwin M20-9990445 / M20-9990245 headers give a nominal 13.59mm board gap.
+- J11–J13 are 1×2 mechanical support connector pairs. Female sockets are on the main board; male headers are on the underside of the keyboard board. E-tec BE1-004-S131-55 / BE1-002-S131-55 sockets plus Harwin M20-9990445 / M20-9990245 headers give a nominal 16.13mm board gap.
 
 ## 8. Release checks still required
 
-The generated main and keyboard boards route and pass KiCad DRC with zero violations and zero unconnected pads. CI also checks that all J10–J13 pad coordinates match by pin number. Before ordering, confirm sample mating depth and retention for the selected E-tec S112 / Harwin M20 connector pairs, inspect a 3D stack against the 155×96×35mm enclosure, and verify rear keyboard resistors clear main-board components. Then bench-test pitch calibration, boost ripple/current, LFO/LDR response, BBD clock range, audio noise, headphone output and battery runtime. Do not treat DRC as proof of analog performance.
+The generated main and keyboard boards route and pass KiCad DRC with zero violations and zero unconnected pads. CI also checks that all J10–J13 pad coordinates match by pin number. Before ordering, confirm sample mating depth and retention for the selected E-tec S131 / Harwin M20 connector pairs, inspect a 3D stack against the 155×96×35mm enclosure, and verify rear keyboard resistors clear main-board components. Then bench-test pitch calibration, boost ripple/current, LFO/LDR response, BBD clock range, audio noise, headphone output and battery runtime. Do not treat DRC as proof of analog performance.
