@@ -11,7 +11,7 @@ import pcbnew
 ROOT = Path(__file__).resolve().parents[1]
 MAIN = ROOT / "hardware" / "pocket_analog_synth.kicad_pcb"
 KEYBOARD = ROOT / "hardware" / "keyboard_frontend.kicad_pcb"
-CONNECTORS = {"J10": ("1", "2", "3", "4"), "J11": ("1", "2"), "J12": ("1", "2"), "J13": ("1", "2")}
+CONNECTORS = {"J10": ("J14", ("1", "2", "3", "4")), "J11": ("J15", ("1", "2")), "J12": ("J16", ("1", "2")), "J13": ("J17", ("1", "2"))}
 TOLERANCE_MM = 0.02
 
 
@@ -52,16 +52,16 @@ def main() -> None:
         "3": "AMP_OUT",
         "4": "KEY_DISCH",
     }
-    for board_name, board_fps in (("main", main_fps), ("keyboard", keyboard_fps)):
+    for board_name, board_fps, active_ref in (("main", main_fps, "J10"), ("keyboard", keyboard_fps, "J14")):
         for number, net_name in expected_link_nets.items():
             pad = next(
-                (pad for pad in board_fps["J10"].Pads() if pad.GetNumber() == number),
+                (pad for pad in board_fps[active_ref].Pads() if pad.GetNumber() == number),
                 None,
             )
             if pad is None or pad.GetNetname() != net_name:
                 actual = None if pad is None else pad.GetNetname()
                 raise AssertionError(
-                    f"{board_name} J10.{number}: expected {net_name}, got {actual}"
+                    f"{board_name} {active_ref}.{number}: expected {net_name}, got {actual}"
                 )
 
     if "D2" not in main_fps:
@@ -107,22 +107,22 @@ def main() -> None:
             "remains for holder insulation/standoffs and enclosure walls)"
         )
 
-    for ref, numbers in CONNECTORS.items():
-        if ref not in main_fps or ref not in keyboard_fps:
-            raise AssertionError(f"{ref} is missing from one of the boards")
-        if main_fps[ref].GetLayer() != pcbnew.F_Cu:
-            raise AssertionError(f"{ref} female socket is not on the main-board top side")
-        if keyboard_fps[ref].GetLayer() != pcbnew.B_Cu:
-            raise AssertionError(f"{ref} male header is not on the keyboard-board underside")
-        if not list(main_fps[ref].Models()):
-            raise AssertionError(f"{ref} female socket has no 3D model")
-        if not any(abs(model.m_Scale.z - 1.0) < 0.002 for model in main_fps[ref].Models()):
-            raise AssertionError(f"{ref} socket does not use the custom full-height S161 envelope model")
-        main_pads = {p.GetNumber(): p for p in main_fps[ref].Pads()}
-        keyboard_pads = {p.GetNumber(): p for p in keyboard_fps[ref].Pads()}
+    for main_ref, (keyboard_ref, numbers) in CONNECTORS.items():
+        if main_ref not in main_fps or keyboard_ref not in keyboard_fps:
+            raise AssertionError(f"{main_ref}/{keyboard_ref} is missing from one of the boards")
+        if main_fps[main_ref].GetLayer() != pcbnew.F_Cu:
+            raise AssertionError(f"{main_ref} female socket is not on the main-board top side")
+        if keyboard_fps[keyboard_ref].GetLayer() != pcbnew.B_Cu:
+            raise AssertionError(f"{keyboard_ref} male header is not on the keyboard-board underside")
+        if not list(main_fps[main_ref].Models()):
+            raise AssertionError(f"{main_ref} female socket has no 3D model")
+        if not any(abs(model.m_Scale.z - 1.0) < 0.002 for model in main_fps[main_ref].Models()):
+            raise AssertionError(f"{main_ref} socket does not use the custom S161 envelope model")
+        main_pads = {p.GetNumber(): p for p in main_fps[main_ref].Pads()}
+        keyboard_pads = {p.GetNumber(): p for p in keyboard_fps[keyboard_ref].Pads()}
         for number in numbers:
             if number not in main_pads or number not in keyboard_pads:
-                raise AssertionError(f"{ref}.{number} is missing")
+                raise AssertionError(f"{main_ref}/{keyboard_ref}.{number} is missing")
             a = main_pads[number].GetPosition()
             b = keyboard_pads[number].GetPosition()
             dx = abs(pcbnew.ToMM(a.x - b.x))
@@ -133,7 +133,7 @@ def main() -> None:
                     f"{pcbnew.ToMM(a.y):.3f}) keyboard=({pcbnew.ToMM(b.x):.3f},"
                     f"{pcbnew.ToMM(b.y):.3f})"
                 )
-    print(f"Board stack verified: J10-J13 mate pad-for-pad; J10 nets match; one filled B.Cu AGND plane; specified mated gap 16.54mm; component clearance {vertical_clearance_mm:.2f}mm; 42mm enclosure budget {remaining_case_budget_mm:.2f}mm.")
+    print(f"Board stack verified: J10-J13 mate with J14-J17 pad-for-pad; J10/J14 nets match; one filled B.Cu AGND plane; specified mated gap 16.54mm; component clearance {vertical_clearance_mm:.2f}mm; 42mm enclosure budget {remaining_case_budget_mm:.2f}mm.")
 
 
 if __name__ == "__main__":
