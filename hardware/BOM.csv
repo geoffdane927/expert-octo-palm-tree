@@ -35,7 +35,7 @@ P5,1,100k Alpha RV09 9mm audio/log panel potentiometer,Connector_JST:JST_PH_B3B-
 TP01-TP20,20,Exposed copper touch pads,Custom Synth:TouchPad SMD footprint,Front-side stylus contact pads; no separate bought component
 J2,1,2-pin JST-PH stylus cable connector,Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical,Two-wire tethered conductive stylus; pin 1 KEY_TIMING and pin 2 AGND
 J3,1,CUI SJ1-3533NG 3.5mm TRS jack,Connector_Audio:Jack_3.5mm_CUI_SJ1-3533NG_Horizontal,Mono duplicated to tip and ring through separate isolation resistors
-J10-MAIN,1,E-tec BE1-004-S111-55,11.05mm elevated 1x4 female header; 2.30mm THT tails; gold contacts; 3A,Main-board socket; mates with Harwin M20-9990445 and provides 16.13mm board-to-board spacing with the 2.54mm male housing
+J10-MAIN,1,E-tec BE1-004-S111-55,11.05mm elevated 1x4 female header; 2.30mm THT tails; gold contacts; 3A,Main-board socket; mates with Harwin M20-9990445 and provides 13.59mm board-to-board spacing with the 2.54mm male housing
 J10-KB,1,1x04 2.54mm male pin header,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,Underside keyboard-board header mating with J10-MAIN
 J11-J13-MAIN,3,E-tec BE1-002-S111-55,11.05mm elevated 1x2 female headers; 2.30mm THT tails; gold contacts; 3A,Main-board mechanical support sockets; mates with Harwin M20-9990245
 J11-J13-KB,3,Harwin M20-9990245,1x2 vertical male headers; 0.64mm square; 6.1mm mating pin; 3mm THT tail; gold,Keyboard underside mechanical support headers
