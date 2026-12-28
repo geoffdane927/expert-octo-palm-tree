@@ -41,6 +41,7 @@ def main():
     zone.SetThermalReliefGap(pcbnew.FromMM(0.30))
     zone.SetThermalReliefSpokeWidth(pcbnew.FromMM(0.30))
     zone.SetMinThickness(pcbnew.FromMM(0.25))
+    zone.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
     points = pcbnew.VECTOR_VECTOR2I([
         pcbnew.VECTOR2I(pcbnew.FromMM(1.0), pcbnew.FromMM(1.0)),
         pcbnew.VECTOR2I(pcbnew.FromMM(150.0), pcbnew.FromMM(1.0)),
