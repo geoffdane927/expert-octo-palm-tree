@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import re
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -16,6 +17,13 @@ def main() -> None:
     pin_net: dict[tuple[str, str], str] = {}
     values: dict[str, str] = {}
     footprints: dict[str, str] = {}
+    component_refs = [comp.attrib["ref"] for comp in root.findall("./components/comp")]
+    invalid_refs = [ref for ref in component_refs if not re.search(r"\\d$", ref)]
+    if invalid_refs:
+        raise AssertionError(f"Component references must end in a digit: {invalid_refs}")
+    if len(component_refs) != len(set(component_refs)):
+        raise AssertionError("Duplicate component reference designators in netlist")
+
     for comp in root.findall("./components/comp"):
         ref = comp.attrib["ref"]
         values[ref] = (comp.findtext("value") or "").strip()

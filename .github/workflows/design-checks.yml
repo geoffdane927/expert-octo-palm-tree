@@ -87,7 +87,9 @@ jobs:
         working-directory: hardware
         run: |
           kicad-cli version
-          kicad-cli sch export netlist --format kicadxml --output /tmp/pocket_synth.net pocket_analog_synth.kicad_sch
+          set -o pipefail
+          kicad-cli sch export netlist --format kicadxml --output /tmp/pocket_synth.net pocket_analog_synth.kicad_sch 2>&1 | tee /tmp/pocket_synth_netlist.log
+          if grep -q 'annotation errors' /tmp/pocket_synth_netlist.log; then echo 'Schematic annotation warning must be fixed'; exit 1; fi
           test -s /tmp/pocket_synth.net
           grep -q 'KEY_TIMING' /tmp/pocket_synth.net
           grep -q 'KEY_DISCH' /tmp/pocket_synth.net
